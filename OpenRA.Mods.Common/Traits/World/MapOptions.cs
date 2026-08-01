@@ -40,10 +40,10 @@ namespace OpenRA.Mods.Common.Traits
 		public readonly int ShortGameCheckboxDisplayOrder = 0;
 
 		[Desc("Descriptive label for the blind pick mode checkbox in the lobby.")]
-		public readonly string BlindPickModeCheckboxLabel = "checkbox-blind-pick-mode.label";
+		public readonly string BlindPickModeCheckboxLabel = "Game-Trait-BlindPickModeCheckboxLabel";
 
 		[Desc("Tooltip description for the blind pick mode checkbox in the lobby.")]
-		public readonly string BlindPickModeCheckboxDescription = "checkbox-blind-pick-mode.description";
+		public readonly string BlindPickModeCheckboxDescription = "Game-Trait-BlindPickModeCheckboxDesc";
 
 		[Desc("Default value of the blind pick mode checkbox in the lobby.")]
 		public readonly bool BlindPickModeCheckboxEnabled = false;

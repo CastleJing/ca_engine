@@ -1438,6 +1438,8 @@
 	"Game-Trait-AutoTarget-HoldFire": "Hold Fire",
 	"Game-Trait-AutoTarget-ReturnFire": "Return Fire",
 	"Game-Trait-AutoTarget-Stance": "Stance",
+	"Game-Trait-BlindPickModeCheckboxDesc": "Players cannot see the factions chosen by opposing human players in the lobby",
+	"Game-Trait-BlindPickModeCheckboxLabel": "Blind Pick Mode",
 	"Game-Trait-BuildRadiusCheckboxDesc": "Limits structure placement to areas around Construction Yards",
 	"Game-Trait-BuildRadiusCheckboxLabel": "Limit Build Area",
 	"Game-Trait-ConquestVictoryConditions-Lost": "{name} is defeated.",

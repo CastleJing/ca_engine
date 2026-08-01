@@ -94,7 +94,7 @@ Container@INPUT_PANEL:
 									Width: PARENT_WIDTH
 									Height: 16
 									Font: Small
-									Text: Chrome-Setting-Input-ClassicDesc-Zoom-modifier
+									Text: Chrome-Setting-Input-ClassicDesc-ZoomModifier
 								LabelWithHighlight@DESC_SCROLL_RIGHT:
 									Y: 85
 									Width: PARENT_WIDTH
@@ -153,7 +153,7 @@ Container@INPUT_PANEL:
 									Width: PARENT_WIDTH
 									Height: 16
 									Font: Small
-									Text: Chrome-Setting-Input-ModernDesc-Zoom-modifier
+									Text: Chrome-Setting-Input-ModernDesc-ZoomModifier
 								LabelWithHighlight@DESC_SCROLL_RIGHT:
 									Y: 85
 									Width: PARENT_WIDTH
