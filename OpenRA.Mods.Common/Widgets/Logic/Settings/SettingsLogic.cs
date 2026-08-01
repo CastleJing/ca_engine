@@ -19,37 +19,17 @@ namespace OpenRA.Mods.Common.Widgets.Logic
 {
 	public class SettingsLogic : ChromeLogic
 	{
-		
-		const string SettingsSaveTitle = "dialog-settings-save.title";
-
-		
-		const string SettingsSavePrompt = "dialog-settings-save.prompt";
-
-		
-		const string SettingsSaveCancel = "dialog-settings-save.cancel";
-
-		
-		const string RestartTitle = "dialog-settings-restart.title";
-
-		
-		const string RestartPrompt = "dialog-settings-restart.prompt";
-
-		
-		const string RestartAccept = "dialog-settings-restart.confirm";
-
-		
-		const string RestartCancel = "dialog-settings-restart.cancel";
-
-		const string ResetTitle = "dialog-settings-reset.title";
-
-		
-		const string ResetPrompt = "dialog-settings-reset.prompt";
-
-		
-		const string ResetAccept = "dialog-settings-reset.confirm";
-
-		
-		const string ResetCancel = "dialog-settings-reset.cancel";
+		const string SettingsSaveTitle = "Game-SettingsLogic-SaveExit-Title";
+		const string SettingsSavePrompt = "Game-SettingsLogic-SaveExit-Text";
+		const string SettingsSaveCancel = "Game-SettingsLogic-SaveExit-ContinueButton";
+		const string RestartTitle = "Game-SettingsLogic-Restart-Title";
+		const string RestartPrompt = "Game-SettingsLogic-Restart-Text";
+		const string RestartAccept = "Game-SettingsLogic-Restart-OkButton";
+		const string RestartCancel = "Game-SettingsLogic-Restart-CancelButton";
+		const string ResetTitle = "Game-SettingsLogic-Reset-Title";
+		const string ResetPrompt = "Game-SettingsLogic-Reset-Text";
+		const string ResetAccept = "Game-SettingsLogic-Reset-OkButton";
+		const string ResetCancel = "Game-SettingsLogic-Reset-CancelButton";
 
 		readonly Dictionary<string, Func<bool>> leavePanelActions = new();
 		readonly Dictionary<string, Action> resetPanelActions = new();
