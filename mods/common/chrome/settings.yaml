@@ -2,11 +2,11 @@ Background@SETTINGS_PANEL:
 	Logic: SettingsLogic
 		ButtonStride: 0, 35
 		Panels:
-			DISPLAY_PANEL: Display
-			AUDIO_PANEL: Audio
-			INPUT_PANEL: Input
-			HOTKEYS_PANEL: Hotkeys
-			ADVANCED_PANEL: Advanced
+			DISPLAY_PANEL: Chrome-Setting-Display
+			AUDIO_PANEL: Chrome-Setting-Audio
+			INPUT_PANEL: Chrome-Setting-Input
+			HOTKEYS_PANEL: Chrome-Setting-Hotkeys
+			ADVANCED_PANEL: Chrome-Setting-Advanced
 	X: (WINDOW_WIDTH - WIDTH) / 2
 	Y: (WINDOW_HEIGHT -  HEIGHT) / 2
 	Width: 900
@@ -16,7 +16,7 @@ Background@SETTINGS_PANEL:
 			Y: 20
 			Width: PARENT_WIDTH
 			Height: 25
-			Text: button-settings-title
+			Text: Chrome-Setting-Title
 			Align: Center
 			Font: Bold
 		Button@RESET_BUTTON:
@@ -24,7 +24,7 @@ Background@SETTINGS_PANEL:
 			Y: PARENT_HEIGHT - 45
 			Width: 160
 			Height: 25
-			Text: button-settings-panel-reset
+			Text: Chrome-Setting-ResetButton
 			Font: Bold
 		Button@BACK_BUTTON:
 			Key: escape
@@ -32,7 +32,7 @@ Background@SETTINGS_PANEL:
 			Y: PARENT_HEIGHT - 45
 			Width: 160
 			Height: 25
-			Text: button-back
+			Text: Chrome-Setting-BackButton
 			Font: Bold
 		Container@SETTINGS_TAB_CONTAINER:
 			X: 20
