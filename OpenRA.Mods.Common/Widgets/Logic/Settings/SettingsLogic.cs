@@ -12,6 +12,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using OpenRA;
 using OpenRA.Graphics;
 using OpenRA.Widgets;
 
@@ -122,7 +123,7 @@ namespace OpenRA.Mods.Common.Widgets.Logic
 				ConfirmationDialogs.ButtonPrompt(modData,
 					title: ResetTitle,
 					text: ResetPrompt,
-					titleArguments: new object[] { "panel", panels[activePanel] },
+					titleArguments: new object[] { "panel", Game.Translate(panels[activePanel]) },
 					onConfirm: Reset,
 					confirmText: ResetAccept,
 					onCancel: () => { },
@@ -155,7 +156,7 @@ namespace OpenRA.Mods.Common.Widgets.Logic
 			}
 
 			tab.Id = id;
-			tab.GetText = () => label;
+			tab.GetText = () => Game.Translate(label);
 			tab.IsHighlighted = () => activePanel == id;
 			tab.OnClick = () =>
 			{
