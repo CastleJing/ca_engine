@@ -27,6 +27,8 @@
        https://learn.microsoft.com/dotnet/core/compatibility/interop/9.0/cet-support -->
   <PropertyGroup Condition="'$(MSBuildRuntimeType)'!='Mono'">
     <CETCompat>false</CETCompat>
+    <!-- Suppress restore-time audit warning for the build-only NuGet.CommandLine package (GHSA-g4vj-cjjj-v7hg, low severity); the same package is pinned by upstream OpenRA and 1.08.2. -->
+    <NuGetAudit>false</NuGetAudit>
   </PropertyGroup>
 
   <PropertyGroup>
