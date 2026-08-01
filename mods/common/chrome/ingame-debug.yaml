@@ -84,7 +84,7 @@ Container@DEBUG_PANEL:
 		Label@VISUALIZATIONS_TITLE:
 			Y: 246
 			Font: Bold
-			Text: Chrome-InGameDebug-GameCash
+			Text: Chrome-InGameDebug-Visualizations-Title
 			Align: Center
 			Width: PARENT_WIDTH
 			Height: 20
@@ -94,46 +94,46 @@ Container@DEBUG_PANEL:
 			Width: 200
 			Height: 20
 			Font: Regular
-			Text: Chrome-InGameDebug-GrowResources
+			Text: Chrome-InGameDebug-ShowUnitPaths
 		Checkbox@SHOW_CUSTOMTERRAIN_OVERLAY:
 			X: 45
 			Y: 305
 			Height: 20
 			Width: 200
 			Font: Regular
-			Text: Chrome-InGameDebug-GiveExploration
+			Text: Chrome-InGameDebug-ShowCustomTerrainOverlay
 		Checkbox@SHOW_ACTOR_TAGS:
 			X: 45
 			Y: 335
 			Height: 20
 			Width: 200
 			Font: Regular
-			Text: Chrome-InGameDebug-ResetExploration
+			Text: Chrome-InGameDebug-ShowActorTags
 		Checkbox@SHOW_COMBATOVERLAY:
 			X: 290
 			Y: 275
 			Height: 20
 			Width: 200
 			Font: Regular
-			Text: Chrome-InGameDebug-Visualizations-Title
+			Text: Chrome-InGameDebug-ShowCombatOverlay
 		Checkbox@SHOW_GEOMETRY:
 			X: 290
 			Y: 305
 			Height: 20
 			Width: 200
 			Font: Regular
-			Text: Chrome-InGameDebug-ShowUnitPaths
+			Text: Chrome-InGameDebug-ShowRenderGeometry
 		Checkbox@SHOW_TERRAIN_OVERLAY:
 			X: 290
 			Y: 335
 			Height: 20
 			Width: 200
 			Font: Regular
-			Text: Chrome-InGameDebug-ShowCustomTerrainOverlay
+			Text: Chrome-InGameDebug-ShowTerrainOverlay
 		Checkbox@SHOW_SCREENMAP:
 			X: 290
 			Y: 365
 			Height: 20
 			Width: 200
 			Font: Regular
-			Text: Chrome-InGameDebug-ShowActorTags
+			Text: Chrome-InGameDebug-ShowScreenMap

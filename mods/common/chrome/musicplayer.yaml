@@ -152,19 +152,19 @@ Background@MUSIC_PANEL:
 					Width: PARENT_WIDTH - 24
 					Height: 25
 					Align: Center
-					Text: Chrome-MusicPlayer-NoMusic-Desc
+					Text: Chrome-LobbyMusic-NoMusicLabel-Desca
 				Label@DESCB:
 					Y: 40
 					Width: PARENT_WIDTH - 24
 					Height: 25
 					Align: Center
-					Text: Chrome-MusicPlayer-BackButton
+					Text: Chrome-LobbyMusic-NoMusicLabel-Descb
 		Button@BACK_BUTTON:
 			X: PARENT_WIDTH - WIDTH - 20
 			Y: PARENT_HEIGHT - 45
 			Width: 160
 			Height: 25
-			Text: Chrome-MusicPlayer-BackButton
+			Text: Chrome-MainMenu-Back
 			Font: Bold
 			Key: escape
 		Label@MUTE_LABEL:

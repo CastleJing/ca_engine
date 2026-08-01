@@ -30,7 +30,7 @@ Background@THREEBUTTON_PROMPT:
 			Y: PARENT_HEIGHT - 45
 			Width: 160
 			Height: 25
-			Text: Chrome-ConfirmationDialogs-OtherButton
+			Text: Game-IngameMenuLogic-Restart
 			Font: Bold
 			Visible: false
 		Button@CANCEL_BUTTON:
@@ -38,7 +38,7 @@ Background@THREEBUTTON_PROMPT:
 			Y: PARENT_HEIGHT - 45
 			Width: 160
 			Height: 25
-			Text: Chrome-ConfirmationDialogs-CancelButton
+			Text: Keycode-Cancel
 			Font: Bold
 			Key: escape
 			Visible: false
@@ -75,7 +75,7 @@ Background@TWOBUTTON_PROMPT:
 			Y: PARENT_HEIGHT - 45
 			Width: 160
 			Height: 25
-			Text: Chrome-ConfirmationDialogs-CancelButton
+			Text: Keycode-Cancel
 			Font: Bold
 			Key: escape
 			Visible: false
@@ -108,7 +108,7 @@ Background@TEXT_INPUT_PROMPT:
 			Y: PARENT_HEIGHT - 45
 			Width: 160
 			Height: 25
-			Text: Chrome-ConfirmationDialogs-AcceptButton
+			Text: Chrome-Editor-OkButton
 			Font: Bold
 			Key: return
 		Button@CANCEL_BUTTON:
@@ -116,6 +116,6 @@ Background@TEXT_INPUT_PROMPT:
 			Y: PARENT_HEIGHT - 45
 			Width: 160
 			Height: 25
-			Text: Chrome-ConfirmationDialogs-CancelButton
+			Text: Keycode-Cancel
 			Font: Bold
 			Key: escape

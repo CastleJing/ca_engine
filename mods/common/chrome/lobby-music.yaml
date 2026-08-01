@@ -11,7 +11,7 @@ Container@LOBBY_MUSIC_BIN:
 				Label@MUSIC:
 					Width: 268
 					Height: 25
-					Text: Chrome-LobbyMusic-Music
+					Text: Chrome-Lobby-Music
 					Align: Center
 					Font: Bold
 				Label@TITLE:
@@ -169,16 +169,16 @@ Container@LOBBY_MUSIC_BIN:
 					Height: 25
 					Font: Bold
 					Align: Center
-					Text: Chrome-LobbyMusic-Volume
+					Text: Chrome-MusicPlayer-NoMusic
 				Label@DESCA:
 					Y: 96
 					Width: PARENT_WIDTH - 24
 					Height: 25
 					Align: Center
-					Text: Chrome-LobbyMusic-MusicNotFound-Title
+					Text: Chrome-LobbyMusic-NoMusicLabel-Desca
 				Label@DESCB:
 					Y: 116
 					Width: PARENT_WIDTH - 24
 					Height: 25
 					Align: Center
-					Text: Chrome-LobbyMusic-MusicNotFound-Desc
+					Text: Chrome-LobbyMusic-NoMusicLabel-Descb

@@ -1,27 +1,27 @@
 Container@HOTKEYS_PANEL:
 	Logic: HotkeysSettingsLogic
 		HotkeyGroups:
-			Chrome-Setting-Hotkey-HotkeyGroups-GameCommands:
+			hotkey-group-game-commands:
 				Types: OrderGenerator, World, Menu
-			Chrome-Setting-Hotkey-HotkeyGroups-ViewportCommands:
+			hotkey-group-viewport-commands:
 				Types: Viewport
-			Chrome-Setting-Hotkey-HotkeyGroups-ObserverReplayCommands:
+			hotkey-group-observer-replay-commands:
 				Types: Observer, Replay
-			Chrome-Setting-Hotkey-HotkeyGroups-UnitCommands:
+			hotkey-group-unit-commands:
 				Types: Unit
-			Chrome-Setting-Hotkey-HotkeyGroups-UnitStanceCommands:
+			hotkey-group-unit-stance-commands:
 				Types: Stance
-			Chrome-Setting-Hotkey-HotkeyGroups-ProductionCommands:
+			hotkey-group-production-commands:
 				Types: Production, ProductionSlot
-			Chrome-Setting-Hotkey-HotkeyGroups-SupportPowerCommands:
+			hotkey-group-support-power-commands:
 				Types: SupportPower
-			Chrome-Setting-Hotkey-HotkeyGroups-MusicCommands:
+			hotkey-group-music-commands:
 				Types: Music
-			Chrome-Setting-Hotkey-HotkeyGroups-ChatCommands:
+			hotkey-group-chat-commands:
 				Types: Chat
-			Chrome-Setting-Hotkey-HotkeyGroups-ControlGroups:
+			hotkey-group-control-groups:
 				Types: ControlGroups
-			Chrome-Setting-Hotkey-HotkeyGroups-EditorCommands:
+			hotkey-group-editor-commands:
 				Types: Editor
 	Width: PARENT_WIDTH
 	Height: PARENT_HEIGHT
@@ -146,7 +146,7 @@ Container@HOTKEYS_PANEL:
 							Y: 20
 							Width: 65
 							Height: 25
-							Text: Chrome-Setting-Hotkey-Clear
+							Text: Keycode-Clear
 							Font: Bold
 							TooltipText: Chrome-Setting-Hotkey-Clear-Tooltip
 							TooltipContainer: SETTINGS_TOOLTIP_CONTAINER
@@ -156,7 +156,7 @@ Container@HOTKEYS_PANEL:
 							Y: 20
 							Width: 65
 							Height: 25
-							Text: Chrome-Setting-Hotkey-Reset
+							Text: Chrome-Setting-ResetButton
 							Font: Bold
 							TooltipText: Chrome-Setting-Hotkey-Reset-Tooltip
 							TooltipContainer: SETTINGS_TOOLTIP_CONTAINER

@@ -68,7 +68,7 @@ Background@NEW_MAP_BG:
 			Y: PARENT_HEIGHT - 45
 			Width: 120
 			Height: 25
-			Text: Chrome-Editor-NewMap-Cancel
+			Text: Chrome-Editor-CancelButton
 			Font: Bold
 			Key: escape
 
@@ -84,7 +84,7 @@ Background@SAVE_MAP_PANEL:
 			Y: 21
 			Width: 250
 			Height: 25
-			Text: Chrome-Editor-SaveMap-Title
+			Text: Hotkey-EditorQuickSave
 			Align: Center
 			Font: Bold
 		Label@TITLE_LABEL:
@@ -260,7 +260,7 @@ Container@EDITOR_WORLD_ROOT:
 					Y: 12
 					Width: 55
 					Height: 25
-					Text: Chrome-Editor-SaveMap-Visibility-Dropdown
+					Text: Chrome-Editor-Search
 					Align: Right
 					Font: TinyBold
 				TextField@SEARCH_TEXTFIELD:
@@ -272,7 +272,7 @@ Container@EDITOR_WORLD_ROOT:
 					Y: 36
 					Width: 55
 					Height: 25
-					Text: Chrome-Editor-SaveMap-Directory
+					Text: Chrome-Editor-Filter
 					Align: Right
 					Font: TinyBold
 				DropDownButton@CATEGORIES_DROPDOWN:
@@ -334,7 +334,7 @@ Container@EDITOR_WORLD_ROOT:
 					Y: 12
 					Width: 55
 					Height: 25
-					Text: Chrome-Editor-SaveMap-Filename
+					Text: Chrome-Editor-Search
 					Align: Right
 					Font: TinyBold
 				TextField@SEARCH_TEXTFIELD:
@@ -346,7 +346,7 @@ Container@EDITOR_WORLD_ROOT:
 					Y: 36
 					Width: 55
 					Height: 25
-					Text: Chrome-Editor-SaveMap-Save
+					Text: Chrome-Editor-Filter
 					Align: Right
 					Font: TinyBold
 				DropDownButton@CATEGORIES_DROPDOWN:
@@ -359,7 +359,7 @@ Container@EDITOR_WORLD_ROOT:
 					Y: 60
 					Width: 55
 					Height: 25
-					Text: Chrome-Editor-SaveMap-Cancel
+					Text: Chrome-Editor-Owner
 					Align: Right
 					Font: TinyBold
 				DropDownButton@OWNERS_DROPDOWN:
@@ -399,7 +399,7 @@ Container@EDITOR_WORLD_ROOT:
 					Y: 12
 					Width: 55
 					Height: 25
-					Text: Chrome-Editor-ActorId
+					Text: Chrome-Editor-ToolCategory
 					Align: Right
 					Font: TinyBold
 				DropDownButton@TOOLS_DROPDOWN:
@@ -471,7 +471,7 @@ Container@EDITOR_WORLD_ROOT:
 							Width: 265
 							Height: 25
 							Align: Left
-							Text: Chrome-Editor-DeleteButton
+							Text: Chrome-Editor-MarkerTileAlpha
 						Slider@ALPHA_SLIDER:
 							X: 130
 							Y: 72
@@ -489,7 +489,7 @@ Container@EDITOR_WORLD_ROOT:
 							Width: 260
 							Height: 25
 							Align: Left
-							Text: Chrome-Editor-CancelButton
+							Text: Chrome-Editor-MarkerMirrorMode
 						DropDownButton@MODE_DROPDOWN:
 							X: 129
 							Y: 102
@@ -501,7 +501,7 @@ Container@EDITOR_WORLD_ROOT:
 							Width: 256
 							Height: 25
 							Align: Left
-							Text: Chrome-Editor-OkButton
+							Text: Chrome-Editor-MarkerNumSides
 						Slider@ROTATE_NUM_SIDES_SLIDER:
 							X: 130
 							Y: 132
@@ -526,7 +526,7 @@ Container@EDITOR_WORLD_ROOT:
 							Width: 256
 							Height: 25
 							Align: Left
-							Text: Chrome-Editor-Search
+							Text: Chrome-Editor-MarkerAxisAngle
 							Visible: false
 						Slider@AXIS_ANGLE_SLIDER:
 							X: 130
@@ -592,7 +592,7 @@ Container@EDITOR_WORLD_ROOT:
 							Height: 24
 							Align: Center
 							Font: Bold
-							Text: Chrome-Editor-Filter
+							Text: Game-MapEditorSelectionLogic-AreaSelection
 						Label@AREA_FILTERS_LABEL:
 							X: 5
 							Y: 45
@@ -600,32 +600,32 @@ Container@EDITOR_WORLD_ROOT:
 							Height: 25
 							Font: Bold
 							Align: Left
-							Text: Chrome-Editor-Search
+							Text: Chrome-Editor-SelectionFilters
 						Checkbox@COPY_FILTER_TERRAIN_CHECKBOX:
 							X: 5
 							Y: 70
 							Width: PARENT_WIDTH - 29
 							Height: 20
-							Text: Chrome-Editor-Filter
+							Text: Chrome-Editor-FilterTerrain
 						Checkbox@COPY_FILTER_RESOURCES_CHECKBOX:
 							X: 5
 							Y: 95
 							Width: PARENT_WIDTH - 29
 							Height: 20
-							Text: Chrome-Editor-Owner
+							Text: Chrome-Editor-FilterResources
 						Checkbox@COPY_FILTER_ACTORS_CHECKBOX:
 							X: 5
 							Y: 120
 							Width: PARENT_WIDTH - 29
 							Height: 20
-							Text: Chrome-Editor-TilesTab
+							Text: Chrome-Editor-ActorsTab
 						Label@AREA_INFO_TITLE:
 							Y: 139
 							Width: PARENT_WIDTH
 							Height: 24
 							Align: Center
 							Font: Bold
-							Text: Chrome-Editor-OverlaysTab
+							Text: Chrome-Editor-AreaInfo
 						Label@DIAGONAL_LABEL:
 							X: 5
 							Y: 171
@@ -633,7 +633,7 @@ Container@EDITOR_WORLD_ROOT:
 							Height: 20
 							Font: Bold
 							Align: Left
-							Text: Chrome-Editor-ActorsTab
+							Text: Chrome-Editor-SelectedAreaDiagonal
 						Label@RESOURCE_LABEL:
 							X: 5
 							Y: 193
@@ -641,7 +641,7 @@ Container@EDITOR_WORLD_ROOT:
 							Height: 25
 							Font: Bold
 							Align: Left
-							Text: Chrome-Editor-HistoryTab
+							Text: Chrome-Editor-SelectedAreaResources
 						Label@DIAGONAL_COUNTER_LABEL:
 							X: 140
 							Y: 170
@@ -689,7 +689,7 @@ Container@EDITOR_WORLD_ROOT:
 							Y: 45
 							Width: 55
 							Height: 25
-							Text: Chrome-Editor-MenuButton
+							Text: Chrome-Editor-ActorId
 							Align: Right
 						TextField@ACTOR_ID:
 							X: 69
@@ -817,7 +817,7 @@ Container@EDITOR_WORLD_ROOT:
 					Height: 25
 					Key: EditorTilesTab
 					TooltipTemplate: BUTTON_TOOLTIP
-					TooltipText: Chrome-Editor-TabContainer-TilesTooltip
+					TooltipText: Chrome-Editor-TilesTab
 					TooltipContainer: TOOLTIP_CONTAINER
 					Children:
 						Image@ICON:
@@ -831,7 +831,7 @@ Container@EDITOR_WORLD_ROOT:
 					Height: 25
 					Key: EditorOverlaysTab
 					TooltipTemplate: BUTTON_TOOLTIP
-					TooltipText: Chrome-Editor-TabContainer-OverlaysTooltip
+					TooltipText: Chrome-Editor-OverlaysTab
 					TooltipContainer: TOOLTIP_CONTAINER
 					Children:
 						Image@ICON:
@@ -845,7 +845,7 @@ Container@EDITOR_WORLD_ROOT:
 					Height: 25
 					Key: EditorActorsTab
 					TooltipTemplate: BUTTON_TOOLTIP
-					TooltipText: Chrome-Editor-TabContainer-ActorsTooltip
+					TooltipText: Chrome-Editor-ActorsTab
 					TooltipContainer: TOOLTIP_CONTAINER
 					Children:
 						Image@ICON:
@@ -873,7 +873,7 @@ Container@EDITOR_WORLD_ROOT:
 					Height: 25
 					Key: EditorHistoryTab
 					TooltipTemplate: BUTTON_TOOLTIP
-					TooltipText: Chrome-Editor-TabContainer-HistoryTooltip
+					TooltipText: Chrome-Editor-HistoryTab
 					TooltipContainer: TOOLTIP_CONTAINER
 					Children:
 						Image@ICON:
@@ -889,7 +889,7 @@ Container@EDITOR_WORLD_ROOT:
 			Width: 60
 			Height: 25
 			Text: Chrome-Editor-MenuButton
-			TooltipText: Chrome-Editor-MenuButton-Tooltip
+			TooltipText: Chrome-Editor-MenuButton
 			TooltipContainer: TOOLTIP_CONTAINER
 			Font: Bold
 			Key: escape
@@ -897,7 +897,7 @@ Container@EDITOR_WORLD_ROOT:
 			X: 70
 			Height: 25
 			Width: 70
-			Text: Chrome-Editor-UndoButton
+			Text: Hotkey-EditorUndo
 			Font: Bold
 			Key: EditorUndo
 			TooltipTemplate: BUTTON_TOOLTIP
@@ -907,7 +907,7 @@ Container@EDITOR_WORLD_ROOT:
 			X: 150
 			Height: 25
 			Width: 70
-			Text: Chrome-Editor-RedoButton
+			Text: Hotkey-EditorRedo
 			Font: Bold
 			Key: EditorRedo
 			TooltipTemplate: BUTTON_TOOLTIP
@@ -916,7 +916,7 @@ Container@EDITOR_WORLD_ROOT:
 		Button@COPY_BUTTON:
 			X: 230
 			Height: 25
-			Text: Chrome-Editor-WorldRoot-CopyLabel
+			Text: Hotkey-EditorCopy
 			Width: 70
 			Font: Bold
 			Key: EditorCopy
@@ -927,7 +927,7 @@ Container@EDITOR_WORLD_ROOT:
 			X: 310
 			Width: 70
 			Height: 25
-			Text: Chrome-Editor-WorldRoot-PasteLabel
+			Text: Hotkey-EditorPaste
 			Font: Bold
 			Key: EditorPaste
 			TooltipTemplate: BUTTON_TOOLTIP
@@ -937,7 +937,7 @@ Container@EDITOR_WORLD_ROOT:
 			X: 390
 			Width: 140
 			Height: 25
-			Text: Chrome-Editor-WorldRoot-OverlayDropdown
+			Text: Chrome-Editor-OverlaysTab
 			Font: Bold
 		Label@COORDINATE_LABEL:
 			X: 540

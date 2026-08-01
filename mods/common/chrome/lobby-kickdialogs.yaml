@@ -16,33 +16,33 @@ Background@KICK_CLIENT_DIALOG:
 			Height: 25
 			Font: Regular
 			Align: Center
-			Text: Chrome-LobbyKickDialogs-Text
+			Text: Chrome-LobbyKickDialogs-BanTextLine1
 		Label@TEXTB:
 			Y: 86
 			Width: PARENT_WIDTH
 			Height: 25
 			Font: Regular
 			Align: Center
-			Text: Chrome-LobbyKickDialogs-Checkbox
+			Text: Chrome-LobbyKickDialogs-BanTextLine2
 		Checkbox@PREVENT_REJOINING_CHECKBOX:
 			X: (PARENT_WIDTH - WIDTH) / 2
 			Y: 120
 			Width: 150
 			Height: 20
-			Text: Chrome-LobbyKickDialogs-OkButton
+			Text: Chrome-LobbyKickDialogs-Checkbox
 		Button@OK_BUTTON:
 			X: (PARENT_WIDTH - WIDTH) / 2 + 75
 			Y: 155
 			Width: 120
 			Height: 25
-			Text: Chrome-LobbyKickDialogs-OkButton
+			Text: Chrome-Dialog-Kick-Confirm
 			Font: Bold
 		Button@CANCEL_BUTTON:
 			X: (PARENT_WIDTH - WIDTH) / 2 - 75
 			Y: 155
 			Width: 120
 			Height: 25
-			Text: Chrome-LobbyKickDialogs-CancelButton
+			Text: Keycode-Cancel
 			Font: Bold
 
 Background@KICK_SPECTATORS_DIALOG:
@@ -57,7 +57,7 @@ Background@KICK_SPECTATORS_DIALOG:
 			Height: 25
 			Font: Bold
 			Align: Center
-			Text: Chrome-LobbyKickDialogs-CancelButton
+			Text: Chrome-LobbyKickSpectatorsDialogs-Title
 		Label@TEXT:
 			Y: 86
 			Width: PARENT_WIDTH
@@ -69,14 +69,14 @@ Background@KICK_SPECTATORS_DIALOG:
 			Y: 155
 			Width: 120
 			Height: 25
-			Text: Chrome-LobbyKickSpectatorsDialogs-OkButton
+			Text: Chrome-MapChooser-OkButton
 			Font: Bold
 		Button@CANCEL_BUTTON:
 			X: (PARENT_WIDTH - WIDTH) / 2 - 75
 			Y: 155
 			Width: 120
 			Height: 25
-			Text: Chrome-LobbyKickSpectatorsDialogs-CancelButton
+			Text: Keycode-Cancel
 			Font: Bold
 
 Background@FORCE_START_DIALOG:
@@ -90,21 +90,21 @@ Background@FORCE_START_DIALOG:
 			Height: 25
 			Font: Bold
 			Align: Center
-			Text: Chrome-LobbyKickSpectatorsDialogs-Title
+			Text: Chrome-LobbyForceStartDialogs-Title
 		Label@TEXTA:
 			Y: 68
 			Width: PARENT_WIDTH
 			Height: 25
 			Font: Regular
 			Align: Center
-			Text: Chrome-LobbyKickSpectatorsDialogs-OkButton
+			Text: Chrome-LobbyForceStartDialogs-TextLine1
 		Label@TEXTB:
 			Y: 86
 			Width: PARENT_WIDTH
 			Height: 25
 			Font: Regular
 			Align: Center
-			Text: Chrome-LobbyKickSpectatorsDialogs-CancelButton
+			Text: Chrome-LobbyForceStartDialogs-TextLine2
 		Container@KICK_WARNING:
 			Width: PARENT_WIDTH
 			Children:
@@ -115,7 +115,7 @@ Background@FORCE_START_DIALOG:
 					Height: 25
 					Font: Bold
 					Align: Center
-					Text: Chrome-LobbyForceStartDialogs-Title
+					Text: Chrome-LobbyForceStartDialogs-KickWarningLine1
 				Label@KICK_WARNING_B:
 					X: 0
 					Y: 124
@@ -123,7 +123,7 @@ Background@FORCE_START_DIALOG:
 					Height: 25
 					Font: Bold
 					Align: Center
-					Text: Chrome-LobbyForceStartDialogs-Text
+					Text: Chrome-LobbyForceStartDialogs-KickWarningLine2
 		Button@OK_BUTTON:
 			X: (PARENT_WIDTH - WIDTH) / 2 + 75
 			Y: 155
@@ -136,5 +136,5 @@ Background@FORCE_START_DIALOG:
 			Y: 155
 			Width: 120
 			Height: 25
-			Text: Chrome-LobbyForceStartDialogs-CancelButton
+			Text: Keycode-Cancel
 			Font: Bold

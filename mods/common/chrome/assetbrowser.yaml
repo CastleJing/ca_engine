@@ -42,7 +42,7 @@ Background@ASSETBROWSER_PANEL:
 			Height: 25
 			Font: TinyBold
 			Align: Center
-			Text: Chrome-AssetBrowser-SourceSelector
+			Text: Chrome-AssetBrowser-FileNameDesc
 		TextField@FILENAME_INPUT:
 			X: 20
 			Y: 140
@@ -76,7 +76,7 @@ Background@ASSETBROWSER_PANEL:
 			Height: 25
 			Font: Bold
 			Align: Left
-			Text: Chrome-AssetBrowser-FileNameDesc
+			Text: Chrome-AssetBrowser-ModelScale
 		Slider@SPRITE_SCALE_SLIDER:
 			X: PARENT_WIDTH - WIDTH - 330
 			Y: 62
@@ -209,7 +209,7 @@ Background@ASSETBROWSER_PANEL:
 			Width: 160
 			Height: 25
 			Font: Bold
-			Text: Chrome-AssetBrowser-CloseButton
+			Text: Chrome-MainMenu-Back
 		TooltipContainer@TOOLTIP_CONTAINER:
 
 ScrollPanel@ASSET_TYPES_PANEL:

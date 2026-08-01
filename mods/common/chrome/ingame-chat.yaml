@@ -30,7 +30,7 @@ Container@CHAT_PANEL:
 					Y: PARENT_HEIGHT - HEIGHT
 					Width: 50
 					Height: 25
-					Text: Chrome-InGameInfoChat-Team
+					Text: Chrome-InGameChat-Team
 					Font: Bold
 					Key: ToggleChatMode
 					TooltipText: Chrome-Chat-ModeTooltip

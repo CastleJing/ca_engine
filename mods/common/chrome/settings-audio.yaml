@@ -84,7 +84,7 @@ Container@AUDIO_PANEL:
 									Width: PARENT_WIDTH
 									Height: 20
 									Font: Regular
-									Text: Chrome-Setting-Audio-MuteBackgroundMusic
+									Text: Game-LobbyOption-MuteBackgroundMusicContainer-Label
 									TooltipText: Chrome-Setting-Audio-MuteBackgroundMusic-Tooltip
 									TooltipContainer: SETTINGS_TOOLTIP_CONTAINER
 						Container@MUSIC_VOLUME_CONTAINER:

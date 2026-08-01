@@ -32,7 +32,7 @@ Background@DIRECTCONNECT_PANEL:
 			Width: 10
 			Height: 25
 			Align: Center
-			Text: Chrome-MPDriectConnect-Port
+			Text: label-directconnect-panel-port
 		TextField@PORT:
 			X: 370
 			Y: 60
@@ -45,7 +45,7 @@ Background@DIRECTCONNECT_PANEL:
 			Y: PARENT_HEIGHT - 45
 			Width: 160
 			Height: 25
-			Text: Chrome-MPDriectConnect-OkButton
+			Text: Chrome-MPBrowser-JoinButton
 			Font: Bold
 			Key: return
 		Button@BACK_BUTTON:
@@ -53,6 +53,6 @@ Background@DIRECTCONNECT_PANEL:
 			Y: PARENT_HEIGHT - 45
 			Width: 160
 			Height: 25
-			Text: Chrome-MPDriectConnect-BackButton
+			Text: Keycode-Cancel
 			Font: Bold
 			Key: escape

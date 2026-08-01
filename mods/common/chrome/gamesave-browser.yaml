@@ -73,7 +73,7 @@ Background@GAMESAVE_BROWSER_PANEL:
 			Y: PARENT_HEIGHT - 45
 			Width: 100
 			Height: 25
-			Text: Chrome-GameSaveBrowser-Back
+			Text: Chrome-MainMenu-Back
 			Font: Bold
 		Button@DELETE_ALL_BUTTON:
 			X: PARENT_WIDTH - 350 - WIDTH
@@ -87,7 +87,7 @@ Background@GAMESAVE_BROWSER_PANEL:
 			Y: PARENT_HEIGHT - 45
 			Width: 100
 			Height: 25
-			Text: Chrome-GameSaveBrowser-Delete
+			Text: Keycode-Delete
 			Font: Bold
 			Key: Delete
 		Button@RENAME_BUTTON:
@@ -113,7 +113,7 @@ Background@GAMESAVE_BROWSER_PANEL:
 			Y: PARENT_HEIGHT - 45
 			Width: 100
 			Height: 25
-			Text: Chrome-GameSaveBrowser-Save
+			Text: Chrome-Editor-SaveMap-Save
 			Font: Bold
 			Visible: False
 		TooltipContainer@GAMESAVE_TOOLTIP_CONTAINER:
