@@ -47,6 +47,6 @@ Background@CREDITS_PANEL:
 			Y: PARENT_HEIGHT - 45
 			Width: 160
 			Height: 25
-			Text: Chrome-Credits-BackButton
+			Text: Chrome-MainMenu-Back
 			Font: Bold
 			Key: escape

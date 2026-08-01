@@ -35,7 +35,7 @@ Container@ADVANCED_PANEL:
 									Width: PARENT_WIDTH
 									Height: 20
 									Font: Regular
-									Text: Chrome-Setting-Advanced-UPnP
+									Text: Game-LobbyOption-NatDiscoveryContainer
 						Container@FETCH_NEWS_CHECKBOX_CONTAINER:
 							X: PARENT_WIDTH / 2 + 10
 							Width: PARENT_WIDTH / 2 - 20
@@ -88,7 +88,7 @@ Container@ADVANCED_PANEL:
 									Width: PARENT_WIDTH
 									Height: 20
 									Font: Regular
-									Text: Chrome-Setting-Advanced-SendSysInfo
+									Text: Chrome-MainMenu-Prompts-SendSysInfo
 								Label@SENDSYSINFO_DESC:
 									Y: 30
 									Width: PARENT_WIDTH
@@ -112,18 +112,22 @@ Container@ADVANCED_PANEL:
 							Text: Chrome-Setting-Advanced-Debug-Title
 				Container@ROW:
 					Width: PARENT_WIDTH - 24
-					Height: 52
+					Height: 40
 					Children:
 						Container@DEBUG_HIDDEN_CONTAINER:
 							X: 10
 							Width: PARENT_WIDTH - 10
 							Children:
-								Label@DEBUG_HIDDEN_INFO:
+								Label@A:
 									Width: PARENT_WIDTH
-									Height: 50
-									Font: Tiny
-									WordWrap: True
-									Text: Chrome-Setting-Advanced-Debug-HiddenInfo
+									Height: 20
+									Text: Chrome-SettingsAdvanced-DebugHiddenContainer-A
+									Align: Center
+								Label@B:
+									Y: 20
+									Width: PARENT_WIDTH
+									Height: 20
+									Text: Chrome-SettingsAdvanced-DebugHiddenContainer-B
 									Align: Center
 				Container@ROW:
 					Width: PARENT_WIDTH - 24
@@ -137,7 +141,7 @@ Container@ADVANCED_PANEL:
 									Width: PARENT_WIDTH
 									Height: 20
 									Font: Regular
-									Text: Chrome-Setting-Advanced-Debug-BotInfo
+									Text: Game-LobbyOption-BotdebugContainer
 						Container@CHECKBOTSYNC_CHECKBOX_CONTAINER:
 							X: PARENT_WIDTH / 2 + 10
 							Width: PARENT_WIDTH / 2 - 20
@@ -146,7 +150,7 @@ Container@ADVANCED_PANEL:
 									Width: PARENT_WIDTH
 									Height: 20
 									Font: Regular
-									Text: Chrome-Setting-Advanced-Debug-CheckBotSync
+									Text: Game-LobbyOption-CheckbotsyncContainer
 				Container@ROW:
 					Width: PARENT_WIDTH - 24
 					Height: 20
@@ -159,7 +163,7 @@ Container@ADVANCED_PANEL:
 									Width: PARENT_WIDTH
 									Height: 20
 									Font: Regular
-									Text: Chrome-Setting-Advanced-Debug-LuaInfo
+									Text: Game-LobbyOption-LuadebugContainer
 						Container@CHECKUNSYNCED_CHECKBOX_CONTAINER:
 							X: PARENT_WIDTH / 2 + 10
 							Width: PARENT_WIDTH / 2 - 20
@@ -168,7 +172,7 @@ Container@ADVANCED_PANEL:
 									Width: PARENT_WIDTH
 									Height: 20
 									Font: Regular
-									Text: Chrome-Setting-Advanced-Debug-CheckUnsynced
+									Text: Game-LobbyOption-CheckunsyncedContainer
 				Container@ROW:
 					Width: PARENT_WIDTH - 24
 					Height: 20
@@ -190,4 +194,4 @@ Container@ADVANCED_PANEL:
 									Width: PARENT_WIDTH
 									Height: 20
 									Font: Regular
-									Text: Chrome-Setting-Advanced-TickPerfLogging
+									Text: Game-LobbyOption-PerfloggingContainer

@@ -66,14 +66,14 @@ Container@MAINMENU:
 							Y: 140
 							Width: 140
 							Height: 30
-							Text: Chrome-Setting-Title
+							Text: Chrome-MainMenu-Settings
 							Font: Bold
 						Button@EXTRAS_BUTTON:
 							X: PARENT_WIDTH / 2 - WIDTH / 2
 							Y: 180
 							Width: 140
 							Height: 30
-							Text: Chrome-ExtraMenu-Title
+							Text: Chrome-MainMenu-Extras
 							Font: Bold
 						Button@CONTENT_BUTTON:
 							X: PARENT_WIDTH / 2 - WIDTH / 2
@@ -98,7 +98,7 @@ Container@MAINMENU:
 							Y: 20
 							Width: 200
 							Height: 30
-							Text: Chrome-MainMenu-Settings
+							Text: Chrome-MainMenu-Singleplayer
 							Align: Center
 							Font: Bold
 						Button@SKIRMISH_BUTTON:
@@ -113,14 +113,14 @@ Container@MAINMENU:
 							Y: 100
 							Width: 140
 							Height: 30
-							Text: Chrome-MainMenu-Extras
+							Text: Chrome-MissionBrowser-Title
 							Font: Bold
 						Button@LOAD_BUTTON:
 							X: PARENT_WIDTH / 2 - WIDTH / 2
 							Y: 140
 							Width: 140
 							Height: 30
-							Text: Chrome-SingleplayerMenu-Load
+							Text: Chrome-GameSaveBrowser-Load
 							Font: Bold
 						Button@BACK_BUTTON:
 							X: PARENT_WIDTH / 2 - WIDTH / 2
@@ -139,7 +139,7 @@ Container@MAINMENU:
 							Y: 20
 							Width: 200
 							Height: 30
-							Text: Chrome-ExtraMenu-Title
+							Text: Chrome-MainMenu-Extras
 							Align: Center
 							Font: Bold
 						Button@REPLAYS_BUTTON:
@@ -154,28 +154,28 @@ Container@MAINMENU:
 							Y: 100
 							Width: 140
 							Height: 30
-							Text: Chrome-MainMenu-ManageContent
+							Text: Chrome-Lobby-Music
 							Font: Bold
 						Button@MAP_EDITOR_BUTTON:
 							X: PARENT_WIDTH / 2 - WIDTH / 2
 							Y: 140
 							Width: 140
 							Height: 30
-							Text: Chrome-MainMenu-Quit
+							Text: Chrome-ExtraMenu-MapEditor
 							Font: Bold
 						Button@ASSETBROWSER_BUTTON:
 							X: PARENT_WIDTH / 2 - WIDTH / 2
 							Y: 180
 							Width: 140
 							Height: 30
-							Text: Chrome-ExtraMenu-AssetBrowser
+							Text: Chrome-AssetBrowser-Title
 							Font: Bold
 						Button@CREDITS_BUTTON:
 							X: PARENT_WIDTH / 2 - WIDTH / 2
 							Y: 220
 							Width: 140
 							Height: 30
-							Text: Chrome-ExtraMenu-Credits
+							Text: Chrome-Credits-Title
 							Font: Bold
 						Button@BACK_BUTTON:
 							X: PARENT_WIDTH / 2 - WIDTH / 2
@@ -194,7 +194,7 @@ Container@MAINMENU:
 							Y: 20
 							Width: 200
 							Height: 30
-							Text: Chrome-SingleplayerMenu-Skirmish
+							Text: Chrome-ExtraMenu-MapEditor
 							Align: Center
 							Font: Bold
 						Button@NEW_MAP_BUTTON:
@@ -202,7 +202,7 @@ Container@MAINMENU:
 							Y: 60
 							Width: 140
 							Height: 30
-							Text: Chrome-MapEditorMenu-NewMap
+							Text: Chrome-Editor-NewMap-Title
 							Font: Bold
 						Button@LOAD_MAP_BUTTON:
 							X: PARENT_WIDTH / 2 - WIDTH / 2
@@ -265,14 +265,14 @@ Container@MAINMENU:
 					Height: 25
 					Align: Center
 					Shadow: true
-					Text: Chrome-SingleplayerMenu-Mission
+					Text: Chrome-MainMenu-UpdateNoticeLine1
 				Label@B:
 					Y: 20
 					Width: PARENT_WIDTH
 					Height: 25
 					Align: Center
 					Shadow: true
-					Text: Chrome-SingleplayerMenu-Load
+					Text: Chrome-MainMenu-UpdateNoticeLine2
 		Container@PLAYER_PROFILE_CONTAINER:
 			Logic: LoadLocalPlayerProfileLogic
 			X: 25

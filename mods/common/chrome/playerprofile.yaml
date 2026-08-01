@@ -43,21 +43,21 @@ Container@LOCAL_PROFILE_PANEL:
 					Height: 25
 					Font: Small
 					Align: Center
-					Text: Chrome-PlayerProfile-GenKey
+					Text: Chrome-Playerprofile-GenerateKeys-DescA
 				Label@DESC_B:
 					Y: 21
 					Width: PARENT_WIDTH
 					Height: 25
 					Font: Small
 					Align: Center
-					Text: Chrome-PlayerProfile-GenKeyButton
+					Text: Chrome-Playerprofile-GenerateKeys-DescB
 				Label@DESC_C:
 					Y: 37
 					Width: PARENT_WIDTH
 					Height: 25
 					Font: Small
 					Align: Center
-					Text: Chrome-PlayerProfile-GenKey
+					Text: Chrome-Playerprofile-GenerateKeys-DescC
 				Button@GENERATE_KEY:
 					X: (PARENT_WIDTH - WIDTH) / 2
 					Y: 70
@@ -76,14 +76,14 @@ Container@LOCAL_PROFILE_PANEL:
 					Height: 25
 					Font: Small
 					Align: Center
-					Text: Chrome-PlayerProfile-Gening
+					Text: Chrome-Playerprofile-GeneratingKeys-DescA
 				Label@DESC_B:
 					Y: 29
 					Width: PARENT_WIDTH
 					Height: 25
 					Font: Small
 					Align: Center
-					Text: Chrome-PlayerProfile-Gening
+					Text: Chrome-Playerprofile-GeneratingKeys-DescB
 				ProgressBar:
 					X: (PARENT_WIDTH - WIDTH) / 2
 					Y: 70
@@ -101,21 +101,21 @@ Container@LOCAL_PROFILE_PANEL:
 					Height: 25
 					Font: Small
 					Align: Center
-					Text: Chrome-PlayerProfile-Register
+					Text: Chrome-Playerprofile-RegisterFingerprint-DescA
 				Label@DESC_B:
 					Y: 18
 					Width: PARENT_WIDTH
 					Height: 25
 					Font: Small
 					Align: Center
-					Text: Chrome-PlayerProfile-Register
+					Text: Chrome-Playerprofile-RegisterFingerprint-DescB
 				Label@DESC_C:
 					Y: 34
 					Width: PARENT_WIDTH
 					Height: 25
 					Font: Small
 					Align: Center
-					Text: Chrome-PlayerProfile-Register
+					Text: Chrome-Playerprofile-RegisterFingerprint-DescC
 				Button@DELETE_KEY:
 					X: 15
 					Y: 70
@@ -141,14 +141,14 @@ Container@LOCAL_PROFILE_PANEL:
 					Height: 25
 					Font: Small
 					Align: Center
-					Text: Chrome-PlayerProfile-Checking
+					Text: Chrome-Playerprofile-CheckingFingerprint-DescA
 				Label@DESC_B:
 					Y: 29
 					Width: PARENT_WIDTH
 					Height: 25
 					Font: Small
 					Align: Center
-					Text: Chrome-PlayerProfile-Checking
+					Text: Chrome-Playerprofile-CheckingFingerprint-DescB
 				ProgressBar:
 					X: (PARENT_WIDTH - WIDTH) / 2
 					Y: 70
@@ -166,14 +166,14 @@ Container@LOCAL_PROFILE_PANEL:
 					Height: 25
 					Font: Small
 					Align: Center
-					Text: Chrome-PlayerProfile-NotFound
+					Text: Chrome-Playerprofile-FingerprintNotFound-DescA
 				Label@DESC_B:
 					Y: 29
 					Width: PARENT_WIDTH
 					Height: 25
 					Font: Small
 					Align: Center
-					Text: Chrome-PlayerProfile-NotFound
+					Text: Chrome-Playerprofile-FingerprintNotFound-DescB
 				Button@FINGERPRINT_NOT_FOUND_CONTINUE:
 					X: 185
 					Y: 70
@@ -192,21 +192,21 @@ Container@LOCAL_PROFILE_PANEL:
 					Height: 25
 					Font: Small
 					Align: Center
-					Text: Chrome-PlayerProfile-ConnectError
+					Text: Chrome-Playerprofile-ConnectionError-DescA
 				Label@DESC_B:
 					Y: 29
 					Width: PARENT_WIDTH
 					Height: 25
 					Font: Small
 					Align: Center
-					Text: Chrome-PlayerProfile-ConnectError
+					Text: Chrome-Playerprofile-ConnectionError-DescB
 				Button@CONNECTION_ERROR_RETRY:
 					X: 185
 					Y: 70
 					Width: 70
 					Height: 20
 					Font: TinyBold
-					Text: Chrome-Connection-RetryButton
+					Text: Chrome-PlayerProfile-ConnectError-RetryButton
 
 Container@PLAYER_PROFILE_BADGES_INSERT:
 	Logic: PlayerProfileBadgesLogic

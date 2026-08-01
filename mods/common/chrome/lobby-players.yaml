@@ -25,14 +25,14 @@ Container@LOBBY_PLAYER_BIN:
 					X: 270
 					Width: 140
 					Height: 25
-					Text: Chrome-LobbyPlayer-Faction
+					Text: Game-CA-InfoStats-Faction
 					Align: Center
 					Font: Bold
 				Label@LABEL_LOBBY_TEAM:
 					X: 420
 					Width: 48
 					Height: 25
-					Text: Chrome-LobbyPlayer-Team
+					Text: Chrome-InGameChat-Team
 					Align: Center
 					Font: Bold
 				Label@LABEL_LOBBY_HANDICAP:
@@ -140,12 +140,12 @@ Container@LOBBY_PLAYER_BIN:
 									X: 40
 									Width: 70
 									Height: 25
-									Text: Chrome-LobbyPlayer-Name
+									Text: Game-CA-InfoStats-Faction
 						DropDownButton@TEAM_DROPDOWN:
 							X: 420
 							Width: 48
 							Height: 25
-							Text: Chrome-LobbyPlayer-Faction
+							Text: Chrome-InGameChat-Team
 						DropDownButton@HANDICAP_DROPDOWN:
 							X: 478
 							Width: 72
@@ -156,7 +156,7 @@ Container@LOBBY_PLAYER_BIN:
 							X: 560
 							Width: 48
 							Height: 25
-							Text: Chrome-LobbyPlayer-Team
+							Text: Chrome-LobbyPlayer-Spawn
 						Checkbox@STATUS_CHECKBOX:
 							X: 617
 							Y: 2
@@ -250,12 +250,12 @@ Container@LOBBY_PLAYER_BIN:
 									X: 40
 									Width: 70
 									Height: 25
-									Text: Chrome-LobbyPlayer-Spawn
+									Text: Game-CA-InfoStats-Faction
 						Label@TEAM:
 							X: 410
 							Width: 43
 							Height: 25
-							Text: Chrome-LobbyPlayer-Name
+							Text: Chrome-InGameChat-Team
 							Align: Center
 						DropDownButton@TEAM_DROPDOWN:
 							X: 420
@@ -301,12 +301,12 @@ Container@LOBBY_PLAYER_BIN:
 							Width: 165
 							Height: 25
 							X: 20
-							Text: Chrome-LobbyPlayer-Faction
+							Text: Chrome-LobbyPlayer-Name
 						DropDownButton@SLOT_OPTIONS:
 							X: 15
 							Width: 165
 							Height: 25
-							Text: Chrome-LobbyPlayer-Team
+							Text: Chrome-LobbyPlayer-Name
 							Visible: false
 						Button@JOIN:
 							X: 190
@@ -462,7 +462,7 @@ Container@LOBBY_PLAYER_BIN:
 							Width: 165
 							Height: 20
 							Font: Regular
-							Text: Chrome-LobbyPlayer-ChangeSlot
+							Text: Chrome-LobbyPlayer-AllowSpectators
 						Button@SPECTATE:
 							X: 190
 							Width: 418

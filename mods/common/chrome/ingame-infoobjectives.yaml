@@ -9,7 +9,7 @@ Container@MISSION_OBJECTIVES:
 			Width: 80
 			Height: 25
 			Font: MediumBold
-			Text: Chrome-InGameInfoObjectives-Mission
+			Text: Game-CA-InfoStats-MissionLabel
 		Label@MISSION_STATUS:
 			X: 100
 			Y: 21

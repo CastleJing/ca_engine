@@ -35,7 +35,7 @@ Container@INPUT_PANEL:
 									Width: PARENT_WIDTH
 									Height: 20
 									Font: Regular
-									Text: Chrome-Setting-Input-ControlSchema
+									Text: Chrome-MainMenu-Prompts-Mouse
 								DropDownButton@MOUSE_CONTROL_DROPDOWN:
 									Y: 25
 									Width: PARENT_WIDTH
@@ -64,56 +64,56 @@ Container@INPUT_PANEL:
 									Width: PARENT_WIDTH
 									Height: 16
 									Font: Small
-									Text: Chrome-Setting-Input-ClassicDesc-Selection
+									Text: Chrome-MainmenuPrompts-MouseControlDescClassic-DescSelection
 								LabelWithHighlight@DESC_COMMANDS:
 									Y: 17
 									Width: PARENT_WIDTH
 									Height: 16
 									Font: Small
-									Text: Chrome-Setting-Input-ClassicDesc-Commands
+									Text: Chrome-MainmenuPrompts-MouseControlDescClassic-DescCommands
 								LabelWithHighlight@DESC_BUILDINGS:
 									Y: 34
 									Width: PARENT_WIDTH
 									Height: 16
 									Font: Small
-									Text: Chrome-Setting-Input-ClassicDesc-Buildings
+									Text: Chrome-MainmenuPrompts-MouseControlDescClassic-DescBuildings
 								LabelWithHighlight@DESC_SUPPORT:
 									Y: 51
 									Width: PARENT_WIDTH
 									Height: 16
 									Font: Small
-									Text: Chrome-Setting-Input-ClassicDesc-Support
+									Text: Chrome-MainmenuPrompts-MouseControlDescClassic-DescSupport
 								LabelWithHighlight@DESC_ZOOM:
 									Y: 68
 									Width: PARENT_WIDTH
 									Height: 16
 									Font: Small
-									Text: Chrome-Setting-Input-ClassicDesc-Zoom
+									Text: Chrome-MainmenuPrompts-MouseControlDescClassic-DescZoom
 								LabelWithHighlight@DESC_ZOOM_MODIFIER:
 									Y: 68
 									Width: PARENT_WIDTH
 									Height: 16
 									Font: Small
-									Text: Chrome-Setting-Input-ClassicDesc-ZoomModifier
+									Text: Chrome-MainmenuPrompts-MouseControlDescClassic-DescZoomModifier
 								LabelWithHighlight@DESC_SCROLL_RIGHT:
 									Y: 85
 									Width: PARENT_WIDTH
 									Height: 16
 									Font: Small
-									Text: Chrome-Setting-Input-ClassicDesc-ScrollRight
+									Text: Chrome-MainmenuPrompts-MouseControlDescClassic-DescScrollRight
 								LabelWithHighlight@DESC_SCROLL_MIDDLE:
 									Y: 85
 									Width: PARENT_WIDTH
 									Height: 16
 									Font: Small
-									Text: Chrome-Setting-Input-ClassicDesc-ScrollMiddle
+									Text: Chrome-MainmenuPrompts-MouseControlDescClassic-DescScrollMiddle
 								Label@DESC_EDGESCROLL:
 									X: 9
 									Y: 102
 									Width: PARENT_WIDTH
 									Height: 16
 									Font: Small
-									Text: Chrome-Setting-Input-ClassicDesc-EdgeScroll
+									Text: Chrome-Setting-Input-ModernDesc-EdgeScroll
 						Container@MOUSE_CONTROL_DESC_MODERN:
 							X: 10
 							Y: 55
@@ -123,49 +123,49 @@ Container@INPUT_PANEL:
 									Width: PARENT_WIDTH
 									Height: 16
 									Font: Small
-									Text: Chrome-Setting-Input-ModernDesc-Selection
+									Text: Chrome-MainmenuPrompts-MouseControlDescClassic-DescSelection
 								LabelWithHighlight@DESC_COMMANDS:
 									Y: 17
 									Width: PARENT_WIDTH
 									Height: 16
 									Font: Small
-									Text: Chrome-Setting-Input-ModernDesc-Commands
+									Text: Chrome-MainmenuPrompts-MouseControlDescModern-DescCommands
 								LabelWithHighlight@DESC_BUILDINGS:
 									Y: 34
 									Width: PARENT_WIDTH
 									Height: 16
 									Font: Small
-									Text: Chrome-Setting-Input-ModernDesc-Buildings
+									Text: Chrome-MainmenuPrompts-MouseControlDescClassic-DescBuildings
 								LabelWithHighlight@DESC_SUPPORT:
 									Y: 51
 									Width: PARENT_WIDTH
 									Height: 16
 									Font: Small
-									Text: Chrome-Setting-Input-ModernDesc-Support
+									Text: Chrome-MainmenuPrompts-MouseControlDescClassic-DescSupport
 								LabelWithHighlight@DESC_ZOOM:
 									Y: 68
 									Width: PARENT_WIDTH
 									Height: 16
 									Font: Small
-									Text: Chrome-Setting-Input-ModernDesc-Zoom
+									Text: Chrome-MainmenuPrompts-MouseControlDescClassic-DescZoom
 								LabelWithHighlight@DESC_ZOOM_MODIFIER:
 									Y: 68
 									Width: PARENT_WIDTH
 									Height: 16
 									Font: Small
-									Text: Chrome-Setting-Input-ModernDesc-ZoomModifier
+									Text: Chrome-MainmenuPrompts-MouseControlDescClassic-DescZoomModifier
 								LabelWithHighlight@DESC_SCROLL_RIGHT:
 									Y: 85
 									Width: PARENT_WIDTH
 									Height: 16
 									Font: Small
-									Text: Chrome-Setting-Input-ModernDesc-ScrollRight
+									Text: Chrome-MainmenuPrompts-MouseControlDescClassic-DescScrollRight
 								LabelWithHighlight@DESC_SCROLL_MIDDLE:
 									Y: 85
 									Width: PARENT_WIDTH
 									Height: 16
 									Font: Small
-									Text: Chrome-Setting-Input-ModernDesc-ScrollMiddle
+									Text: Chrome-MainmenuPrompts-MouseControlDescClassic-DescScrollMiddle
 								Label@DESC_EDGESCROLL:
 									X: 9
 									Y: 102
@@ -185,7 +185,7 @@ Container@INPUT_PANEL:
 									Width: PARENT_WIDTH
 									Height: 20
 									Font: Regular
-									Text: Chrome-Setting-Input-EdgePanning
+									Text: Chrome-MainMenu-Prompts-Scroll
 				Container@ROW:
 					Width: PARENT_WIDTH - 24
 					Height: 20

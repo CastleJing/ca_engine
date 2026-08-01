@@ -94,7 +94,7 @@ Background@MISSIONBROWSER_PANEL:
 							Width: 135
 							Height: 25
 							Font: Regular
-							Text: Chrome-MissionBrowser-Difficulty
+							Text: Sys-GameSpeed-Normal
 							TooltipText: Chrome-MissionBrowser-DifficultyDropdown-Desc
 							PanelRoot: MISSION_DROPDOWN_PANEL_ROOT
 							TooltipContainer: TOOLTIP_CONTAINER
