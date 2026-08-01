@@ -1212,6 +1212,7 @@
 	"Game-ObserverStatsLogic-StatsOption-Combat": "Combat",
 	"Game-ObserverStatsLogic-StatsOption-EarningsGraph": "Earnings (graph)",
 	"Game-ObserverStatsLogic-StatsOption-Economy": "Economy",
+	"Game-ObserverStatsLogic-StatsOption-EconomyDamage": "Economy Damage",
 	"Game-ObserverStatsLogic-StatsOption-Production": "Production",
 	"Game-ObserverStatsLogic-StatsOption-SupportPowers": "Support Powers",
 	"Game-ObserverStatsLogic-StatsOption-TeamArmyGraph": "Team Value (graph)",
