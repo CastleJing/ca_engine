@@ -26,7 +26,7 @@ namespace OpenRA.Mods.Common.Commands
 		const string AvailableCommands = "Game-Commands-HelpCommand-AvailableCommands";
 
 		
-		const string NoDescription = "description-no-description";
+		const string NoDescription = "Chrome-HelpCommand-NoDescription";
 
 		
 		const string HelpDescription = "description-help-description";
