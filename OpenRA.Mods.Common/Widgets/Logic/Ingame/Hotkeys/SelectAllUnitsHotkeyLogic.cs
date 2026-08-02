@@ -27,9 +27,9 @@ namespace OpenRA.Mods.Common.Widgets.Logic.Ingame
 
 		public readonly string ClickSound = ChromeMetrics.Get<string>("ClickSound");
 
-		const string SelectedUnitsAcrossScreen = "selected-units-across-screen";
+		const string SelectedUnitsAcrossScreen = "Game-Hotkey-SelectedUnitsAcrossScreen";
 
-		const string SelectedUnitsAcrossMap = "selected-units-across-map";
+		const string SelectedUnitsAcrossMap = "Game-Hotkey-SelectedUnitsAcrossMap";
 
 		[ObjectCreator.UseCtor]
 		public SelectAllUnitsHotkeyLogic(Widget widget, ModData modData, WorldRenderer worldRenderer, World world, Dictionary<string, MiniYaml> logicArgs)
