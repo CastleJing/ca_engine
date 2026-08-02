@@ -21,7 +21,7 @@ namespace OpenRA.Mods.Common.LoadScreens
 	public sealed class LogoStripeLoadScreen : SheetLoadScreen
 	{
 		
-		const string Loading = "loadscreen-loading";
+		const string Loading = "Chrome-LoadScreen-Loading";
 
 		Rectangle stripeRect;
 		float2 logoPos;

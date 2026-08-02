@@ -23,13 +23,13 @@ namespace OpenRA.Mods.Common.Widgets.Logic
 	public class MapMarkerTilesLogic : ChromeLogic
 	{
 		
-		const string MarkerMirrorModeNone = "mirror-mode.none";
+		const string MarkerMirrorModeNone = "Chrome-MapMarkerTiles-MirrorModeNone";
 
 		
-		const string MarkerMirrorModeFlip = "mirror-mode.flip";
+		const string MarkerMirrorModeFlip = "Chrome-MapMarkerTiles-MirrorModeFlip";
 
 		
-		const string MarkerMirrorModeRotate = "mirror-mode.rotate";
+		const string MarkerMirrorModeRotate = "Chrome-MapMarkerTiles-MirrorModeRotate";
 
 		readonly EditorActionManager editorActionManager;
 		readonly MarkerLayerOverlay markerLayerTrait;

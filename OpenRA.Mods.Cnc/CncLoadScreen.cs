@@ -20,7 +20,7 @@ namespace OpenRA.Mods.Cnc
 	public sealed class CncLoadScreen : SheetLoadScreen
 	{
 		
-		const string Loading = "loadscreen-loading";
+		const string Loading = "Chrome-LoadScreen-Loading";
 
 		int loadTick;
 
