@@ -529,7 +529,7 @@ namespace OpenRA.Mods.Common.Widgets
 
 			if (hasPrefix)
 			{
-				var prefix = notification.Prefix + ":";
+				var prefix = Game.Translate(notification.Prefix) + ":";
 				var prefixSize = Game.Renderer.Fonts[prefixLabel.Font].Measure(prefix);
 				var prefixOffset = prefixSize.X + prefixLabel.Bounds.X;
 
