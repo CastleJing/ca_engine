@@ -70,6 +70,12 @@ namespace OpenRA.Mods.Common.Widgets.Logic
 			mo.ObjectiveAdded += RedrawObjectives;
 		}
 
+		static readonly Dictionary<string, string> ObjectiveTypeKeys = new()
+		{
+			["Primary"] = "Game-ObjectiveType-Primary",
+			["Secondary"] = "Game-ObjectiveType-Secondary",
+		};
+
 		static void PopulateObjectivesList(MissionObjectives mo, ScrollPanelWidget parent, ContainerWidget template)
 		{
 			parent.RemoveChildren();
@@ -78,7 +84,7 @@ namespace OpenRA.Mods.Common.Widgets.Logic
 			{
 				var widget = template.Clone();
 				var label = widget.Get<LabelWidget>("OBJECTIVE_TYPE");
-				label.GetText = () => Game.Translate(objective.Type);
+				label.GetText = () => Game.Translate(ObjectiveTypeKeys.GetValueOrDefault(objective.Type, objective.Type));
 
 				var checkbox = widget.Get<CheckboxWidget>("OBJECTIVE_STATUS");
 				checkbox.IsChecked = () => objective.State != ObjectiveState.Incomplete;
