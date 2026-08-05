@@ -1,27 +1,27 @@
 Container@HOTKEYS_PANEL:
 	Logic: HotkeysSettingsLogic
 		HotkeyGroups:
-			hotkey-group-game-commands:
+			Chrome-Setting-Hotkey-HotkeyGroups-GameCommands:
 				Types: OrderGenerator, World, Menu
-			hotkey-group-viewport-commands:
+			Chrome-Setting-Hotkey-HotkeyGroups-ViewportCommands:
 				Types: Viewport
-			hotkey-group-observer-replay-commands:
+			Chrome-Setting-Hotkey-HotkeyGroups-ObserverReplayCommands:
 				Types: Observer, Replay
-			hotkey-group-unit-commands:
+			Chrome-Setting-Hotkey-HotkeyGroups-UnitCommands:
 				Types: Unit
-			hotkey-group-unit-stance-commands:
+			Chrome-Setting-Hotkey-HotkeyGroups-UnitStanceCommands:
 				Types: Stance
-			hotkey-group-production-commands:
+			Chrome-Setting-Hotkey-HotkeyGroups-ProductionCommands:
 				Types: Production, ProductionSlot
-			hotkey-group-support-power-commands:
+			Chrome-Setting-Hotkey-HotkeyGroups-SupportPowerCommands:
 				Types: SupportPower
-			hotkey-group-music-commands:
+			Chrome-Setting-Hotkey-HotkeyGroups-MusicCommands:
 				Types: Music
-			hotkey-group-chat-commands:
+			Chrome-Setting-Hotkey-HotkeyGroups-ChatCommands:
 				Types: Chat
-			hotkey-group-control-groups:
+			Chrome-Setting-Hotkey-HotkeyGroups-ControlGroups:
 				Types: ControlGroups
-			hotkey-group-editor-commands:
+			Chrome-Setting-Hotkey-HotkeyGroups-EditorCommands:
 				Types: Editor
 	Width: PARENT_WIDTH
 	Height: PARENT_HEIGHT
