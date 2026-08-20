@@ -25,14 +25,14 @@ Container@LOBBY_PLAYER_BIN:
 					X: 270
 					Width: 140
 					Height: 25
-					Text: Game-CA-InfoStats-Faction
+					Text: Chrome-LobbyPlayer-Faction
 					Align: Center
 					Font: Bold
 				Label@LABEL_LOBBY_TEAM:
 					X: 420
 					Width: 48
 					Height: 25
-					Text: Chrome-InGameChat-Team
+					Text: Chrome-LobbyPlayer-Team
 					Align: Center
 					Font: Bold
 				Label@LABEL_LOBBY_HANDICAP:

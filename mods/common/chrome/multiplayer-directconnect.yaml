@@ -45,7 +45,7 @@ Background@DIRECTCONNECT_PANEL:
 			Y: PARENT_HEIGHT - 45
 			Width: 160
 			Height: 25
-			Text: Chrome-MPBrowser-JoinButton
+			Text: Chrome-MPDriectConnect-OkButton
 			Font: Bold
 			Key: return
 		Button@BACK_BUTTON:
@@ -53,6 +53,6 @@ Background@DIRECTCONNECT_PANEL:
 			Y: PARENT_HEIGHT - 45
 			Width: 160
 			Height: 25
-			Text: Keycode-Cancel
+			Text: Chrome-MPDriectConnect-BackButton
 			Font: Bold
 			Key: escape

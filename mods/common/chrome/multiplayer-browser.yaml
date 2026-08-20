@@ -29,7 +29,7 @@ Background@MULTIPLAYER_PANEL:
 					X: 382
 					Width: 85
 					Height: 25
-					Text: Chrome-Lobby-Players
+					Text: Chrome-MPBrowser-Players
 					Font: Bold
 				Label@LOCATION:
 					X: 472
@@ -245,7 +245,7 @@ Background@MULTIPLAYER_PANEL:
 			Y: PARENT_HEIGHT - HEIGHT - 20
 			Width: 100
 			Height: 25
-			Text: Chrome-Editor-NewMap-Create
+			Text: Chrome-MPBrowser-CreateHost
 			Font: Bold
 		Button@BACK_BUTTON:
 			Key: escape
@@ -253,6 +253,6 @@ Background@MULTIPLAYER_PANEL:
 			Y: PARENT_HEIGHT - HEIGHT - 20
 			Width: 174
 			Height: 25
-			Text: Chrome-MainMenu-Back
+			Text: Chrome-MPBrowser-BackButton
 			Font: Bold
 		TooltipContainer@TOOLTIP_CONTAINER:

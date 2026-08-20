@@ -17,7 +17,7 @@ Container@CHAT_CONTAINER:
 					Y: PARENT_HEIGHT - HEIGHT
 					Width: 50
 					Height: 25
-					Text: Chrome-InGameChat-Team
+					Text: Chrome-InGameInfoChat-Team
 					Font: Bold
 					Key: ToggleChatMode
 					TooltipText: Chrome-Chat-ModeTooltip

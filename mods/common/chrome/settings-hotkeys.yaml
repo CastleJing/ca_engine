@@ -146,7 +146,7 @@ Container@HOTKEYS_PANEL:
 							Y: 20
 							Width: 65
 							Height: 25
-							Text: Keycode-Clear
+							Text: Chrome-Setting-Hotkey-Clear
 							Font: Bold
 							TooltipText: Chrome-Setting-Hotkey-Clear-Tooltip
 							TooltipContainer: SETTINGS_TOOLTIP_CONTAINER
@@ -156,7 +156,7 @@ Container@HOTKEYS_PANEL:
 							Y: 20
 							Width: 65
 							Height: 25
-							Text: Chrome-Setting-ResetButton
+							Text: Chrome-Setting-Hotkey-Reset
 							Font: Bold
 							TooltipText: Chrome-Setting-Hotkey-Reset-Tooltip
 							TooltipContainer: SETTINGS_TOOLTIP_CONTAINER
