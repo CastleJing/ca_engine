@@ -49,7 +49,7 @@ ScrollPanel@MULTIPLAYER_FILTER_PANEL:
 			Y: 5
 			Width: PARENT_WIDTH - 29
 			Height: 20
-			Text: Game-ServerListLogic-Waiting
+			Text: Chrome-MPBrowserPanels-Waiting
 			TextColor: 32CD32
 			Font: Regular
 		Checkbox@EMPTY:
@@ -57,7 +57,7 @@ ScrollPanel@MULTIPLAYER_FILTER_PANEL:
 			Y: 30
 			Width: PARENT_WIDTH - 29
 			Height: 20
-			Text: Game-Trait-Pluggable-Empty
+			Text: Chrome-MPBrowserPanels-Empty
 			Font: Regular
 		Checkbox@PASSWORD_PROTECTED:
 			X: 5

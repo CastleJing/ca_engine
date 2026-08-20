@@ -206,7 +206,7 @@ Container@LOCAL_PROFILE_PANEL:
 					Width: 70
 					Height: 20
 					Font: TinyBold
-					Text: Chrome-PlayerProfile-ConnectError-RetryButton
+					Text: Chrome-Connection-RetryButton
 
 Container@PLAYER_PROFILE_BADGES_INSERT:
 	Logic: PlayerProfileBadgesLogic

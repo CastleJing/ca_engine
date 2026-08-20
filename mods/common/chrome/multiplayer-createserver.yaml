@@ -30,7 +30,7 @@ Background@MULTIPLAYER_CREATESERVER_PANEL:
 			Width: 105
 			Height: 25
 			Align: Right
-			Text: Chrome-Connection-Password
+			Text: Chrome-MPCreateServer-Passwd
 		PasswordField@PASSWORD:
 			X: 110
 			Y: 80
@@ -128,14 +128,14 @@ Background@MULTIPLAYER_CREATESERVER_PANEL:
 					Height: 25
 					Font: Tiny
 					Align: Left
-					Text: Chrome-MPCreateServer-Notice-UpnpAdvertising
+					Text: Chrome-MPCreateServer-Notice-NoUpnpAdvertising
 				Label@FIREWALL:
 					Y: 12
 					Width: 305
 					Height: 25
 					Font: Tiny
 					Align: Left
-					Text: Chrome-MPCreateServer-Notice-LanFirewall
+					Text: Chrome-MPCreateServer-Notice-NoUpnpFirewall
 				Label@PORTFORWARD_A:
 					Y: 24
 					Width: 305
@@ -184,7 +184,7 @@ Background@MULTIPLAYER_CREATESERVER_PANEL:
 					Height: 25
 					Font: Tiny
 					Align: Left
-					Text: Chrome-MPCreateServer-Notice-LanFirewall
+					Text: Chrome-MPCreateServer-Notice-UpnpFirewall
 				Label@PORTFORWARD_A:
 					Y: 24
 					Width: 305
@@ -209,14 +209,14 @@ Background@MULTIPLAYER_CREATESERVER_PANEL:
 			Y: PARENT_HEIGHT - 45
 			Width: 120
 			Height: 25
-			Text: Chrome-Lobby-ChangeMap
+			Text: Chrome-MPCreateServer-ChangeMap
 			Font: Bold
 		Button@BACK_BUTTON:
 			X: PARENT_WIDTH - WIDTH - 20
 			Y: PARENT_HEIGHT - 45
 			Width: 120
 			Height: 25
-			Text: Chrome-MainMenu-Back
+			Text: Chrome-MPCreateServer-BackButton
 			Font: Bold
 			Key: escape
 		Button@CREATE_BUTTON:
@@ -225,6 +225,6 @@ Background@MULTIPLAYER_CREATESERVER_PANEL:
 			Y: PARENT_HEIGHT - 45
 			Width: 120
 			Height: 25
-			Text: Chrome-Editor-NewMap-Create
+			Text: Chrome-MPCreateServer-OkButton
 			Font: Bold
 		TooltipContainer@TOOLTIP_CONTAINER:

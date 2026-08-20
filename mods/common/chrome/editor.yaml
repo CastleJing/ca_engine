@@ -68,7 +68,7 @@ Background@NEW_MAP_BG:
 			Y: PARENT_HEIGHT - 45
 			Width: 120
 			Height: 25
-			Text: Chrome-Editor-CancelButton
+			Text: Chrome-Editor-NewMap-Cancel
 			Font: Bold
 			Key: escape
 
@@ -84,7 +84,7 @@ Background@SAVE_MAP_PANEL:
 			Y: 21
 			Width: 250
 			Height: 25
-			Text: Hotkey-EditorQuickSave
+			Text: Chrome-Editor-SaveMap-Title
 			Align: Center
 			Font: Bold
 		Label@TITLE_LABEL:
@@ -817,7 +817,7 @@ Container@EDITOR_WORLD_ROOT:
 					Height: 25
 					Key: EditorTilesTab
 					TooltipTemplate: BUTTON_TOOLTIP
-					TooltipText: Chrome-Editor-TilesTab
+					TooltipText: Chrome-Editor-TabContainer-TilesTooltip
 					TooltipContainer: TOOLTIP_CONTAINER
 					Children:
 						Image@ICON:
@@ -831,7 +831,7 @@ Container@EDITOR_WORLD_ROOT:
 					Height: 25
 					Key: EditorOverlaysTab
 					TooltipTemplate: BUTTON_TOOLTIP
-					TooltipText: Chrome-Editor-OverlaysTab
+					TooltipText: Chrome-Editor-TabContainer-OverlaysTooltip
 					TooltipContainer: TOOLTIP_CONTAINER
 					Children:
 						Image@ICON:
@@ -845,7 +845,7 @@ Container@EDITOR_WORLD_ROOT:
 					Height: 25
 					Key: EditorActorsTab
 					TooltipTemplate: BUTTON_TOOLTIP
-					TooltipText: Chrome-Editor-ActorsTab
+					TooltipText: Chrome-Editor-TabContainer-ActorsTooltip
 					TooltipContainer: TOOLTIP_CONTAINER
 					Children:
 						Image@ICON:
@@ -873,7 +873,7 @@ Container@EDITOR_WORLD_ROOT:
 					Height: 25
 					Key: EditorHistoryTab
 					TooltipTemplate: BUTTON_TOOLTIP
-					TooltipText: Chrome-Editor-HistoryTab
+					TooltipText: Chrome-Editor-TabContainer-HistoryTooltip
 					TooltipContainer: TOOLTIP_CONTAINER
 					Children:
 						Image@ICON:
@@ -889,7 +889,7 @@ Container@EDITOR_WORLD_ROOT:
 			Width: 60
 			Height: 25
 			Text: Chrome-Editor-MenuButton
-			TooltipText: Chrome-Editor-MenuButton
+			TooltipText: Chrome-Editor-MenuButton-Tooltip
 			TooltipContainer: TOOLTIP_CONTAINER
 			Font: Bold
 			Key: escape
@@ -897,7 +897,7 @@ Container@EDITOR_WORLD_ROOT:
 			X: 70
 			Height: 25
 			Width: 70
-			Text: Hotkey-EditorUndo
+			Text: Chrome-Editor-UndoButton
 			Font: Bold
 			Key: EditorUndo
 			TooltipTemplate: BUTTON_TOOLTIP
@@ -907,7 +907,7 @@ Container@EDITOR_WORLD_ROOT:
 			X: 150
 			Height: 25
 			Width: 70
-			Text: Hotkey-EditorRedo
+			Text: Chrome-Editor-RedoButton
 			Font: Bold
 			Key: EditorRedo
 			TooltipTemplate: BUTTON_TOOLTIP
@@ -916,7 +916,7 @@ Container@EDITOR_WORLD_ROOT:
 		Button@COPY_BUTTON:
 			X: 230
 			Height: 25
-			Text: Hotkey-EditorCopy
+			Text: Chrome-Editor-WorldRoot-CopyLabel
 			Width: 70
 			Font: Bold
 			Key: EditorCopy
@@ -927,7 +927,7 @@ Container@EDITOR_WORLD_ROOT:
 			X: 310
 			Width: 70
 			Height: 25
-			Text: Hotkey-EditorPaste
+			Text: Chrome-Editor-WorldRoot-PasteLabel
 			Font: Bold
 			Key: EditorPaste
 			TooltipTemplate: BUTTON_TOOLTIP
@@ -937,7 +937,7 @@ Container@EDITOR_WORLD_ROOT:
 			X: 390
 			Width: 140
 			Height: 25
-			Text: Chrome-Editor-OverlaysTab
+			Text: Chrome-Editor-WorldRoot-OverlayDropdown
 			Font: Bold
 		Label@COORDINATE_LABEL:
 			X: 540

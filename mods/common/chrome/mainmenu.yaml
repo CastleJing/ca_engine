@@ -66,14 +66,14 @@ Container@MAINMENU:
 							Y: 140
 							Width: 140
 							Height: 30
-							Text: Chrome-MainMenu-Settings
+							Text: Chrome-Setting-Title
 							Font: Bold
 						Button@EXTRAS_BUTTON:
 							X: PARENT_WIDTH / 2 - WIDTH / 2
 							Y: 180
 							Width: 140
 							Height: 30
-							Text: Chrome-MainMenu-Extras
+							Text: Chrome-ExtraMenu-Title
 							Font: Bold
 						Button@CONTENT_BUTTON:
 							X: PARENT_WIDTH / 2 - WIDTH / 2
@@ -120,7 +120,7 @@ Container@MAINMENU:
 							Y: 140
 							Width: 140
 							Height: 30
-							Text: Chrome-GameSaveBrowser-Load
+							Text: Chrome-SingleplayerMenu-Load
 							Font: Bold
 						Button@BACK_BUTTON:
 							X: PARENT_WIDTH / 2 - WIDTH / 2
@@ -139,7 +139,7 @@ Container@MAINMENU:
 							Y: 20
 							Width: 200
 							Height: 30
-							Text: Chrome-MainMenu-Extras
+							Text: Chrome-ExtraMenu-Title
 							Align: Center
 							Font: Bold
 						Button@REPLAYS_BUTTON:
@@ -168,14 +168,14 @@ Container@MAINMENU:
 							Y: 180
 							Width: 140
 							Height: 30
-							Text: Chrome-AssetBrowser-Title
+							Text: Chrome-ExtraMenu-AssetBrowser
 							Font: Bold
 						Button@CREDITS_BUTTON:
 							X: PARENT_WIDTH / 2 - WIDTH / 2
 							Y: 220
 							Width: 140
 							Height: 30
-							Text: Chrome-Credits-Title
+							Text: Chrome-ExtraMenu-Credits
 							Font: Bold
 						Button@BACK_BUTTON:
 							X: PARENT_WIDTH / 2 - WIDTH / 2
@@ -202,7 +202,7 @@ Container@MAINMENU:
 							Y: 60
 							Width: 140
 							Height: 30
-							Text: Chrome-Editor-NewMap-Title
+							Text: Chrome-MapEditorMenu-NewMap
 							Font: Bold
 						Button@LOAD_MAP_BUTTON:
 							X: PARENT_WIDTH / 2 - WIDTH / 2

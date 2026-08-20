@@ -35,7 +35,7 @@ Container@INPUT_PANEL:
 									Width: PARENT_WIDTH
 									Height: 20
 									Font: Regular
-									Text: Chrome-MainMenu-Prompts-Mouse
+									Text: Chrome-Setting-Input-ControlSchema
 								DropDownButton@MOUSE_CONTROL_DROPDOWN:
 									Y: 25
 									Width: PARENT_WIDTH
@@ -113,7 +113,7 @@ Container@INPUT_PANEL:
 									Width: PARENT_WIDTH
 									Height: 16
 									Font: Small
-									Text: Chrome-Setting-Input-ModernDesc-EdgeScroll
+									Text: Chrome-Setting-Input-ClassicDesc-EdgeScroll
 						Container@MOUSE_CONTROL_DESC_MODERN:
 							X: 10
 							Y: 55

@@ -116,7 +116,7 @@ Background@MAPCHOOSER_PANEL:
 					Height: 24
 					Font: Bold
 					Align: Right
-					Text: Chrome-Editor-Filter
+					Text: Chrome-MapChooser-Filter
 				TextField@MAPFILTER_INPUT:
 					X: 45
 					Width: 150
@@ -184,7 +184,7 @@ Background@MAPCHOOSER_PANEL:
 			Y: PARENT_HEIGHT - 45
 			Width: 120
 			Height: 25
-			Text: Chrome-MainMenu-Back
+			Text: Chrome-MapChooser-BackButton
 			Font: Bold
 			Key: escape
 		TooltipContainer@TOOLTIP_CONTAINER:

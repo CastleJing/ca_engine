@@ -12,7 +12,7 @@ Container@SKIRMISH_STATS:
 					Width: 482
 					Height: 25
 					Font: MediumBold
-					Text: Game-CA-InfoStats-MissionLabel
+					Text: Chrome-InGameInfoStats-Mission
 				Label@STATS_STATUS:
 					X: 100
 					Y: 22
@@ -37,19 +37,19 @@ Container@SKIRMISH_STATS:
 					X: 10
 					Width: 210
 					Height: 25
-					Text: Chrome-Setting-Player
+					Text: Chrome-InGameInfoStats-Name
 					Font: Bold
 				Label@FACTION:
 					X: 230
 					Width: 120
 					Height: 25
-					Text: Game-CA-InfoStats-Faction
+					Text: Chrome-InGameInfoStats-Faction
 					Font: Bold
 				Label@SCORE:
 					X: 397
 					Width: 60
 					Height: 25
-					Text: Game-CA-InfoStats-Score
+					Text: Chrome-InGameInfoStats-Score
 					Font: Bold
 				Label@ACTIONS:
 					X: 457

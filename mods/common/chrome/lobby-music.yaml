@@ -11,7 +11,7 @@ Container@LOBBY_MUSIC_BIN:
 				Label@MUSIC:
 					Width: 268
 					Height: 25
-					Text: Chrome-Lobby-Music
+					Text: Chrome-LobbyMusic-Music
 					Align: Center
 					Font: Bold
 				Label@TITLE:
