@@ -192,7 +192,7 @@ namespace OpenRA.Mods.Common.Widgets.Logic
 
 			if (loosePreviews.Count != 0)
 			{
-				CreateMissionGroup("Missions", loosePreviews, onExit);
+				CreateMissionGroup("Game-MissionBrowserLogic-Missions", loosePreviews, onExit);
 				allPreviews.AddRange(loosePreviews);
 			}
 
@@ -263,7 +263,7 @@ namespace OpenRA.Mods.Common.Widgets.Logic
 		void CreateMissionGroup(string title, IEnumerable<MapPreview> previews, Action onExit)
 		{
 			var header = ScrollItemWidget.Setup(headerTemplate, () => false, () => { });
-			header.Get<LabelWidget>("LABEL").GetText = () => title;
+			header.Get<LabelWidget>("LABEL").GetText = () => Game.Translate(title);
 			missionList.AddChild(header);
 
 			foreach (var preview in previews)
