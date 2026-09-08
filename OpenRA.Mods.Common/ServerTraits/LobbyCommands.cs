@@ -1428,7 +1428,7 @@ namespace OpenRA.Mods.Common.Server
 		{
 			var missionData = server.Map.WorldActorInfo.TraitInfoOrDefault<MissionDataInfo>();
 			if (missionData != null && !string.IsNullOrEmpty(missionData.Briefing))
-				return missionData.Briefing.Replace("\\n", "\n");
+				return server.Map.Translate(missionData.Briefing).Replace("\\n", "\n");
 
 			return null;
 		}

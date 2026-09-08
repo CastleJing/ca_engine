@@ -606,8 +606,8 @@ namespace OpenRA.Traits
 	{
 		static readonly Dictionary<string, string> BoolValues = new()
 		{
-			{ true.ToString(), "Enabled" },
-			{ false.ToString(), "Disabled" }
+			{ true.ToString(), "Game-Trait-LobbyBoleanOption-EnableState" },
+			{ false.ToString(), "Game-Trait-LobbyBoleanOption-DisableState" }
 		};
 
 		public LobbyBooleanOption(MapPreview map, string id, string name, string description, bool visible, int displayorder, bool defaultValue, bool locked)
@@ -615,7 +615,7 @@ namespace OpenRA.Traits
 
 		public override string Label(string newValue)
 		{
-			return BoolValues[newValue].ToLowerInvariant();
+			return Game.Translate(BoolValues[newValue]);
 		}
 	}
 
