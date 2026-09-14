@@ -271,6 +271,7 @@
 	"Chrome-InGameInfoStats-Name": "玩家",
 	"Chrome-InGameInfoStats-Score": "分数",
 	"Chrome-InGameInfoStats-Stats": "击败所有敌人！",
+	"Chrome-InGameObserver-ArmyValues-Heading": "所选单位价值",
 	"Chrome-InGameObserver-100Button-Label": "100%",
 	"Chrome-InGameObserver-100Button-Tooltip": "常速",
 	"Chrome-InGameObserver-133Button-Tooltip": "较快",
