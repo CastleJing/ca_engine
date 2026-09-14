@@ -23,6 +23,7 @@ namespace OpenRA.Platforms.Default
 	{
 		internal const uint OK = 0x00;
 		internal const int FT_LOAD_RENDER = 0x04;
+		internal const int FT_LOAD_DEFAULT = 0x00;
 
 		internal const int MetricsWidthOffset = 0; // offsetof(FT_Glyph_Metrics, width)
 		internal const int BitmapPitchOffset = 8; // offsetof(FT_Bitmap, pitch)
@@ -64,6 +65,7 @@ namespace OpenRA.Platforms.Default
 		static IntPtr library = IntPtr.Zero;
 		readonly GCHandle faceHandle;
 		readonly IntPtr face;
+		readonly object faceLock = new();
 		bool disposed;
 
 		public FreeTypeFont(byte[] data)
@@ -77,6 +79,14 @@ namespace OpenRA.Platforms.Default
 		}
 
 		public FontGlyph CreateGlyph(char c, int size, float deviceScale)
+		{
+			// The FreeType face is not thread-safe: background text measurement may run
+			// concurrently with glyph rasterization on the main thread.
+			lock (faceLock)
+				return CreateGlyphInternal(c, size, deviceScale);
+		}
+
+		FontGlyph CreateGlyphInternal(char c, int size, float deviceScale)
 		{
 			var scaledSize = (uint)(size * deviceScale);
 			if (FreeType.FT_Set_Pixel_Sizes(face, scaledSize, scaledSize) != FreeType.OK)
@@ -127,6 +137,28 @@ namespace OpenRA.Platforms.Default
 			}
 
 			return g;
+		}
+
+		public int GetAdvance(char c, int size, float deviceScale)
+		{
+			lock (faceLock)
+			{
+				var scaledSize = (uint)(size * deviceScale);
+				if (FreeType.FT_Set_Pixel_Sizes(face, scaledSize, scaledSize) != FreeType.OK)
+					return 0;
+
+				// Load the metrics only (no FT_LOAD_RENDER): this never touches a bitmap,
+				// so it is cheap and can be used by background text measurement.
+				if (FreeType.FT_Load_Char(face, c, FreeType.FT_LOAD_DEFAULT) != FreeType.OK)
+					return 0;
+
+				var glyph = Marshal.ReadIntPtr(IntPtr.Add(face, FreeType.FaceRecGlyphOffset));
+				var metrics = IntPtr.Add(glyph, FreeType.GlyphSlotMetricsOffset);
+				var metricsAdvance = Marshal.ReadIntPtr(IntPtr.Add(metrics, FreeType.MetricsAdvanceOffset));
+
+				// Convert FreeType's 26.6 fixed point format to integers by discarding fractional bits
+				return (int)metricsAdvance >> 6;
+			}
 		}
 
 		public void Dispose()

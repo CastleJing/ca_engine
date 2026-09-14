@@ -10,6 +10,7 @@
 #endregion
 
 using System;
+using System.Collections.Concurrent;
 using System.Collections.Generic;
 using OpenRA.Primitives;
 using OpenRA.Support;
@@ -25,6 +26,11 @@ namespace OpenRA.Graphics
 		readonly Cache<char, GlyphInfo> glyphs;
 		readonly Cache<(char C, int Radius), Sprite> contrastGlyphs;
 		readonly Cache<int, float[]> dilationElements;
+
+		// Advance widths are cached separately from the rasterized glyphs so that text can be
+		// measured (and wrapped) from background threads: this path never allocates a texture
+		// sheet entry and the dictionary is safe for concurrent access.
+		readonly ConcurrentDictionary<char, int> advances = new();
 
 		float deviceScale;
 
@@ -80,6 +86,7 @@ namespace OpenRA.Graphics
 		{
 			deviceScale = scale;
 			glyphs.Clear();
+			advances.Clear();
 			contrastGlyphs.Clear();
 		}
 
@@ -272,11 +279,27 @@ namespace OpenRA.Graphics
 
 		float LineWidth(ReadOnlySpan<char> line)
 		{
+			var scale = deviceScale;
 			var result = 0f;
 			foreach (var c in line)
-				result += glyphs[c].Advance;
+				result += GetAdvance(c);
 
-			return result / deviceScale;
+			return result / scale;
+		}
+
+		/// <summary>
+		/// Returns the advance width of a code unit in device pixels. Only glyph metrics are
+		/// queried - no texture sheet entry is created - so this is safe to call from background
+		/// threads (e.g. for text wrapping in the mission browser).
+		/// </summary>
+		int GetAdvance(char c)
+		{
+			if (advances.TryGetValue(c, out var advance))
+				return advance;
+
+			advance = font.GetAdvance(c, size, deviceScale);
+			advances[c] = advance;
+			return advance;
 		}
 
 		GlyphInfo CreateGlyph(char c)
@@ -299,6 +322,9 @@ namespace OpenRA.Graphics
 				Advance = glyph.Advance,
 				Offset = glyph.Offset
 			};
+
+			// Keep the measurement cache in sync with the rasterized glyph.
+			advances.TryAdd(c, (int)glyph.Advance);
 
 			var dest = s.Sheet.GetData();
 			var destStride = s.Sheet.Size.Width * 4;
