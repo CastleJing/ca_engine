@@ -271,6 +271,7 @@
 	"Chrome-InGameInfoStats-Name": "Player",
 	"Chrome-InGameInfoStats-Score": "Score",
 	"Chrome-InGameInfoStats-Stats": "Destroy all opposition!",
+	"Chrome-InGameObserver-ArmyValues-Heading": "Selected Unit Values",
 	"Chrome-InGameObserver-100Button-Label": "100%",
 	"Chrome-InGameObserver-100Button-Tooltip": "Regular speed",
 	"Chrome-InGameObserver-133Button-Tooltip": "133% speed",
