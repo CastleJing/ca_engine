@@ -197,6 +197,13 @@ namespace OpenRA
 	public interface IFont : IDisposable
 	{
 		FontGlyph CreateGlyph(char c, int size, float deviceScale);
+
+		/// <summary>
+		/// Returns the horizontal advance of a code unit in device pixels, without rasterizing it.
+		/// This only reads glyph metrics, so it is safe to call from background threads (it never
+		/// touches texture sheets); implementations must still serialize access to the font face.
+		/// </summary>
+		int GetAdvance(char c, int size, float deviceScale);
 	}
 
 	public struct FontGlyph
