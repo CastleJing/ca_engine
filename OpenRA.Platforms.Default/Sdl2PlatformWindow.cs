@@ -226,6 +226,13 @@ namespace OpenRA.Platforms.Default
 
 				const SDL.SDL_WindowFlags WindowFlags = SDL.SDL_WindowFlags.SDL_WINDOW_OPENGL | SDL.SDL_WindowFlags.SDL_WINDOW_ALLOW_HIGHDPI;
 
+				// Let the platform input method display its own UI (the candidate window): SDL
+				// suppresses it by default and does not draw a replacement, so an IME would accept
+				// input but never show any candidates. SDL reads this hint exactly once, while it
+				// initialises the input method for a window, so it must be in place before the
+				// window exists. The pre-edit string is drawn by our own text fields either way.
+				SDL.SDL_SetHint(SDL.SDL_HINT_IME_SHOW_UI, "1");
+
 				// HiDPI doesn't work properly on OSX with (legacy) fullscreen mode
 				if (Platform.CurrentPlatform == PlatformType.OSX && windowMode == WindowMode.Fullscreen)
 					SDL.SDL_SetHint(SDL.SDL_HINT_VIDEO_HIGHDPI_DISABLED, "1");
@@ -355,15 +362,14 @@ namespace OpenRA.Platforms.Default
 
 			SDL.SDL_SetModState(SDL.SDL_Keymod.KMOD_NONE);
 
-			// Let the platform input method display its candidate window: SDL keeps it disabled by
-			// default, which is why an IME could previously accept input but never show candidates.
-			// The pre-edit string is drawn by our own text fields, so SDL's internal editing
-			// overlay stays off.
-			SDL.SDL_SetHint(SDL.SDL_HINT_IME_SHOW_UI, "1");
-
-			// Text input is opt-in: it is only enabled while a text field has keyboard focus,
-			// so that an active input method never swallows gameplay hotkeys.
-			SDL.SDL_StopTextInput();
+			// Text input is opt-in: only a focused text field enables it, so that an active input
+			// method never swallows gameplay hotkeys. A newly created window already has text input
+			// disabled, and calling SDL_StopTextInput() unconditionally here would run SDL's IME
+			// teardown (ImmAssociateContext(hwnd, NULL)) before the window has ever been focused,
+			// which leaves some Windows IMEs (e.g. Microsoft Pinyin) without their candidate window
+			// for the rest of the session.
+			if (SDL.SDL_IsTextInputActive() == SDL.SDL_bool.SDL_TRUE)
+				SDL.SDL_StopTextInput();
 
 			Log.Write("debug", $"[IME] videoDriver={SDL.SDL_GetCurrentVideoDriver()} textInputActive={SDL.SDL_IsTextInputActive()} " +
 				$"showUiHint={SDL.SDL_GetHint(SDL.SDL_HINT_IME_SHOW_UI)} " +
@@ -470,8 +476,24 @@ namespace OpenRA.Platforms.Default
 				h = (int)(size.Height * scale)
 			};
 
+			// Forwarding this to the platform input method is not a cheap local assignment:
+			// on Windows every call performs ImmSetCompositionWindow + ImmSetCandidateWindow
+			// on the window's input context. Text fields tick at the render framerate, so
+			// doing that unconditionally repositions the input method ~60 times per second
+			// and makes some IMEs (e.g. Microsoft Pinyin) drop or misplace their candidate
+			// window. Only forward actual caret movement.
+			if (rect.x == lastTextInputRect.x && rect.y == lastTextInputRect.y &&
+				rect.w == lastTextInputRect.w && rect.h == lastTextInputRect.h)
+				return;
+
+			lastTextInputRect = rect;
 			SDL.SDL_SetTextInputRect(ref rect);
+
+			Log.Write("debug", $"[IME] rect=({rect.x},{rect.y},{rect.w},{rect.h}) scale={scale} " +
+				$"windowSize={NativeWindowSize} surface={SurfaceSize}");
 		}
+
+		SDL.SDL_Rect lastTextInputRect = new SDL.SDL_Rect { x = -1, y = -1 };
 
 		public void SetRelativeMouseMode(bool mode)
 		{
