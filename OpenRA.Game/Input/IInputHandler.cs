@@ -20,6 +20,13 @@ namespace OpenRA
 		void OnKeyInput(KeyInput input);
 		void OnMouseInput(MouseInput input);
 		void OnTextInput(string text);
+
+		/// <summary>
+		/// Reports the input method's pre-edit (composing) string. <paramref name="start"/> and
+		/// <paramref name="length"/> describe the selection inside <paramref name="text"/>.
+		/// An empty string means that composition finished or was cancelled.
+		/// </summary>
+		void OnTextEditing(string text, int start, int length);
 	}
 
 	public enum MouseInputEvent { Down, Move, Up, Scroll }

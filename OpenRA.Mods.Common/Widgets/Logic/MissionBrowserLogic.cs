@@ -290,6 +290,10 @@ namespace OpenRA.Mods.Common.Widgets.Logic
 			var infoVideo = "";
 			var infoVideoVisible = false;
 
+			// Widget bounds must be read on the main thread; the background thread only
+			// performs rule loading, translation lookup and text measurement.
+			var descriptionWidth = description.Bounds.Width;
+
 			new Thread(() =>
 			{
 				var missionData = preview.WorldActorInfo.TraitInfoOrDefault<MissionDataInfo>();
@@ -301,7 +305,7 @@ namespace OpenRA.Mods.Common.Widgets.Logic
 					infoVideo = missionData.BackgroundVideo;
 					infoVideoVisible = infoVideo != null;
 
-					var briefing = WidgetUtils.WrapText(selectedMap.Translate(missionData.Briefing)?.Replace("\\n", "\n"), description.Bounds.Width, descriptionFont);
+					var briefing = WidgetUtils.WrapText(selectedMap.Translate(missionData.Briefing)?.Replace("\\n", "\n"), descriptionWidth, descriptionFont);
 					var height = descriptionFont.Measure(briefing).Y;
 					Game.RunAfterTick(() =>
 					{

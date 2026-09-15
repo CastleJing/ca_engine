@@ -76,6 +76,18 @@ namespace OpenRA
 		void SetRelativeMouseMode(bool mode);
 		void SetScaleModifier(float scale);
 
+		/// <summary>
+		/// Enables or disables platform text input (IME). It must only be enabled while a text
+		/// field has keyboard focus, otherwise the input method would intercept game hotkeys.
+		/// </summary>
+		void SetTextInputEnabled(bool enabled);
+
+		/// <summary>
+		/// Sets the window-space rectangle (in effective UI units) that the platform input method
+		/// should use to position its candidate window, e.g. the caret of the focused text field.
+		/// </summary>
+		void SetTextInputRect(int2 location, Size size);
+
 		GLProfile GLProfile { get; }
 
 		GLProfile[] SupportedGLProfiles { get; }
