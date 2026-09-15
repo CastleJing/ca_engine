@@ -9,32 +9,55 @@
  */
 #endregion
 
+using OpenRA.Graphics;
 using OpenRA.Mods.Common.Traits;
+using OpenRA.Primitives;
 using OpenRA.Widgets;
 
 namespace OpenRA.Mods.Common.Widgets.Logic
 {
 	sealed class GameInfoBriefingLogic : ChromeLogic
 	{
+		readonly ScrollPanelWidget mapDescriptionPanel;
+		readonly LabelWidget mapDescription;
+		readonly SpriteFont mapFont;
+		readonly MissionDataInfo missionData;
+		readonly CachedTransform<bool, string> briefingCache;
+
 		[ObjectCreator.UseCtor]
 		public GameInfoBriefingLogic(Widget widget, ModData modData, World world)
 		{
 			var previewWidget = widget.Get<MapPreviewWidget>("MAP_PREVIEW");
 			previewWidget.Preview = () => modData.MapCache[world.Map.Uid];
 
-			var mapDescriptionPanel = widget.Get<ScrollPanelWidget>("MAP_DESCRIPTION_PANEL");
-			var mapDescription = widget.Get<LabelWidget>("MAP_DESCRIPTION");
-			var mapFont = Game.Renderer.Fonts[mapDescription.Font];
+			mapDescriptionPanel = widget.Get<ScrollPanelWidget>("MAP_DESCRIPTION_PANEL");
+			mapDescription = widget.Get<LabelWidget>("MAP_DESCRIPTION");
+			mapFont = Game.Renderer.Fonts[mapDescription.Font];
 
-			var missionData = world.Map.Rules.Actors[SystemActors.World].TraitInfoOrDefault<MissionDataInfo>();
+			missionData = world.Map.Rules.Actors[SystemActors.World].TraitInfoOrDefault<MissionDataInfo>();
 			if (missionData != null)
 			{
-				var text = WidgetUtils.WrapText(Game.Translate(missionData.Briefing)?.Replace("\\n", "\n"), mapDescription.Bounds.Width, mapFont);
-				mapDescription.GetText = () => text;
-				mapDescription.Bounds.Height = mapFont.Measure(text).Y;
+				briefingCache = new CachedTransform<bool, string>(_ => WidgetUtils.WrapText(
+					Game.Translate(missionData.Briefing)?.Replace("\\n", "\n"), mapDescription.Bounds.Width, mapFont));
+
+				UpdateBriefing();
 				mapDescriptionPanel.ScrollToTop();
-				mapDescriptionPanel.Layout.AdjustChildren();
 			}
+		}
+
+		/// <summary>Translate and wrap on demand, so the briefing follows UI language changes.</summary>
+		public override void LanguageChanged()
+		{
+			if (missionData != null)
+				UpdateBriefing();
+		}
+
+		void UpdateBriefing()
+		{
+			var text = briefingCache.Update(true);
+			mapDescription.GetText = () => text;
+			mapDescription.Bounds.Height = mapFont.Measure(text).Y;
+			mapDescriptionPanel.Layout.AdjustChildren();
 		}
 	}
 }

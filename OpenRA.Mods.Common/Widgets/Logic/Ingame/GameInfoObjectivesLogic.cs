@@ -52,11 +52,8 @@ namespace OpenRA.Mods.Common.Widgets.Logic
 			}
 
 			var missionStatus = widget.Get<LabelWidget>("MISSION_STATUS");
-			var inProgress = Game.Translate(InProgress);
-			var accomplished = Game.Translate(Accomplished);
-			var failed = Game.Translate(Failed);
-			missionStatus.GetText = () => player.WinState == WinState.Undefined ? inProgress :
-				player.WinState == WinState.Won ? accomplished : failed;
+			missionStatus.GetText = () => player.WinState == WinState.Undefined ? Game.Translate(InProgress) :
+				player.WinState == WinState.Won ? Game.Translate(Accomplished) : Game.Translate(Failed);
 			missionStatus.GetColor = () => player.WinState == WinState.Undefined ? Color.White :
 				player.WinState == WinState.Won ? Color.LimeGreen : Color.Red;
 

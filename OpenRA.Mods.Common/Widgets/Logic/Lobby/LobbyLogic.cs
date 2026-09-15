@@ -83,7 +83,6 @@ namespace OpenRA.Mods.Common.Widgets.Logic
 		readonly Dictionary<TextNotificationPool, Widget> chatTemplates = new();
 		readonly TextFieldWidget chatTextField;
 		readonly CachedTransform<int, string> chatAvailableIn;
-		readonly string chatDisabled;
 
 		readonly ScrollPanelWidget players;
 
@@ -480,10 +479,7 @@ namespace OpenRA.Mods.Common.Widgets.Logic
 			};
 
 			if (skirmishMode)
-			{
-				var disconnectButtonText = Game.Translate(Back);
-				disconnectButton.GetText = () => disconnectButtonText;
-			}
+				disconnectButton.GetText = () => Game.Translate(Back);
 
 			if (logicArgs.TryGetValue("ChatTemplates", out var templateIds))
 			{
@@ -495,9 +491,7 @@ namespace OpenRA.Mods.Common.Widgets.Logic
 			}
 
 			var chatMode = lobby.Get<ButtonWidget>("CHAT_MODE");
-			var team = Game.Translate(TeamChat);
-			var all = Game.Translate(GeneralChat);
-			chatMode.GetText = () => teamChat ? team : all;
+			chatMode.GetText = () => teamChat ? Game.Translate(TeamChat) : Game.Translate(GeneralChat);
 			chatMode.OnClick = () => teamChat ^= true;
 			chatMode.IsDisabled = () => disableTeamChat || !chatEnabled;
 
@@ -538,7 +532,6 @@ namespace OpenRA.Mods.Common.Widgets.Logic
 			chatTextField.OnEscKey = _ => chatTextField.YieldKeyboardFocus();
 
 			chatAvailableIn = new CachedTransform<int, string>(x => Game.Translate(ChatAvailability, "seconds", x));
-			chatDisabled = Game.Translate(ChatDisabled);
 
 			lobbyChatPanel = lobby.Get<ScrollPanelWidget>("CHAT_DISPLAY");
 			lobbyChatPanel.RemoveChildren();
@@ -607,7 +600,7 @@ namespace OpenRA.Mods.Common.Widgets.Logic
 				if (TextNotificationsManager.ChatDisabledUntil != uint.MaxValue)
 					remaining = (int)(TextNotificationsManager.ChatDisabledUntil - Game.RunTime + 999) / 1000;
 
-				chatTextField.Text = remaining == 0 ? chatDisabled : chatAvailableIn.Update(remaining);
+				chatTextField.Text = remaining == 0 ? Game.Translate(ChatDisabled) : chatAvailableIn.Update(remaining);
 			}
 		}
 

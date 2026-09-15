@@ -152,18 +152,17 @@ namespace OpenRA.Mods.Common.Widgets.Logic
 			teamTemplate = playerStatsPanel.Get<ScrollItemWidget>("TEAM_TEMPLATE");
 
 			var statsDropDown = widget.Get<DropDownButtonWidget>("STATS_DROPDOWN");
-			StatsDropDownOption CreateStatsOption(string title, ObserverStatsPanel panel, ScrollItemWidget template, Action a)
+			StatsDropDownOption CreateStatsOption(string titleKey, ObserverStatsPanel panel, ScrollItemWidget template, Action a)
 			{
-				title = Game.Translate(title);
 				return new StatsDropDownOption
 				{
-					Title = Game.Translate(title),
+					Title = titleKey,
 					IsSelected = () => activePanel == panel,
 					OnClick = () =>
 					{
 						ClearStats();
 						playerStatsPanel.Visible = true;
-						statsDropDown.GetText = () => title;
+						statsDropDown.GetText = () => Game.Translate(titleKey);
 						activePanel = panel;
 						if (template != null)
 							AdjustStatisticsPanel(template);
@@ -178,12 +177,11 @@ namespace OpenRA.Mods.Common.Widgets.Logic
 			{
 				new()
 				{
-					Title = Game.Translate(InformationNone),
+					Title = InformationNone,
 					IsSelected = () => activePanel == ObserverStatsPanel.None,
 					OnClick = () =>
 					{
-						var informationNone = Game.Translate(InformationNone);
-						statsDropDown.GetText = () => informationNone;
+						statsDropDown.GetText = () => Game.Translate(InformationNone);
 						playerStatsPanel.Visible = false;
 						ClearStats();
 						activePanel = ObserverStatsPanel.None;
@@ -202,7 +200,7 @@ namespace OpenRA.Mods.Common.Widgets.Logic
 			ScrollItemWidget SetupItem(StatsDropDownOption option, ScrollItemWidget template)
 			{
 				var item = ScrollItemWidget.Setup(template, option.IsSelected, option.OnClick);
-				item.Get<LabelWidget>("LABEL").GetText = () => option.Title;
+				item.Get<LabelWidget>("LABEL").GetText = () => Game.Translate(option.Title);
 				return item;
 			}
 

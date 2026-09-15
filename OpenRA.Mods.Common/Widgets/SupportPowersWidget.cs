@@ -68,6 +68,11 @@ namespace OpenRA.Mods.Common.Widgets
 		SpriteFont overlayFont;
 		float2 iconOffset, holdOffset, readyOffset, timeOffset;
 
+		// ReadyText/HoldText above are yaml translation keys: keep them intact and re-derive
+		// the displayed text (and the offsets measured from it) whenever the language changes.
+		CachedTransform<string, string> holdTextCache, readyTextCache;
+		string translatedHoldText = "", translatedReadyText = "";
+
 		[CustomLintableHotkeyNames]
 		public static IEnumerable<string> LinterHotkeyNames(MiniYamlNode widgetNode, Action<string> emitError)
 		{
@@ -112,12 +117,28 @@ namespace OpenRA.Mods.Common.Widgets
 
 			iconOffset = 0.5f * IconSize.ToFloat2() + IconSpriteOffset;
 
-			HoldText = Game.Translate(HoldText);
-			holdOffset = iconOffset - overlayFont.Measure(HoldText) / 2;
-			ReadyText = Game.Translate(ReadyText);
-			readyOffset = iconOffset - overlayFont.Measure(ReadyText) / 2;
+			holdTextCache = new CachedTransform<string, string>(key => Game.Translate(key));
+			readyTextCache = new CachedTransform<string, string>(key => Game.Translate(key));
+			UpdateTranslatedText();
 
 			clock = new Animation(worldRenderer.World, ClockAnimation);
+		}
+
+		void UpdateTranslatedText()
+		{
+			var hold = holdTextCache.Update(HoldText);
+			if (hold != translatedHoldText)
+			{
+				translatedHoldText = hold;
+				holdOffset = iconOffset - overlayFont.Measure(translatedHoldText) / 2;
+			}
+
+			var ready = readyTextCache.Update(ReadyText);
+			if (ready != translatedReadyText)
+			{
+				translatedReadyText = ready;
+				readyOffset = iconOffset - overlayFont.Measure(translatedReadyText) / 2;
+			}
 		}
 
 		public class SupportPowerIcon
@@ -203,6 +224,7 @@ namespace OpenRA.Mods.Common.Widgets
 
 		public override void Draw()
 		{
+			UpdateTranslatedText();
 			timeOffset = iconOffset - overlayFont.Measure(WidgetUtils.FormatTime(0, worldRenderer.World.Timestep)) / 2;
 
 			// Icons
@@ -235,11 +257,11 @@ namespace OpenRA.Mods.Common.Widgets
 						Color.White, Color.Black, 1);
 				}
 				else if (p.Power.Ready)
-					overlayFont.DrawTextWithContrast(ReadyText,
+					overlayFont.DrawTextWithContrast(translatedReadyText,
 						p.Pos + readyOffset,
 						Color.White, Color.Black, 1);
 				else if (!p.Power.Active)
-					overlayFont.DrawTextWithContrast(HoldText,
+					overlayFont.DrawTextWithContrast(translatedHoldText,
 						p.Pos + holdOffset,
 						Color.White, Color.Black, 1);
 				else

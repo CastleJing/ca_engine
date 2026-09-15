@@ -310,8 +310,7 @@ namespace OpenRA.Mods.Common.Widgets.Logic
 
 			button.Id = id;
 			button.IsDisabled = () => leaving;
-			var text = Game.Translate(label);
-			button.GetText = () => text;
+			button.GetText = () => Game.Translate(label);
 			buttonContainer.AddChild(button);
 			buttons.Add(button);
 
@@ -323,9 +322,8 @@ namespace OpenRA.Mods.Common.Widgets.Logic
 			if (world.Type != WorldType.Regular)
 				return;
 
-			var button = AddButton("ABORT_MISSION", world.IsGameOver
-				? Game.Translate(Leave)
-				: Game.Translate(AbortMission));
+			// Pass keys, not pre-translated text: AddButton translates the label on every draw.
+			var button = AddButton("ABORT_MISSION", world.IsGameOver ? Leave : AbortMission);
 
 			button.OnClick = () =>
 			{

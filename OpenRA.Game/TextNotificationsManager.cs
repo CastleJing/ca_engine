@@ -78,7 +78,9 @@ namespace OpenRA
 
 		public static void Debug(string format, params object[] args)
 		{
-			AddSystemLine("Debug", format.FormatCurrent(args));
+			// Only run string.Format when arguments were supplied: callers also pass already
+			// translated text (or Lua strings), whose braces must not be interpreted as format items.
+			AddSystemLine("Debug", args.Length > 0 ? format.FormatCurrent(args) : format);
 		}
 
 		static void AddTextNotification(TextNotificationPool pool, int clientId, string prefix, string text, Color? prefixColor = null, Color? textColor = null)

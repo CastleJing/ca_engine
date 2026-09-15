@@ -451,6 +451,23 @@ namespace OpenRA.Mods.Common.Widgets
 				label.GetTooltipText = null;
 		}
 
+		/// <summary>
+		/// Truncate a label whose text is produced on demand (e.g. translated on every draw), so that
+		/// the truncation follows UI language changes instead of being baked in at construction time.
+		/// </summary>
+		public static void TruncateLabelToTooltip(LabelWithTooltipWidget label, Func<string> getText)
+		{
+			var cache = new CachedTransform<string, string>(
+				text => TruncateText(text, label.Bounds.Width, Game.Renderer.Fonts[label.Font]));
+
+			label.GetText = () => cache.Update(getText());
+			label.GetTooltipText = () =>
+			{
+				var text = getText();
+				return text != cache.Update(text) ? text : null;
+			};
+		}
+
 		public static void TruncateButtonToTooltip(ButtonWidget button, string text)
 		{
 			var truncatedText = TruncateText(text, button.Bounds.Width - button.LeftMargin - button.RightMargin, Game.Renderer.Fonts[button.Font]);

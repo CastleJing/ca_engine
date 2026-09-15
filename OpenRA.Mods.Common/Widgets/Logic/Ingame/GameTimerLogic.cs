@@ -42,8 +42,6 @@ namespace OpenRA.Mods.Common.Widgets.Logic
 
 			bool Paused() => world.Paused || world.ReplayTimestep == 0;
 
-			var pausedText = Game.Translate(GameTimerLogic.Paused);
-			var maxSpeedText = Game.Translate(MaxSpeed);
 			var speedText = new CachedTransform<int, string>(p =>
 					Game.Translate(Speed, "percentage", p));
 
@@ -52,7 +50,7 @@ namespace OpenRA.Mods.Common.Widgets.Logic
 				timer.GetText = () =>
 				{
 					if (status == null && Paused() && ShouldShowStatus())
-						return pausedText;
+						return Game.Translate(GameTimerLogic.Paused);
 
 					var timeLimit = tlm?.TimeLimit ?? 0;
 					var displayTick = timeLimit > 0 ? timeLimit - world.WorldTick : world.WorldTick;
@@ -67,10 +65,10 @@ namespace OpenRA.Mods.Common.Widgets.Logic
 				status.GetText = () =>
 				{
 					if (Paused())
-						return pausedText;
+						return Game.Translate(GameTimerLogic.Paused);
 
 					if (world.ReplayTimestep == 1)
-						return maxSpeedText;
+						return Game.Translate(MaxSpeed);
 
 					return speedText.Update(world.Timestep * 100 / world.ReplayTimestep);
 				};
