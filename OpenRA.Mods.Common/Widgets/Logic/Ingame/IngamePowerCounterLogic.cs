@@ -31,15 +31,14 @@ namespace OpenRA.Mods.Common.Widgets.Logic
 			var powerManager = world.LocalPlayer.PlayerActor.Trait<PowerManager>();
 			var power = widget.Get<LabelWithTooltipWidget>("POWER");
 			var powerIcon = widget.Get<ImageWidget>("POWER_ICON");
-			var unlimitedCapacity = Game.Translate(Infinite);
 
 			powerIcon.GetImageName = () => powerManager.ExcessPower < 0 ? "power-critical" : "power-normal";
 			power.GetColor = () => powerManager.ExcessPower < 0 ? Color.Red : Color.White;
-			power.GetText = () => developerMode.UnlimitedPower ? unlimitedCapacity : powerManager.ExcessPower.ToString(NumberFormatInfo.CurrentInfo);
+			power.GetText = () => developerMode.UnlimitedPower ? Game.Translate(Infinite) : powerManager.ExcessPower.ToString(NumberFormatInfo.CurrentInfo);
 
 			var tooltipTextCached = new CachedTransform<(int, int?), string>(((int Usage, int? Capacity) args) =>
 			{
-				var capacity = args.Capacity == null ? unlimitedCapacity : args.Capacity.Value.ToString(NumberFormatInfo.CurrentInfo);
+				var capacity = args.Capacity == null ? Game.Translate(Infinite) : args.Capacity.Value.ToString(NumberFormatInfo.CurrentInfo);
 				return Game.Translate(PowerUsage,
 					"usage", args.Usage.ToString(NumberFormatInfo.CurrentInfo),
 					"capacity", capacity);

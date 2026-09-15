@@ -67,8 +67,7 @@ namespace OpenRA.Mods.Common.Widgets.Logic
 			key.Id = hd.Name;
 			key.IsVisible = () => true;
 
-			var desc = Game.Translate(hd.Description) + ":";
-			key.Get<LabelWidget>("FUNCTION").GetText = () => desc;
+			key.Get<LabelWidget>("FUNCTION").GetText = () => Game.Translate(hd.Description) + ":";
 
 			var remapButton = key.Get<ButtonWidget>("HOTKEY");
 			WidgetUtils.TruncateButtonToTooltip(remapButton, modData.Hotkeys[hd.Name].GetValue().DisplayString());
@@ -194,8 +193,7 @@ namespace OpenRA.Mods.Common.Widgets.Logic
 					continue;
 
 				var header = headerTemplate.Clone();
-				var groupName = Game.Translate(hg.Key);
-				header.Get<LabelWidget>("LABEL").GetText = () => groupName;
+				header.Get<LabelWidget>("LABEL").GetText = () => Game.Translate(hg.Key);
 				hotkeyList.AddChild(header);
 
 				var added = new HashSet<HotkeyDefinition>();

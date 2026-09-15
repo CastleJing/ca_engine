@@ -181,7 +181,7 @@ namespace OpenRA.Mods.Common.Traits
 				countdownLabel.GetText = () => null;
 
 			if (!info.SkipTimerExpiredNotification)
-				TextNotificationsManager.AddSystemLine(Game.Translate(TimeLimitExpired));
+				TextNotificationsManager.AddSystemLine(TimeLimitExpired);
 		}
 	}
 }

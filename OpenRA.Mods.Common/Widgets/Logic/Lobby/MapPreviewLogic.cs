@@ -187,9 +187,9 @@ namespace OpenRA.Mods.Common.Widgets.Logic
 					modData.MapCache.QueryRemoteMapDetails(mapRepository, new[] { map.Uid });
 			};
 
-			var retryInstall = Game.Translate(RetryInstall);
-			var retrySearch = Game.Translate(RetrySearch);
-			retryButton.GetText = () => getMap().Map.Status == MapStatus.DownloadError ? retryInstall : retrySearch;
+			retryButton.GetText = () => getMap().Map.Status == MapStatus.DownloadError
+				? Game.Translate(RetryInstall)
+				: Game.Translate(RetrySearch);
 
 			var previewLarge = SetupMapPreview(widget.Get("MAP_LARGE"));
 			var previewSmall = SetupMapPreview(widget.Get("MAP_SMALL"));

@@ -127,6 +127,11 @@ namespace OpenRA.Mods.Common.Widgets
 		SpriteFont overlayFont, symbolFont;
 		float2 iconOffset, holdOffset, readyOffset, timeOffset, infiniteOffset;
 
+		// ReadyText/HoldText above are yaml translation keys: keep them intact and re-derive
+		// the displayed text (and the offsets measured from it) whenever the language changes.
+		CachedTransform<string, string> holdTextCache, readyTextCache;
+		string translatedHoldText = "", translatedReadyText = "";
+
 		Player cachedQueueOwner;
 		IProductionIconOverlay[] pios;
 
@@ -178,15 +183,31 @@ namespace OpenRA.Mods.Common.Widgets
 			Game.Renderer.Fonts.TryGetValue(SymbolsFont, out symbolFont);
 
 			iconOffset = 0.5f * IconSize.ToFloat2() + IconSpriteOffset;
-			HoldText = Game.Translate(HoldText);
-			holdOffset = iconOffset - overlayFont.Measure(HoldText) / 2;
-			ReadyText = Game.Translate(ReadyText);
-			readyOffset = iconOffset - overlayFont.Measure(ReadyText) / 2;
+			holdTextCache = new CachedTransform<string, string>(key => Game.Translate(key));
+			readyTextCache = new CachedTransform<string, string>(key => Game.Translate(key));
+			UpdateTranslatedText();
 
 			if (ChromeMetrics.TryGet("InfiniteOffset", out infiniteOffset))
 				infiniteOffset += QueuedOffset;
 			else
 				infiniteOffset = QueuedOffset;
+		}
+
+		void UpdateTranslatedText()
+		{
+			var hold = holdTextCache.Update(HoldText);
+			if (hold != translatedHoldText)
+			{
+				translatedHoldText = hold;
+				holdOffset = iconOffset - overlayFont.Measure(translatedHoldText) / 2;
+			}
+
+			var ready = readyTextCache.Update(ReadyText);
+			if (ready != translatedReadyText)
+			{
+				translatedReadyText = ready;
+				readyOffset = iconOffset - overlayFont.Measure(translatedReadyText) / 2;
+			}
 		}
 
 		public void ScrollDown()
@@ -524,6 +545,7 @@ namespace OpenRA.Mods.Common.Widgets
 
 		public override void Draw()
 		{
+			UpdateTranslatedText();
 			timeOffset = iconOffset - overlayFont.Measure(WidgetUtils.FormatTime(0, World.Timestep)) / 2;
 
 			if (CurrentQueue == null)
@@ -569,12 +591,12 @@ namespace OpenRA.Mods.Common.Widgets
 					if (first.Done)
 					{
 						if (ReadyTextStyle == ReadyTextStyleOptions.Solid || orderManager.LocalFrameNumber * worldRenderer.World.Timestep / 360 % 2 == 0)
-							overlayFont.DrawTextWithContrast(ReadyText, icon.Pos + readyOffset, TextColor, Color.Black, 1);
+							overlayFont.DrawTextWithContrast(translatedReadyText, icon.Pos + readyOffset, TextColor, Color.Black, 1);
 						else if (ReadyTextStyle == ReadyTextStyleOptions.AlternatingColor)
-							overlayFont.DrawTextWithContrast(ReadyText, icon.Pos + readyOffset, ReadyTextAltColor, Color.Black, 1);
+							overlayFont.DrawTextWithContrast(translatedReadyText, icon.Pos + readyOffset, ReadyTextAltColor, Color.Black, 1);
 					}
 					else if (first.Paused)
-						overlayFont.DrawTextWithContrast(HoldText,
+						overlayFont.DrawTextWithContrast(translatedHoldText,
 							icon.Pos + holdOffset,
 							TextColor, Color.Black, 1);
 					else if (!waiting && DrawTime)

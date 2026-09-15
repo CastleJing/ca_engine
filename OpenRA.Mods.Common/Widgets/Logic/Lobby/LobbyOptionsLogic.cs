@@ -106,7 +106,7 @@ namespace OpenRA.Mods.Common.Widgets.Logic
 				var optionLocked = new CachedTransform<Session.Global, bool>(
 					gs => gs.LobbyOptions[option.Id].IsLocked);
 
-				checkbox.GetText = () => option.Name;
+				checkbox.GetText = () => Game.Translate(option.Name);
 				if (option.Description != null)
 				{
 					var (text, desc) = LobbyUtils.SplitOnFirstToken(option.Description);
@@ -181,7 +181,7 @@ namespace OpenRA.Mods.Common.Widgets.Logic
 				var label = row.GetOrNull<LabelWidget>(dropdown.Id + "_DESC");
 				if (label != null)
 				{
-					label.GetText = () => option.Name + ":";
+					label.GetText = () => Game.Translate(option.Name) + ":";
 					label.IsVisible = () => true;
 				}
 			}

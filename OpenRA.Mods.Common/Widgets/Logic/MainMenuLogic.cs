@@ -17,6 +17,7 @@ using System.Linq;
 using System.Threading.Tasks;
 using OpenRA.Mods.Common.FileSystem;
 using OpenRA.Network;
+using OpenRA.Primitives;
 using OpenRA.Support;
 using OpenRA.Widgets;
 
@@ -231,7 +232,7 @@ namespace OpenRA.Mods.Common.Widgets.Logic
 				maxNewsHeight = newsPanel.Bounds.Height;
 
 				newsStatus = newsPanel.Get<LabelWidget>("NEWS_STATUS");
-				SetNewsStatus(Game.Translate(LoadingNews));
+				SetNewsStatus(() => Game.Translate(LoadingNews));
 			}
 
 			Game.OnRemoteDirectConnect += OnRemoteDirectConnect;
@@ -333,7 +334,7 @@ namespace OpenRA.Mods.Common.Widgets.Logic
 							catch (Exception e)
 							{
 								Game.RunAfterTick(() => // run on the main thread
-									SetNewsStatus(Game.Translate(NewsRetrivalFailed, "message", e.Message)));
+									SetNewsStatus(() => Game.Translate(NewsRetrivalFailed, "message", e.Message)));
 							}
 						});
 					}
@@ -375,6 +376,15 @@ namespace OpenRA.Mods.Common.Widgets.Logic
 			newsStatus.GetText = () => message;
 		}
 
+		/// <summary>Status text produced on demand, so that it follows UI language changes.</summary>
+		void SetNewsStatus(Func<string> getMessage)
+		{
+			var cache = new CachedTransform<string, string>(
+				message => WidgetUtils.WrapText(message, newsStatus.Bounds.Width, Game.Renderer.Fonts[newsStatus.Font]));
+
+			newsStatus.GetText = () => cache.Update(getMessage());
+		}
+
 		sealed class NewsItem
 		{
 			public string Title;
@@ -404,7 +414,7 @@ namespace OpenRA.Mods.Common.Widgets.Logic
 			}
 			catch (Exception ex)
 			{
-				SetNewsStatus(Game.Translate(NewsParsingFailed, "message", ex.Message));
+				SetNewsStatus(() => Game.Translate(NewsParsingFailed, "message", ex.Message));
 			}
 
 			return null;
@@ -423,11 +433,9 @@ namespace OpenRA.Mods.Common.Widgets.Logic
 				titleLabel.GetText = () => item.Title;
 
 				var authorDateTimeLabel = newsItem.Get<LabelWidget>("AUTHOR_DATETIME");
-				var authorDateTime = Game.Translate(AuthorDateTime,
+				authorDateTimeLabel.GetText = () => Game.Translate(AuthorDateTime,
 					"author", item.Author,
 					"datetime", item.DateTime.ToLocalTime().ToString(CultureInfo.CurrentCulture));
-
-				authorDateTimeLabel.GetText = () => authorDateTime;
 
 				var contentLabel = newsItem.Get<LabelWidget>("CONTENT");
 				var content = item.Content.Replace("\\n", "\n");

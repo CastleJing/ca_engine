@@ -104,11 +104,8 @@ namespace OpenRA.Mods.Common.Widgets.Logic
 					checkbox.GetText = () => Game.Translate(mo.Objectives[0].Description);
 				}
 
-				var failed = Game.Translate(Failed);
-				var inProgress = Game.Translate(InProgress);
-				var accomplished = Game.Translate(Accomplished);
-				statusLabel.GetText = () => player.WinState == WinState.Won ? accomplished :
-					player.WinState == WinState.Lost ? failed : inProgress;
+				statusLabel.GetText = () => player.WinState == WinState.Won ? Game.Translate(Accomplished) :
+					player.WinState == WinState.Lost ? Game.Translate(Failed) : Game.Translate(InProgress);
 				statusLabel.GetColor = () => player.WinState == WinState.Won ? Color.LimeGreen :
 					player.WinState == WinState.Lost ? Color.Red : Color.White;
 			}
@@ -129,10 +126,6 @@ namespace OpenRA.Mods.Common.Widgets.Logic
 			var teamTemplate = playerPanel.Get<ScrollItemWidget>("TEAM_TEMPLATE");
 			var playerTemplate = playerPanel.Get("PLAYER_TEMPLATE");
 			var spectatorTemplate = playerPanel.Get("SPECTATOR_TEMPLATE");
-			var unmuteTooltip = Game.Translate(Unmute);
-			var muteTooltip = Game.Translate(Mute);
-			var kickTooltip = Game.Translate(KickTooltip);
-			var voteKickTooltip = Game.Translate(KickVoteTooltip);
 			playerPanel.RemoveChildren();
 
 			var teams = world.Players.Where(p => !p.NonCombatant && p.Playable)
@@ -248,18 +241,19 @@ namespace OpenRA.Mods.Common.Widgets.Logic
 					var flag = item.Get<ImageWidget>("FACTIONFLAG");
 					flag.GetImageCollection = () => "flags";
 
-					var factionName = pp.DisplayFaction.Name;
+					var displayFactionName = pp.DisplayFaction.Name;
+					Func<string> factionName;
 					if (player == null || player.RelationshipWith(pp) == PlayerRelationship.Ally || player.WinState != WinState.Undefined)
 					{
 						flag.GetImageName = () => pp.Faction.InternalName;
-						factionName = pp.Faction.Name != factionName
-							? $"{Game.Translate(factionName)} ({Game.Translate(pp.Faction.Name)})"
+						factionName = () => pp.Faction.Name != displayFactionName
+							? $"{Game.Translate(displayFactionName)} ({Game.Translate(pp.Faction.Name)})"
 							: Game.Translate(pp.Faction.Name);
 					}
 					else
 					{
 						flag.GetImageName = () => pp.DisplayFaction.InternalName;
-						factionName = Game.Translate(factionName);
+						factionName = () => Game.Translate(displayFactionName);
 					}
 
 					WidgetUtils.TruncateLabelToTooltip(item.Get<LabelWithTooltipWidget>("FACTION"), factionName);
@@ -271,13 +265,13 @@ namespace OpenRA.Mods.Common.Widgets.Logic
 					muteCheckbox.IsChecked = () => TextNotificationsManager.MutedPlayers[pp.ClientIndex];
 					muteCheckbox.OnClick = () => TextNotificationsManager.MutedPlayers[pp.ClientIndex] ^= true;
 					muteCheckbox.IsVisible = () => !pp.IsBot && client.State != Session.ClientState.Disconnected && pp.ClientIndex != orderManager.LocalClient?.Index;
-					muteCheckbox.GetTooltipText = () => muteCheckbox.IsChecked() ? unmuteTooltip : muteTooltip;
+					muteCheckbox.GetTooltipText = () => muteCheckbox.IsChecked() ? Game.Translate(Unmute) : Game.Translate(Mute);
 
 					var kickButton = item.Get<ButtonWidget>("KICK");
 					bool IsVoteKick() => !Game.IsHost || pp.WinState == WinState.Undefined;
 					kickButton.IsVisible = () => !pp.IsBot && LocalPlayerCanKick() && CanClientBeKicked(client, IsVoteKick);
 					kickButton.OnClick = () => KickAction(client, IsVoteKick);
-					kickButton.GetTooltipText = () => IsVoteKick() ? voteKickTooltip : kickTooltip;
+					kickButton.GetTooltipText = () => IsVoteKick() ? Game.Translate(KickVoteTooltip) : Game.Translate(KickTooltip);
 
 					playerPanel.AddChild(item);
 				}
@@ -287,8 +281,7 @@ namespace OpenRA.Mods.Common.Widgets.Logic
 			if (spectators.Count > 0)
 			{
 				var spectatorHeader = ScrollItemWidget.Setup(teamTemplate, () => false, () => { });
-				var spectatorTeam = Game.Translate(Spectators);
-				spectatorHeader.Get<LabelWidget>("TEAM").GetText = () => spectatorTeam;
+				spectatorHeader.Get<LabelWidget>("TEAM").GetText = () => Game.Translate(Spectators);
 
 				playerPanel.AddChild(spectatorHeader);
 
@@ -314,13 +307,13 @@ namespace OpenRA.Mods.Common.Widgets.Logic
 					bool IsVoteKick() => !Game.IsHost;
 					kickButton.IsVisible = () => LocalPlayerCanKick() && CanClientBeKicked(client, IsVoteKick);
 					kickButton.OnClick = () => KickAction(client, IsVoteKick);
-					kickButton.GetTooltipText = () => IsVoteKick() ? voteKickTooltip : kickTooltip;
+					kickButton.GetTooltipText = () => IsVoteKick() ? Game.Translate(KickVoteTooltip) : Game.Translate(KickTooltip);
 
 					var muteCheckbox = item.Get<CheckboxWidget>("MUTE");
 					muteCheckbox.IsChecked = () => TextNotificationsManager.MutedPlayers[client.Index];
 					muteCheckbox.OnClick = () => TextNotificationsManager.MutedPlayers[client.Index] ^= true;
 					muteCheckbox.IsVisible = () => !client.IsBot && client.State != Session.ClientState.Disconnected && client.Index != orderManager.LocalClient?.Index;
-					muteCheckbox.GetTooltipText = () => muteCheckbox.IsChecked() ? unmuteTooltip : muteTooltip;
+					muteCheckbox.GetTooltipText = () => muteCheckbox.IsChecked() ? Game.Translate(Unmute) : Game.Translate(Mute);
 
 					playerPanel.AddChild(item);
 				}

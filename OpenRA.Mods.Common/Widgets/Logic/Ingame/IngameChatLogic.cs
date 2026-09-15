@@ -44,7 +44,6 @@ namespace OpenRA.Mods.Common.Widgets.Logic
 		readonly ScrollPanelWidget chatScrollPanel;
 		readonly TextFieldWidget chatText;
 		readonly CachedTransform<int, string> chatAvailableIn;
-		readonly string chatDisabled;
 		readonly Dictionary<TextNotificationPool, Widget> templates = new();
 
 		readonly TabCompletionLogic tabCompletion = new();
@@ -68,11 +67,6 @@ namespace OpenRA.Mods.Common.Widgets.Logic
 			var alwaysDisabled = world.IsReplay || world.LobbyInfo.NonBotClients.Count() == 1;
 			var disableTeamChat = alwaysDisabled || (world.LocalPlayer != null && !players.Any(p => p.IsAlliedWith(world.LocalPlayer)));
 			var teamChat = !disableTeamChat;
-
-			var teamMessage = Game.Translate(TeamChat);
-			var allMessage = Game.Translate(GeneralChat);
-
-			chatDisabled = Game.Translate(ChatDisabled);
 
 			// Only execute this once, the first time this widget is loaded
 			if (TextNotificationsManager.MutedPlayers.Count == 0)
@@ -103,7 +97,7 @@ namespace OpenRA.Mods.Common.Widgets.Logic
 			chatChrome.Visible = true;
 
 			var chatMode = chatChrome.Get<ButtonWidget>("CHAT_MODE");
-			chatMode.GetText = () => teamChat && !disableTeamChat ? teamMessage : allMessage;
+			chatMode.GetText = () => teamChat && !disableTeamChat ? Game.Translate(TeamChat) : Game.Translate(GeneralChat);
 			chatMode.OnClick = () => teamChat ^= true;
 
 			// Enable teamchat if we are a player and die,
@@ -327,7 +321,7 @@ namespace OpenRA.Mods.Common.Widgets.Logic
 				if (TextNotificationsManager.ChatDisabledUntil != uint.MaxValue)
 					remaining = (int)(TextNotificationsManager.ChatDisabledUntil - Game.RunTime + 999) / 1000;
 
-				chatText.Text = remaining == 0 ? chatDisabled : chatAvailableIn.Update(remaining);
+				chatText.Text = remaining == 0 ? Game.Translate(ChatDisabled) : chatAvailableIn.Update(remaining);
 			}
 		}
 

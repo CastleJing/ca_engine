@@ -108,8 +108,7 @@ namespace OpenRA.Mods.Common.Widgets.Logic
 
 				if (tabButton != null)
 				{
-					var tabButtonText = Game.Translate(label);
-					tabButton.GetText = () => tabButtonText;
+					tabButton.GetText = () => Game.Translate(label);
 					tabButton.OnClick = () =>
 					{
 						if (activePanel == IngameInfoPanel.Chat)
@@ -130,12 +129,13 @@ namespace OpenRA.Mods.Common.Widgets.Logic
 
 			var titleText = widget.Get<LabelWidget>("TITLE");
 
-			var mapTitle = world.Map.Translate(world.Map.Title);
 			var firstCategory = world.Map.Categories.FirstOrDefault();
-			if (firstCategory != null)
-				mapTitle = Game.Translate(firstCategory) + ": " + mapTitle;
 
-			titleText.GetText = () => mapTitle;
+			titleText.GetText = () =>
+			{
+				var mapTitle = world.Map.Translate(world.Map.Title);
+				return firstCategory != null ? Game.Translate(firstCategory) + ": " + mapTitle : mapTitle;
+			};
 		}
 
 		void SetupObjectivesPanel(ButtonWidget objectivesTabButton, Widget objectivesPanelContainer)
@@ -153,13 +153,30 @@ namespace OpenRA.Mods.Common.Widgets.Logic
 			Game.LoadWidget(world, "MAP_PANEL", mapPanelContainer, new WidgetArgs());
 		}
 
+		Widget lobbyOptionsPanelContainer;
+
 		void SetupLobbyOptionsPanel(ButtonWidget mapTabButton, Widget optionsPanelContainer)
 		{
-			Game.LoadWidget(world, "LOBBY_OPTIONS_PANEL", optionsPanelContainer, new WidgetArgs()
+			lobbyOptionsPanelContainer = optionsPanelContainer;
+			LoadLobbyOptionsPanel();
+		}
+
+		void LoadLobbyOptionsPanel()
+		{
+			// Rebuilt on language change: the option rows are created once, so their labels
+			// would otherwise keep whatever language was active when the panel was first opened.
+			lobbyOptionsPanelContainer.RemoveChildren();
+			Game.LoadWidget(world, "LOBBY_OPTIONS_PANEL", lobbyOptionsPanelContainer, new WidgetArgs()
 			{
 				{ "getMap", (Func<MapPreview>)(() => modData.MapCache[world.Map.Uid]) },
 				{ "configurationDisabled", (Func<bool>)(() => true) }
 			});
+		}
+
+		public override void LanguageChanged()
+		{
+			if (lobbyOptionsPanelContainer != null)
+				LoadLobbyOptionsPanel();
 		}
 
 		void SetupDebugPanel(ButtonWidget debugTabButton, Widget debugPanelContainer)

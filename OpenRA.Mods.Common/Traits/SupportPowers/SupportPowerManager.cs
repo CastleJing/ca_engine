@@ -157,9 +157,13 @@ namespace OpenRA.Mods.Common.Traits
 			oneShotFired;
 
 		public SupportPowerInfo Info { get { return Instances.Select(i => i.Info).FirstOrDefault(); } }
-		public readonly string Name;
-		public readonly string Description;
+
+		// Translated on demand so that switching the UI language updates existing instances too.
+		public string Name => powerInfo.Name == null ? string.Empty : Game.Translate(powerInfo.Name);
+		public string Description => powerInfo.Description == null ? string.Empty : Game.Translate(powerInfo.Description);
 		public bool Ready => Active && RemainingTicks == 0;
+
+		readonly SupportPowerInfo powerInfo;
 
 		bool instancesEnabled;
 		bool prereqsAvailable = true;
@@ -177,8 +181,7 @@ namespace OpenRA.Mods.Common.Traits
 			Key = key;
 			TotalTicks = info.ChargeInterval;
 			remainingSubTicks = info.StartFullyCharged ? 0 : TotalTicks * 100;
-			Name = info.Name == null ? string.Empty : Game.Translate(info.Name);
-			Description = info.Description == null ? string.Empty : Game.Translate(info.Description);
+			powerInfo = info;
 
 			Manager = manager;
 		}

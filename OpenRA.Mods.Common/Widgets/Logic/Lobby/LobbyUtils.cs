@@ -459,9 +459,6 @@ namespace OpenRA.Mods.Common.Widgets.Logic
 				WidgetUtils.TruncateText(name, slot.Bounds.Width - slot.Bounds.Height - slot.LeftMargin - slot.RightMargin,
 				Game.Renderer.Fonts[slot.Font]));
 
-			var closed = Game.Translate(Closed);
-			var open = Game.Translate(Open);
-
 			var clientName = new CachedTransform<MapStatus, string>(s =>
 			{
 				if (c.IsBot)
@@ -477,7 +474,7 @@ namespace OpenRA.Mods.Common.Widgets.Logic
 
 			slot.GetText = () => truncated.Update(c != null ?
 				clientName.Update(map.Status)
-				: s.Closed ? closed : open);
+				: s.Closed ? Game.Translate(Closed) : Game.Translate(Open));
 
 			slot.OnMouseDown = _ => ShowSlotDropDown(slot, s, c, orderManager, map, modData);
 

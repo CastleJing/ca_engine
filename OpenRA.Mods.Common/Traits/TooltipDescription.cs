@@ -37,7 +37,6 @@ namespace OpenRA.Mods.Common.Traits
 			: base(info)
 		{
 			this.self = self;
-			TooltipText = Game.Translate(info.Description);
 		}
 
 		public bool IsTooltipVisible(Player forPlayer)
@@ -52,6 +51,7 @@ namespace OpenRA.Mods.Common.Traits
 			return Info.ValidRelationships.HasRelationship(Owner.RelationshipWith(forPlayer));
 		}
 
-		public string TooltipText { get; }
+		// Translated on demand so that switching the UI language updates existing actors too.
+		public string TooltipText => Game.Translate(Info.Description);
 	}
 }
