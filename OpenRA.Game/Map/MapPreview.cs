@@ -195,6 +195,11 @@ namespace OpenRA
 		internal Translation Translation;
 		string translationLanguage;
 
+		// Guards construction/replacement of the map translation tables: Translate may be called
+		// from background threads (e.g. mission briefing wrapping) while the map cache loader or
+		// the main thread swaps in a new table.
+		readonly object translationLock = new();
+
 		volatile InnerData innerData;
 
 		public int MapFormat => innerData.MapFormat;
@@ -298,16 +303,22 @@ namespace OpenRA
 			if (Translation != null && translationLanguage == language)
 				return;
 
-			var translations = new string[2];
-			translations[0] = Package.Contains("metadata_" + language + ".to")
-				? "metadata_" + language + ".to"
-				: "metadata_" + language + ".json5";
-			translations[1] = Package.Contains("metadata_en.to")
-				? "metadata_en.to"
-				: "metadata_en.json5";
+			lock (translationLock)
+			{
+				if (Translation != null && translationLanguage == language)
+					return;
 
-			Translation = new Translation(language, translations, Package);
-			translationLanguage = language;
+				var translations = new string[2];
+				translations[0] = Package.Contains("metadata_" + language + ".to")
+					? "metadata_" + language + ".to"
+					: "metadata_" + language + ".json5";
+				translations[1] = Package.Contains("metadata_en.to")
+					? "metadata_en.to"
+					: "metadata_en.json5";
+
+				Translation = new Translation(language, translations, Package);
+				translationLanguage = language;
+			}
 		}
 
 		Sprite minimap;
@@ -429,8 +440,11 @@ namespace OpenRA
 			translations[1] = map.Package.Contains("metadata_en.to")
 				? "metadata_en.to"
 				: "metadata_en.json5";
-			Translation = new Translation(lang, translations, map.Package);
-			translationLanguage = lang;
+			lock (translationLock)
+			{
+				Translation = new Translation(lang, translations, map.Package);
+				translationLanguage = lang;
+			}
 		}
 
 		public void UpdateFromMap(IReadOnlyPackage p, IReadOnlyPackage parent, MapClassification classification,
@@ -456,8 +470,11 @@ namespace OpenRA
 			translations[1] = p.Contains("metadata_en.to")
 				? "metadata_en.to"
 				: "metadata_en.json5";
-			Translation = new Translation(Game.Settings.Player.Language, translations, p);
-			translationLanguage = Game.Settings.Player.Language;
+			lock (translationLock)
+			{
+				Translation = new Translation(Game.Settings.Player.Language, translations, p);
+				translationLanguage = Game.Settings.Player.Language;
+			}
 
 			var newData = innerData.Clone();
 			newData.GridType = gridType;

@@ -723,6 +723,24 @@ namespace OpenRA
 			Window.ReleaseWindowMouseFocus();
 		}
 
+		/// <summary>
+		/// Enables or disables platform text input (IME). It should only be enabled while a text
+		/// field has keyboard focus, so that the active input method never intercepts game hotkeys.
+		/// </summary>
+		public void SetTextInputEnabled(bool enabled)
+		{
+			Window.SetTextInputEnabled(enabled);
+		}
+
+		/// <summary>
+		/// Sets the rectangle (in effective UI units) that the platform input method uses to place
+		/// its candidate window, e.g. the caret of the focused text field.
+		/// </summary>
+		public void SetTextInputRect(int2 location, Size size)
+		{
+			Window.SetTextInputRect(location, size);
+		}
+
 		public void SaveScreenshot(string path)
 		{
 			// Pull the data from the Texture directly to prevent the sheet from buffering it

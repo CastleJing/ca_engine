@@ -62,6 +62,14 @@ namespace OpenRA.Mods.Common.Widgets
 		public Action OnTextEdited = () => { };
 		public int CursorPosition { get; set; }
 
+		// Input method (IME) composition state: the pre-edit string reported by the platform
+		// while the player is composing characters (e.g. pinyin). It is rendered on top of
+		// the committed text and never written into <see cref="Text"/>.
+		string composingText = "";
+		int composingStart;
+		int composingLength;
+		bool textInputActive;
+
 		public Func<bool> IsValid = () => true;
 		public string Font = ChromeMetrics.Get<string>("TextfieldFont");
 		public Color TextColor = ChromeMetrics.Get<Color>("TextfieldColor");
@@ -91,10 +99,108 @@ namespace OpenRA.Mods.Common.Widgets
 			VisualHeight = widget.VisualHeight;
 		}
 
+		public override bool TakeKeyboardFocus()
+		{
+			var took = base.TakeKeyboardFocus();
+			if (took)
+			{
+				// Activate the input method immediately instead of waiting for the next tick,
+				// so that the first characters typed after focusing are not treated as plain text.
+				UpdateTextInputState();
+			}
+
+			return took;
+		}
+
 		public override bool YieldKeyboardFocus()
 		{
 			OnLoseFocus();
+			DeactivateTextInput();
 			return base.YieldKeyboardFocus();
+		}
+
+		// Release the input method when the widget is torn down, so that text input
+		// cannot stay enabled after the owning dialog is closed.
+		public override void Removed()
+		{
+			DeactivateTextInput();
+			base.Removed();
+		}
+
+		void UpdateTextInputState()
+		{
+			if (Game.Renderer == null)
+				return;
+
+			// Text input is opt-in: only the focused text field may activate the platform input
+			// method, so that an active IME never intercepts gameplay hotkeys.
+			if (HasKeyboardFocus && IsVisible() && !IsDisabled())
+			{
+				if (!textInputActive)
+				{
+					textInputActive = true;
+					Game.Renderer.SetTextInputEnabled(true);
+				}
+
+				// Keep the IME candidate window anchored to the caret.
+				UpdateTextInputRect();
+			}
+			else if (textInputActive)
+			{
+				textInputActive = false;
+				Game.Renderer.SetTextInputEnabled(false);
+				ClearComposition();
+			}
+		}
+
+		void DeactivateTextInput()
+		{
+			if (!textInputActive)
+				return;
+
+			textInputActive = false;
+			Game.Renderer?.SetTextInputEnabled(false);
+			ClearComposition();
+		}
+
+		void ClearComposition()
+		{
+			composingText = "";
+			composingStart = 0;
+			composingLength = 0;
+		}
+
+		/// <summary>Text as displayed while a composition is in progress (committed text + pre-edit).</summary>
+		string GetComposedText()
+		{
+			var apparentText = GetApparentText();
+			if (composingText.Length == 0)
+				return apparentText;
+
+			var displayComposition = MasksText ? new string('*', composingText.Length) : composingText;
+			var insertIndex = Math.Clamp(CursorPosition, 0, apparentText.Length);
+
+			return apparentText[..insertIndex] + displayComposition + apparentText[insertIndex..];
+		}
+
+		void UpdateTextInputRect()
+		{
+			var window = Game.Renderer;
+			if (window == null || !HasKeyboardFocus)
+				return;
+
+			var font = Game.Renderer.Fonts[Font];
+			var displayText = GetComposedText();
+			var textSize = font.Measure(displayText);
+			var caretIndex = Math.Clamp(CursorPosition + composingText.Length, 0, displayText.Length);
+			var caretX = font.Measure(displayText[..caretIndex]).X;
+
+			var verticalMargin = (Bounds.Height - textSize.Y) / 2 - VisualHeight;
+			var x = RenderOrigin.X + LeftMargin + caretX;
+			if (textSize.X > Bounds.Width - LeftMargin - RightMargin && HasKeyboardFocus)
+				x += Bounds.Width - LeftMargin - RightMargin - textSize.X;
+
+			window.SetTextInputRect(new int2(x, RenderOrigin.Y + verticalMargin), new Size(2, Math.Max(1, textSize.Y)));
 		}
 
 		protected void ResetBlinkCycle()
@@ -141,6 +247,9 @@ namespace OpenRA.Mods.Common.Widgets
 		}
 
 		protected virtual string GetApparentText() { return text; }
+
+		/// <summary>Whether the displayed text hides the real contents (password style).</summary>
+		protected virtual bool MasksText => false;
 
 		int ClosestCursorPosition(int x)
 		{
@@ -213,6 +322,27 @@ namespace OpenRA.Mods.Common.Widgets
 			// Only take input if we are focused
 			if (!HasKeyboardFocus)
 				return false;
+
+			// While the input method is composing, keys such as Enter/Escape and the arrow keys
+			// belong to the IME (confirming or navigating candidates), not to the widget.
+			if (composingText.Length > 0)
+			{
+				switch (e.Key)
+				{
+					case Keycode.RETURN:
+					case Keycode.KP_ENTER:
+					case Keycode.ESCAPE:
+					case Keycode.LEFT:
+					case Keycode.RIGHT:
+					case Keycode.UP:
+					case Keycode.DOWN:
+					case Keycode.HOME:
+					case Keycode.END:
+					case Keycode.BACKSPACE:
+					case Keycode.DELETE:
+						return true;
+				}
+			}
 
 			var isOSX = Platform.CurrentPlatform == PlatformType.OSX;
 
@@ -456,10 +586,39 @@ namespace OpenRA.Mods.Common.Widgets
 			return true;
 		}
 
+		public override bool HandleTextEditing(string text, int start, int length)
+		{
+			if (!HasKeyboardFocus || IsDisabled())
+				return false;
+
+			composingText = text ?? "";
+			composingStart = start;
+			composingLength = length;
+
+			if (composingText.Length == 0)
+			{
+				// Composition finished or was cancelled by the input method.
+				composingStart = 0;
+				composingLength = 0;
+			}
+			else
+			{
+				// The pre-edit string is drawn separately, so an existing selection would be misleading.
+				selectionStartIndex = -1;
+				selectionEndIndex = -1;
+			}
+
+			UpdateTextInputRect();
+			return true;
+		}
+
 		public override bool HandleTextInput(string input)
 		{
 			if (!HasKeyboardFocus || IsDisabled())
 				return false;
+
+			// The platform clears the composition before sending the committed text.
+			ClearComposition();
 
 			// Validate input
 			input = RemoveInvalidCharacters(input);
@@ -528,6 +687,10 @@ namespace OpenRA.Mods.Common.Widgets
 		bool wasDisabled;
 		public override void Tick()
 		{
+			base.Tick();
+
+			UpdateTextInputState();
+
 			// Remove the blinking cursor when disabled
 			var isDisabled = IsDisabled();
 			if (isDisabled != wasDisabled)
@@ -546,12 +709,13 @@ namespace OpenRA.Mods.Common.Widgets
 
 		public override void Draw()
 		{
-			var apparentText = GetApparentText();
+			var apparentText = GetComposedText();
 			var font = Game.Renderer.Fonts[Font];
 			var pos = RenderOrigin;
 
 			var textSize = font.Measure(apparentText);
-			var cursorPosition = font.Measure(apparentText[..CursorPosition]);
+			var caretIndex = Math.Clamp(CursorPosition + composingText.Length, 0, apparentText.Length);
+			var cursorPosition = font.Measure(apparentText[..caretIndex]);
 
 			var disabled = IsDisabled();
 			var hover = Ui.MouseOverWidget == this || Children.Any(c => c == Ui.MouseOverWidget);
@@ -591,13 +755,42 @@ namespace OpenRA.Mods.Common.Widgets
 				disabled ? TextColorDisabled
 				: IsValid() ? TextColor
 				: TextColorInvalid;
-			font.DrawText(apparentText, textPos, color);
+
+			if (composingText.Length > 0)
+			{
+				// Draw the pre-edit string as reverse video of the committed text: the background
+				// takes the normal text colour and the glyphs its inverse, so the composition stands
+				// out clearly instead of reusing the selection highlight colour.
+				var composingIndex = Math.Clamp(CursorPosition, 0, apparentText.Length);
+				var composingDisplayLength = Math.Min(composingText.Length, apparentText.Length - composingIndex);
+				var beforeText = apparentText[..composingIndex];
+				var composingDisplay = apparentText.Substring(composingIndex, composingDisplayLength);
+				var afterText = apparentText[(composingIndex + composingDisplayLength)..];
+
+				font.DrawText(beforeText, textPos, color);
+				var composingPos = textPos + new int2(font.Measure(beforeText).X, 0);
+				var composingSize = font.Measure(composingDisplay);
+
+				WidgetUtils.FillRectWithColor(
+					new Rectangle(composingPos.X, composingPos.Y, composingSize.X, Bounds.Height - verticalMargin * 2), color);
+				font.DrawText(composingDisplay, composingPos, InvertColor(color));
+
+				font.DrawText(afterText, composingPos + new int2(composingSize.X, 0), color);
+			}
+			else
+				font.DrawText(apparentText, textPos, color);
 
 			if (showCursor && HasKeyboardFocus)
 				font.DrawText("|", new float2(textPos.X + cursorPosition.X - 2, textPos.Y), TextColor);
 
 			if (isTextOverflowing)
 				Game.Renderer.DisableScissor();
+		}
+
+		/// <summary>Colour rendered on a <paramref name="color"/> background: channels inverted, alpha kept.</summary>
+		static Color InvertColor(Color color)
+		{
+			return Color.FromArgb(color.A, 255 - color.R, 255 - color.G, 255 - color.B);
 		}
 
 		public override Widget Clone() { return new TextFieldWidget(this); }

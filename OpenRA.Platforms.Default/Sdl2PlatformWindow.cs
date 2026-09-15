@@ -354,6 +354,22 @@ namespace OpenRA.Platforms.Default
 			Context.SetVSyncEnabled(Game.Settings.Graphics.VSync);
 
 			SDL.SDL_SetModState(SDL.SDL_Keymod.KMOD_NONE);
+
+			// Let the platform input method display its candidate window: SDL keeps it disabled by
+			// default, which is why an IME could previously accept input but never show candidates.
+			// The pre-edit string is drawn by our own text fields, so SDL's internal editing
+			// overlay stays off.
+			SDL.SDL_SetHint(SDL.SDL_HINT_IME_SHOW_UI, "1");
+
+			// Text input is opt-in: it is only enabled while a text field has keyboard focus,
+			// so that an active input method never swallows gameplay hotkeys.
+			SDL.SDL_StopTextInput();
+
+			Log.Write("debug", $"[IME] videoDriver={SDL.SDL_GetCurrentVideoDriver()} textInputActive={SDL.SDL_IsTextInputActive()} " +
+				$"showUiHint={SDL.SDL_GetHint(SDL.SDL_HINT_IME_SHOW_UI)} " +
+				$"XMODIFIERS={Environment.GetEnvironmentVariable("XMODIFIERS")} " +
+				$"SDL_IM_MODULE={Environment.GetEnvironmentVariable("SDL_IM_MODULE")}");
+
 			input = new Sdl2Input();
 		}
 
@@ -424,6 +440,37 @@ namespace OpenRA.Platforms.Default
 		{
 			VerifyThreadAffinity();
 			SDL.SDL_SetWindowTitle(window, title);
+		}
+
+		public void SetTextInputEnabled(bool enabled)
+		{
+			VerifyThreadAffinity();
+
+			// Text input (and therefore the platform input method) is only active while a text
+			// field has keyboard focus, so that game hotkeys are never intercepted by an IME.
+			if (enabled)
+				SDL.SDL_StartTextInput();
+			else
+				SDL.SDL_StopTextInput();
+
+			Log.Write("debug", $"[IME] SetTextInputEnabled({enabled}) -> active={SDL.SDL_IsTextInputActive()} err={SDL.SDL_GetError()}");
+		}
+
+		public void SetTextInputRect(int2 location, Size size)
+		{
+			VerifyThreadAffinity();
+
+			// Widget coordinates are given in effective (UI) units; SDL expects window pixels.
+			var scale = EffectiveWindowScale;
+			var rect = new SDL.SDL_Rect
+			{
+				x = (int)(location.X * scale),
+				y = (int)(location.Y * scale),
+				w = (int)(size.Width * scale),
+				h = (int)(size.Height * scale)
+			};
+
+			SDL.SDL_SetTextInputRect(ref rect);
 		}
 
 		public void SetRelativeMouseMode(bool mode)

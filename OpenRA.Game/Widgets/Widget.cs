@@ -145,6 +145,14 @@ namespace OpenRA.Widgets
 			return Root.HandleTextInputOuter(text);
 		}
 
+		public static bool HandleTextEditing(string text, int start, int length)
+		{
+			if (KeyboardFocusWidget != null)
+				return KeyboardFocusWidget.HandleTextEditingOuter(text, start, length);
+
+			return Root.HandleTextEditingOuter(text, start, length);
+		}
+
 		public static void ResetAll()
 		{
 			Root.RemoveChildren();
@@ -489,6 +497,25 @@ namespace OpenRA.Widgets
 
 			// Do any widgety behavior (enter text etc)
 			var handled = HandleTextInput(text);
+
+			return handled;
+		}
+
+		public virtual bool HandleTextEditing(string text, int start, int length) { return false; }
+
+		public virtual bool HandleTextEditingOuter(string text, int start, int length)
+		{
+			if (!IsVisible())
+				return false;
+
+			// Can any of our children handle this?
+			// PERF: Avoid LINQ.
+			for (var i = Children.Count - 1; i >= 0; --i)
+				if (Children[i].HandleTextEditingOuter(text, start, length))
+					return true;
+
+			// Do any widgety behavior (composing text etc)
+			var handled = HandleTextEditing(text, start, length);
 
 			return handled;
 		}

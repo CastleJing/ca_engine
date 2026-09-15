@@ -212,6 +212,20 @@ namespace OpenRA.Platforms.Default
 						break;
 					}
 
+					case SDL.SDL_EventType.SDL_TEXTEDITING:
+					{
+						var rawBytes = new byte[SDL.SDL_TEXTEDITINGEVENT_TEXT_SIZE];
+						unsafe { Marshal.Copy((IntPtr)e.edit.text, rawBytes, 0, SDL.SDL_TEXTEDITINGEVENT_TEXT_SIZE); }
+
+						// An empty string means that composition finished or was cancelled.
+						var editLength = rawBytes.IndexOf((byte)0);
+						if (editLength < 0)
+							editLength = rawBytes.Length;
+
+						inputHandler.OnTextEditing(Encoding.UTF8.GetString(rawBytes, 0, editLength), e.edit.start, e.edit.length);
+						break;
+					}
+
 					case SDL.SDL_EventType.SDL_KEYDOWN:
 					case SDL.SDL_EventType.SDL_KEYUP:
 					{

@@ -20,6 +20,8 @@ namespace OpenRA.Mods.Common.Widgets
 			: base(widget) { }
 
 		protected override string GetApparentText() { return new string('*', Text.Length); }
+
+		protected override bool MasksText => true;
 		public override Widget Clone() { return new PasswordFieldWidget(this); }
 	}
 }

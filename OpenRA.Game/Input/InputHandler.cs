@@ -19,6 +19,7 @@ namespace OpenRA
 		public void ModifierKeys(Modifiers mods) { }
 		public void OnKeyInput(KeyInput input) { }
 		public void OnTextInput(string text) { }
+		public void OnTextEditing(string text, int start, int length) { }
 		public void OnMouseInput(MouseInput input) { }
 	}
 
@@ -43,6 +44,11 @@ namespace OpenRA
 		public void OnTextInput(string text)
 		{
 			Sync.RunUnsynced(world, () => Ui.HandleTextInput(text));
+		}
+
+		public void OnTextEditing(string text, int start, int length)
+		{
+			Sync.RunUnsynced(world, () => Ui.HandleTextEditing(text, start, length));
 		}
 
 		public void OnMouseInput(MouseInput input)
