@@ -453,7 +453,7 @@ namespace OpenRA.Platforms.Default
 			if (enabled)
 			{
 				SDL.SDL_StartTextInput();
-				if (!SDL.SDL_IsTextInputActive())
+				if (SDL.SDL_IsTextInputActive() != SDL.SDL_bool.SDL_TRUE)
 					Log.Write("debug", $"[IME] SDL_StartTextInput failed: {SDL.SDL_GetError()}");
 			}
 			else
