@@ -371,10 +371,6 @@ namespace OpenRA.Platforms.Default
 			if (SDL.SDL_IsTextInputActive() == SDL.SDL_bool.SDL_TRUE)
 				SDL.SDL_StopTextInput();
 
-			Log.Write("debug", $"[IME] videoDriver={SDL.SDL_GetCurrentVideoDriver()} textInputActive={SDL.SDL_IsTextInputActive()} " +
-				$"showUiHint={SDL.SDL_GetHint(SDL.SDL_HINT_IME_SHOW_UI)} " +
-				$"XMODIFIERS={Environment.GetEnvironmentVariable("XMODIFIERS")} " +
-				$"SDL_IM_MODULE={Environment.GetEnvironmentVariable("SDL_IM_MODULE")}");
 
 			input = new Sdl2Input();
 		}
@@ -455,11 +451,13 @@ namespace OpenRA.Platforms.Default
 			// Text input (and therefore the platform input method) is only active while a text
 			// field has keyboard focus, so that game hotkeys are never intercepted by an IME.
 			if (enabled)
+			{
 				SDL.SDL_StartTextInput();
+				if (!SDL.SDL_IsTextInputActive())
+					Log.Write("debug", $"[IME] SDL_StartTextInput failed: {SDL.SDL_GetError()}");
+			}
 			else
 				SDL.SDL_StopTextInput();
-
-			Log.Write("debug", $"[IME] SetTextInputEnabled({enabled}) -> active={SDL.SDL_IsTextInputActive()} err={SDL.SDL_GetError()}");
 		}
 
 		public void SetTextInputRect(int2 location, Size size)
@@ -489,8 +487,6 @@ namespace OpenRA.Platforms.Default
 			lastTextInputRect = rect;
 			SDL.SDL_SetTextInputRect(ref rect);
 
-			Log.Write("debug", $"[IME] rect=({rect.x},{rect.y},{rect.w},{rect.h}) scale={scale} " +
-				$"windowSize={NativeWindowSize} surface={SurfaceSize}");
 		}
 
 		SDL.SDL_Rect lastTextInputRect = new SDL.SDL_Rect { x = -1, y = -1 };
