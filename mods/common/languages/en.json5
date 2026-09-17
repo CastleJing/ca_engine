@@ -742,7 +742,7 @@
 	"Chrome-SingleplayerMenu-Mission": "Missions",
 	"Chrome-SingleplayerMenu-Skirmish": "Skirmish",
 	"Chrome-SingleplayerMenu-Title": "Singleplayer",
-	"Chrome-SupportPowerTimer-Format": "{player}: {support-power} {time}",
+	"Chrome-SupportPowerTimer-Format": "{player} - {support-power}: {time}",
 	"Chrome-SupportPowerTooltip-Currency": "$",
 	"Chrome-TS-Prerelease-ContinueButton": "I Understand",
 	"Chrome-TS-Prerelease-TextA": "This pre-alpha build of OpenRA's Tiberian Sun mod is made available",
