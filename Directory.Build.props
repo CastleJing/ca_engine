@@ -13,6 +13,9 @@
     <ExternalConsole>false</ExternalConsole>
     <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
     <Nullable>disable</Nullable>
+    <!-- 所有工程共用 $(EngineRootPath)/bin 作为输出目录，publish 时同名内容文件（如 Eluant.dll.config）会同时出现在工程目录与输出目录，触发 NETSDK1152。
+         两者内容一致，属共享输出目录的固有现象，允许重复即可。 -->
+    <ErrorOnDuplicatePublishOutputFiles>false</ErrorOnDuplicatePublishOutputFiles>
     <Product>OpenRA</Product>
     <Copyright>Copyright (c) The OpenRA Developers and Contributors</Copyright>
   </PropertyGroup>
