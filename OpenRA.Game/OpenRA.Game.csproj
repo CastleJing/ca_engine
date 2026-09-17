@@ -10,8 +10,13 @@
     <PackageReference Include="System.Collections.Immutable" Version="9.0.0" />
   </ItemGroup>
   <ItemGroup>
+    <ProjectReference Include="..\OpenRA.Eluant\OpenRA.Eluant.csproj" />
+  </ItemGroup>
+  <ItemGroup>
     <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
-    <PackageReference Include="OpenRA-Eluant" Version="1.0.22" />
+    <!-- Native lua51 binaries only: the managed wrapper is built from ..\OpenRA.Eluant, which
+         carries the UTF-8 marshalling fix for the Lua chunk loader. -->
+    <PackageReference Include="OpenRA-Eluant" Version="1.0.22" ExcludeAssets="compile;runtime" />
     <PackageReference Include="Mono.NAT" Version="3.0.4" />
     <PackageReference Include="SharpZipLib" Version="1.4.2" />
     <PackageReference Include="System.Threading.Channels" Version="9.0.0" />

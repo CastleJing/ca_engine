@@ -1,0 +1,43 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Eluant (https://github.com/OpenRA/Eluant, MIT) is vendored here so that it can be built with
+    the UTF-8 marshalling fix in LuaApi.cs. The NuGet package (OpenRA-Eluant) is still referenced
+    by OpenRA.Game for its native lua51 binaries only.
+  -->
+  <PropertyGroup>
+    <AssemblyName>Eluant</AssemblyName>
+    <RootNamespace>Eluant</RootNamespace>
+    <TargetFramework>net9.0</TargetFramework>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+
+  <!--
+    Vendored third-party code: it is not written to this repository's style rules, and rewriting
+    it would make future updates diverge from upstream, so no analyzers run over it.
+    (The engine disables analyzers for Release builds the same way; `make` also builds Debug with
+    -warnaserror, which is why every SA/CA/RCS warning here would otherwise fail the build.)
+  -->
+  <PropertyGroup>
+    <RunAnalyzers>false</RunAnalyzers>
+    <RunAnalyzersDuringBuild>false</RunAnalyzersDuringBuild>
+    <EnforceCodeStyleInBuild>false</EnforceCodeStyleInBuild>
+  </PropertyGroup>
+
+  <Target Name="DisableAnalyzersForVendoredEluant" BeforeTargets="CoreCompile">
+    <ItemGroup>
+      <Analyzer Remove="@(Analyzer)" />
+    </ItemGroup>
+  </Target>
+
+  <ItemGroup>
+    <EmbeddedResource Include="BindingSupport.lua" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="Eluant.dll.config">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
+</Project>
