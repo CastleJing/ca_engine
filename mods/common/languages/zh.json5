@@ -742,7 +742,7 @@
 	"Chrome-SingleplayerMenu-Mission": "战役任务",
 	"Chrome-SingleplayerMenu-Skirmish": "遭遇战",
 	"Chrome-SingleplayerMenu-Title": "单人游戏",
-	"Chrome-SupportPowerTimer-Format": "{player} 的 {support-power}： {time}",
+	"Chrome-SupportPowerTimer-Format": "{player} - {support-power}: {time}",
 	"Chrome-SupportPowerTooltip-Currency": "$",
 	"Chrome-TS-Prerelease-ContinueButton": "我已了解",
 	"Chrome-TS-Prerelease-TextA": "此 OpenRA 泰伯利亚之日模组预发布版本面向社区开放，",
