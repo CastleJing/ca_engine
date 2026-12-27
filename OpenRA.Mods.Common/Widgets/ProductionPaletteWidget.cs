@@ -40,6 +40,23 @@ namespace OpenRA.Mods.Common.Widgets
 
 	public class ProductionPaletteWidget : Widget
 	{
+		const int QueueButtonWidth = 42;
+		const int QueueButtonHeight = 36;
+		const int QueueButtonSpacing = 4;
+		const int QueuePanelMargin = 8;
+
+		enum QueueButtonType { AddFive, SubtractOne, PauseResume, CancelAll, SetRallyPoint, Close }
+
+		static readonly QueueButtonType[] QueueButtons =
+		[
+			QueueButtonType.AddFive,
+			QueueButtonType.SubtractOne,
+			QueueButtonType.PauseResume,
+			QueueButtonType.CancelAll,
+			QueueButtonType.SetRallyPoint,
+			QueueButtonType.Close
+		];
+
 		public enum ReadyTextStyleOptions { Solid, AlternatingColor, Blinking }
 		public readonly ReadyTextStyleOptions ReadyTextStyle = ReadyTextStyleOptions.AlternatingColor;
 		public readonly Color TextColor = Color.White;
@@ -102,6 +119,9 @@ namespace OpenRA.Mods.Common.Widgets
 		readonly Lazy<TooltipContainerWidget> tooltipContainer;
 		ProductionQueue currentQueue;
 		HotkeyReference[] hotkeys;
+		ProductionIcon selectedIcon;
+		QueueButtonType? pressedQueueButton;
+		SpriteFont boldFont;
 
 		public ProductionQueue CurrentQueue
 		{
@@ -109,6 +129,7 @@ namespace OpenRA.Mods.Common.Widgets
 			set
 			{
 				currentQueue = value;
+				selectedIcon = null;
 				if (currentQueue != null)
 					UpdateCachedProductionIconOverlays();
 
@@ -116,7 +137,18 @@ namespace OpenRA.Mods.Common.Widgets
 			}
 		}
 
-		public override Rectangle EventBounds => eventBounds;
+		public override Rectangle EventBounds
+		{
+			get
+			{
+				if (selectedIcon == null)
+					return eventBounds;
+
+				var panelRect = GetQueuePanelRect();
+				return eventBounds.IsEmpty ? panelRect : Rectangle.Union(eventBounds, panelRect);
+			}
+		}
+
 		Dictionary<Rectangle, ProductionIcon> icons = new();
 		Animation cantBuild;
 		Animation clock;
@@ -188,6 +220,7 @@ namespace OpenRA.Mods.Common.Widgets
 
 			overlayFont = Game.Renderer.Fonts[OverlayFont];
 			Game.Renderer.Fonts.TryGetValue(SymbolsFont, out symbolFont);
+			Game.Renderer.Fonts.TryGetValue("Bold", out boldFont);
 
 			iconOffset = 0.5f * IconSize.ToFloat2() + IconSpriteOffset;
 			holdTextCache = new CachedTransform<string, string>(key => Game.Translate(key));
@@ -291,6 +324,9 @@ namespace OpenRA.Mods.Common.Widgets
 		public override void GetGamepadTargets(List<Rectangle> targets)
 		{
 			targets.AddRange(icons.Keys);
+			if (selectedIcon != null)
+				for (var i = 0; i < QueueButtons.Length; i++)
+					targets.Add(GetQueueButtonRect(i));
 		}
 
 		public override int ScrollListRowSize => IconSize.Y + IconMargin.Y;
@@ -333,6 +369,29 @@ namespace OpenRA.Mods.Common.Widgets
 
 		public override bool HandleMouseInput(MouseInput mi)
 		{
+			if (selectedIcon != null && GetQueuePanelRect().Contains(mi.Location))
+			{
+				if (mi.Event == MouseInputEvent.Down)
+				{
+					for (var i = 0; i < QueueButtons.Length; i++)
+					{
+						if (!GetQueueButtonRect(i).Contains(mi.Location))
+							continue;
+
+						pressedQueueButton = QueueButtons[i];
+						HandleQueueButtonClick(QueueButtons[i]);
+						break;
+					}
+				}
+				else if (mi.Event == MouseInputEvent.Up)
+					pressedQueueButton = null;
+
+				return true;
+			}
+
+			if (mi.Event == MouseInputEvent.Up)
+				pressedQueueButton = null;
+
 			var icon = icons.Where(i => i.Key.Contains(mi.Location))
 				.Select(i => i.Value).FirstOrDefault();
 
@@ -362,7 +421,195 @@ namespace OpenRA.Mods.Common.Widgets
 			if (mi.Event != MouseInputEvent.Down)
 				return true;
 
+			if (selectedIcon != null && selectedIcon.Name != icon.Name && World.OrderGenerator is PlaceBuildingOrderGenerator)
+				World.CancelInputMode();
+
+			selectedIcon = icon;
 			return HandleEvent(icon, mi.Button, mi.Modifiers);
+		}
+
+		Rectangle GetQueuePanelRect()
+		{
+			var anchorX = RenderBounds.X;
+			var anchorY = RenderBounds.Y;
+
+			// RA-style sidebars: the palette sits inside SIDEBAR_PRODUCTION. CA's
+			// SIDEBAR_PRODUCTION has no explicit bounds, so walk up to the sidebar background.
+			var ancestor = Parent;
+			while (ancestor != null)
+			{
+				var pb = ancestor.RenderBounds;
+				if (pb.Width > 0 && pb.Width < Game.Renderer.Resolution.Width / 2)
+				{
+					anchorX = pb.X;
+					break;
+				}
+
+				ancestor = ancestor.Parent;
+			}
+
+			var panelHeight = QueueButtons.Length * QueueButtonHeight + (QueueButtons.Length - 1) * QueueButtonSpacing;
+			var panelX = anchorX - QueueButtonWidth - QueuePanelMargin;
+			var panelY = anchorY + 4;
+
+			if (panelX < 0)
+				panelX = 0;
+
+			var screenHeight = Game.Renderer.Resolution.Height;
+			if (panelY + panelHeight > screenHeight - 4)
+				panelY = Math.Max(0, screenHeight - panelHeight - 4);
+
+			return new Rectangle(panelX, panelY, QueueButtonWidth, panelHeight);
+		}
+
+		Rectangle GetQueueButtonRect(int index)
+		{
+			var panel = GetQueuePanelRect();
+			return new Rectangle(panel.X, panel.Y + index * (QueueButtonHeight + QueueButtonSpacing), panel.Width, QueueButtonHeight);
+		}
+
+		static bool IsValidActor(Actor a) => a != null && !a.Disposed && a.IsInWorld && !a.IsDead;
+
+		Actor GetRallyProducer()
+		{
+			var selectedBuilding = World.Selection.Actors.FirstOrDefault(a => IsValidActor(a) && a.Owner == World.LocalPlayer && a.TraitOrDefault<RallyPoint>() != null);
+			if (selectedBuilding != null)
+				return selectedBuilding;
+
+			if (CurrentQueue == null)
+				return null;
+
+			var producer = CurrentQueue.MostLikelyProducer();
+			return producer.Trait != null && IsValidActor(producer.Actor) ? producer.Actor : null;
+		}
+
+		void HandleQueueButtonClick(QueueButtonType type)
+		{
+			if (selectedIcon == null || CurrentQueue == null)
+				return;
+
+			var queuedItems = CurrentQueue.AllQueued().Where(a => a.Item == selectedIcon.Name).ToList();
+			var firstItem = queuedItems.FirstOrDefault();
+
+			switch (type)
+			{
+				case QueueButtonType.AddFive:
+				{
+					var buildable = CurrentQueue.BuildableItems().FirstOrDefault(a => a.Name == selectedIcon.Name);
+					if (buildable != null)
+					{
+						if (CurrentQueue.Info.PayUpFront &&
+							currentQueue.GetProductionCost(buildable) > CurrentQueue.Actor.Owner.PlayerActor.Trait<PlayerResources>().GetCashAndResources())
+						{
+							Game.Sound.PlayNotification(World.Map.Rules, World.LocalPlayer, "Sounds", ClickDisabledSound, null);
+							return;
+						}
+
+						var canQueue = CurrentQueue.CanQueue(buildable, out var notification, out var textNotification);
+						if (!CurrentQueue.AllQueued().Any())
+						{
+							Game.Sound.PlayNotification(World.Map.Rules, World.LocalPlayer, "Speech", notification, World.LocalPlayer.Faction.InternalName);
+							TextNotificationsManager.AddTransientLine(World.LocalPlayer, textNotification);
+						}
+
+						if (canQueue)
+						{
+							Game.Sound.PlayNotification(World.Map.Rules, World.LocalPlayer, "Sounds", ClickSound, null);
+							World.IssueOrder(Order.StartProduction(CurrentQueue.Actor, selectedIcon.Name, 5, true));
+						}
+						else
+							Game.Sound.PlayNotification(World.Map.Rules, World.LocalPlayer, "Sounds", ClickDisabledSound, null);
+					}
+					else
+						Game.Sound.PlayNotification(World.Map.Rules, World.LocalPlayer, "Sounds", ClickDisabledSound, null);
+
+					break;
+				}
+
+				case QueueButtonType.SubtractOne:
+				{
+					if (queuedItems.Count > 0)
+					{
+						Game.Sound.PlayNotification(World.Map.Rules, World.LocalPlayer, "Sounds", ClickSound, null);
+						Game.Sound.PlayNotification(World.Map.Rules, World.LocalPlayer, "Speech", CurrentQueue.Info.CancelledAudio, World.LocalPlayer.Faction.InternalName);
+						TextNotificationsManager.AddTransientLine(World.LocalPlayer, CurrentQueue.Info.CancelledTextNotification);
+						World.IssueOrder(Order.CancelProduction(CurrentQueue.Actor, selectedIcon.Name, 1));
+					}
+					else
+						Game.Sound.PlayNotification(World.Map.Rules, World.LocalPlayer, "Sounds", ClickDisabledSound, null);
+
+					break;
+				}
+
+				case QueueButtonType.PauseResume:
+				{
+					if (firstItem != null && !firstItem.Done && !CurrentQueue.Info.DisallowPaused)
+					{
+						if (firstItem.Paused)
+						{
+							Game.Sound.PlayNotification(World.Map.Rules, World.LocalPlayer, "Sounds", ClickSound, null);
+							Game.Sound.PlayNotification(World.Map.Rules, World.LocalPlayer, "Speech", CurrentQueue.Info.QueuedAudio, World.LocalPlayer.Faction.InternalName);
+							TextNotificationsManager.AddTransientLine(World.LocalPlayer, CurrentQueue.Info.QueuedTextNotification);
+							World.IssueOrder(Order.PauseProduction(CurrentQueue.Actor, selectedIcon.Name, false));
+						}
+						else
+						{
+							Game.Sound.PlayNotification(World.Map.Rules, World.LocalPlayer, "Sounds", ClickSound, null);
+							Game.Sound.PlayNotification(World.Map.Rules, World.LocalPlayer, "Speech", CurrentQueue.Info.OnHoldAudio, World.LocalPlayer.Faction.InternalName);
+							TextNotificationsManager.AddTransientLine(World.LocalPlayer, CurrentQueue.Info.OnHoldTextNotification);
+							World.IssueOrder(Order.PauseProduction(CurrentQueue.Actor, selectedIcon.Name, true));
+						}
+					}
+					else
+						Game.Sound.PlayNotification(World.Map.Rules, World.LocalPlayer, "Sounds", ClickDisabledSound, null);
+
+					break;
+				}
+
+				case QueueButtonType.CancelAll:
+				{
+					if (queuedItems.Count > 0)
+					{
+						Game.Sound.PlayNotification(World.Map.Rules, World.LocalPlayer, "Sounds", ClickSound, null);
+						Game.Sound.PlayNotification(World.Map.Rules, World.LocalPlayer, "Speech", CurrentQueue.Info.CancelledAudio, World.LocalPlayer.Faction.InternalName);
+						TextNotificationsManager.AddTransientLine(World.LocalPlayer, CurrentQueue.Info.CancelledTextNotification);
+						World.IssueOrder(Order.CancelProduction(CurrentQueue.Actor, selectedIcon.Name, queuedItems.Count));
+					}
+					else
+						Game.Sound.PlayNotification(World.Map.Rules, World.LocalPlayer, "Sounds", ClickDisabledSound, null);
+
+					break;
+				}
+
+				case QueueButtonType.SetRallyPoint:
+				{
+					var rallyProducer = GetRallyProducer();
+					var rp = IsValidActor(rallyProducer) ? rallyProducer.TraitOrDefault<RallyPoint>() : null;
+					if (rp != null)
+					{
+						Game.Sound.PlayNotification(World.Map.Rules, null, "Sounds", ClickSound, null);
+						if (World.OrderGenerator is SetRallyPointOrderGenerator)
+							World.CancelInputMode();
+						else
+							World.OrderGenerator = new SetRallyPointOrderGenerator(rallyProducer, rp);
+					}
+					else
+						Game.Sound.PlayNotification(World.Map.Rules, null, "Sounds", ClickDisabledSound, null);
+
+					break;
+				}
+
+				case QueueButtonType.Close:
+				{
+					Game.Sound.PlayNotification(World.Map.Rules, World.LocalPlayer, "Sounds", ClickSound, null);
+					if (World.OrderGenerator is PlaceBuildingOrderGenerator || World.OrderGenerator is SetRallyPointOrderGenerator)
+						World.CancelInputMode();
+					else
+						selectedIcon = null;
+
+					break;
+				}
+			}
 		}
 
 		protected bool PickUpCompletedBuildingIcon(ProductionItem item)
@@ -682,7 +929,144 @@ namespace OpenRA.Mods.Common.Widgets
 				}
 			}
 
+			DrawQueuePanel();
 			DrawScrollIndicators();
+		}
+
+		void DrawQueuePanel()
+		{
+			if (selectedIcon == null || CurrentQueue == null)
+				return;
+
+			var selectedEntry = icons.FirstOrDefault(kvp => kvp.Value.Name == selectedIcon.Name);
+			if (selectedEntry.Value != null)
+			{
+				var rect = selectedEntry.Key;
+				Game.Renderer.RgbaColorRenderer.DrawRect(
+					new float3(rect.Left, rect.Top, 0),
+					new float3(rect.Right, rect.Bottom, 0),
+					2, Color.Gold);
+			}
+
+			var panelRect = GetQueuePanelRect();
+			var bgRect = new Rectangle(panelRect.X - 3, panelRect.Y - 3, panelRect.Width + 6, panelRect.Height + 6);
+			WidgetUtils.DrawPanel("dialog4", bgRect);
+
+			var queuedItems = CurrentQueue.AllQueued().Where(a => a.Item == selectedIcon.Name).ToList();
+			var firstItem = queuedItems.FirstOrDefault();
+			var isPaused = firstItem != null && firstItem.Paused;
+			var rallyProducer = GetRallyProducer();
+			var hasRallyPoint = IsValidActor(rallyProducer) && rallyProducer.TraitOrDefault<RallyPoint>() != null;
+			var isRallyActive = World.OrderGenerator is SetRallyPointOrderGenerator;
+
+			var font = boldFont ?? overlayFont;
+			var textColorNormal = Color.White;
+			var textColorDisabled = Color.Gray;
+			var textColorHighlight = Color.FromArgb(255, 220, 90);
+
+			for (var i = 0; i < QueueButtons.Length; i++)
+			{
+				var btnRect = GetQueueButtonRect(i);
+				var btnType = QueueButtons[i];
+				var isPressed = pressedQueueButton == btnType;
+				var disabled = false;
+				var highlighted = false;
+
+				switch (btnType)
+				{
+					case QueueButtonType.AddFive:
+						break;
+					case QueueButtonType.SubtractOne:
+						disabled = queuedItems.Count == 0;
+						break;
+					case QueueButtonType.PauseResume:
+						disabled = firstItem == null || firstItem.Done || CurrentQueue.Info.DisallowPaused;
+						highlighted = isPaused;
+						break;
+					case QueueButtonType.CancelAll:
+						disabled = queuedItems.Count == 0;
+						break;
+					case QueueButtonType.SetRallyPoint:
+						disabled = !hasRallyPoint;
+						highlighted = isRallyActive;
+						break;
+					case QueueButtonType.Close:
+						break;
+				}
+
+				var depressed = isPressed || highlighted;
+				ButtonWidget.DrawBackground("button", btnRect, disabled, depressed, false, highlighted);
+
+				var textColor = disabled ? textColorDisabled : (highlighted ? textColorHighlight : textColorNormal);
+				var cx = btnRect.X + btnRect.Width / 2f;
+				var cy = btnRect.Y + btnRect.Height / 2f;
+
+				switch (btnType)
+				{
+					case QueueButtonType.AddFive:
+					{
+						const string Text = "+5";
+						var size = font.Measure(Text);
+						font.DrawTextWithShadow(Text, new float2(cx - size.X / 2, cy - size.Y / 2), textColor, Color.Black, 1);
+						break;
+					}
+					case QueueButtonType.SubtractOne:
+					{
+						const string Text = "-1";
+						var size = font.Measure(Text);
+						font.DrawTextWithShadow(Text, new float2(cx - size.X / 2, cy - size.Y / 2), textColor, Color.Black, 1);
+						break;
+					}
+					case QueueButtonType.PauseResume:
+					{
+						var text = isPaused ? ">" : "||";
+						var size = font.Measure(text);
+						font.DrawTextWithShadow(text, new float2(cx - size.X / 2, cy - size.Y / 2), textColor, Color.Black, 1);
+						break;
+					}
+					case QueueButtonType.CancelAll:
+						DrawCircleWithSlash(cx, cy, 7.5f, 16, textColor);
+						break;
+					case QueueButtonType.SetRallyPoint:
+						DrawFlagIcon(cx, cy, textColor);
+						break;
+					case QueueButtonType.Close:
+					{
+						const string Text = "X";
+						var size = font.Measure(Text);
+						font.DrawTextWithShadow(Text, new float2(cx - size.X / 2, cy - size.Y / 2), textColor, Color.Black, 1);
+						break;
+					}
+				}
+			}
+		}
+
+		static void DrawCircleWithSlash(float cx, float cy, float r, int segments, Color color)
+		{
+			var cr = Game.Renderer.RgbaColorRenderer;
+			var step = (float)(2 * Math.PI / segments);
+			for (var s = 0; s < segments; s++)
+			{
+				var a1 = s * step;
+				var a2 = (s + 1) * step;
+				var p1 = new float3(cx + r * (float)Math.Cos(a1), cy + r * (float)Math.Sin(a1), 0);
+				var p2 = new float3(cx + r * (float)Math.Cos(a2), cy + r * (float)Math.Sin(a2), 0);
+				cr.DrawLine(p1, p2, 2f, color);
+			}
+
+			var offset = r * 0.7071f;
+			cr.DrawLine(new float3(cx - offset, cy - offset, 0), new float3(cx + offset, cy + offset, 0), 2f, color);
+		}
+
+		static void DrawFlagIcon(float cx, float cy, Color color)
+		{
+			var cr = Game.Renderer.RgbaColorRenderer;
+			cr.DrawLine(new float3(cx - 4f, cy - 8f, 0), new float3(cx - 4f, cy + 8f, 0), 2f, color);
+			cr.DrawLine(new float3(cx - 7f, cy + 8f, 0), new float3(cx - 1f, cy + 8f, 0), 2f, color);
+			var pTop = new float3(cx - 3f, cy - 8f, 0);
+			var pTip = new float3(cx + 6f, cy - 4f, 0);
+			var pBottom = new float3(cx - 3f, cy, 0);
+			cr.FillRect(pTop, pTip, pBottom, pBottom, color);
 		}
 
 		/// <summary>

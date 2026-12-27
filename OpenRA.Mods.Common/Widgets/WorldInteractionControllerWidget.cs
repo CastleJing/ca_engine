@@ -24,6 +24,7 @@ namespace OpenRA.Mods.Common.Widgets
 	{
 		protected readonly World World;
 		readonly WorldRenderer worldRenderer;
+		public WorldRenderer WorldRenderer => worldRenderer;
 		readonly Color normalSelectionColor;
 		readonly Color altSelectionColor;
 		readonly Color ctrlSelectionColor;

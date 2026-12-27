@@ -11,6 +11,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
 using OpenRA.Mods.Common.Orders;
 using OpenRA.Mods.Common.Traits;
@@ -206,6 +207,163 @@ namespace OpenRA.Mods.Common.Widgets
 						world.CancelInputMode();
 					else
 						world.OrderGenerator = new ForceModifiersOrderGenerator(Modifiers.Shift, false);
+				};
+			}
+
+			var selectAllButton = widget.GetOrNull<ButtonWidget>("SELECT_ALL");
+			if (selectAllButton != null)
+			{
+				selectAllButton.IsDisabled = () => world.IsGameOver;
+				selectAllButton.GetTooltipText = () => Game.Translate("Chrome-InGamePlayer-CommandBar-SelectAll-Tooltip");
+				selectAllButton.OnClick = () =>
+				{
+					var wic = Ui.Root.GetOrNull<WorldInteractionControllerWidget>("INTERACTION_CONTROLLER");
+					if (wic?.WorldRenderer != null)
+					{
+						var eligiblePlayers = SelectionUtils.GetPlayersToIncludeInSelection(world);
+						var newSelection = SelectionUtils.SelectActorsOnScreen(world, wic.WorldRenderer, null, eligiblePlayers)
+							.SubsetWithHighestSelectionPriority(Modifiers.None).ToList();
+						world.Selection.Combine(world, newSelection, false, false);
+						Game.Sound.PlayNotification(world.Map.Rules, world.LocalPlayer, "Sounds", "ClickSound", null);
+					}
+				};
+			}
+
+			var deselectButton = widget.GetOrNull<ButtonWidget>("DESELECT");
+			if (deselectButton != null)
+			{
+				deselectButton.IsDisabled = () => world.Selection.Actors.Count == 0 && world.OrderGenerator is UnitOrderGenerator;
+				deselectButton.GetTooltipText = () => Game.Translate("Chrome-InGamePlayer-CommandBar-Deselect-Tooltip");
+				deselectButton.OnClick = () =>
+				{
+					world.CancelInputMode();
+					world.Selection.Clear();
+					Game.Sound.PlayNotification(world.Map.Rules, world.LocalPlayer, "Sounds", "ClickSound", null);
+				};
+			}
+
+			for (var i = 0; i < 5; i++)
+			{
+				var groupIndex = i;
+				var groupNumber = i + 1;
+				var groupButton = widget.GetOrNull<ButtonWidget>($"GROUP_{groupNumber}");
+				if (groupButton == null)
+					continue;
+
+				var mouseDownTime = 0L;
+				groupButton.GetText = () =>
+				{
+					if (world.ControlGroups == null)
+						return groupNumber.ToString(CultureInfo.InvariantCulture);
+
+					var count = world.ControlGroups.GetActorsInControlGroup(groupIndex).Count();
+					return count > 0 ? $"{groupNumber}:{count}" : $"{groupNumber}";
+				};
+
+				groupButton.GetTooltipText = () =>
+				{
+					if (world.ControlGroups == null)
+						return Game.Translate("Chrome-InGamePlayer-CommandBar-Group-Empty-Tooltip", "number", groupNumber);
+
+					var count = world.ControlGroups.GetActorsInControlGroup(groupIndex).Count();
+					return count > 0
+						? Game.Translate("Chrome-InGamePlayer-CommandBar-Group-Tooltip", "number", groupNumber, "count", count)
+						: Game.Translate("Chrome-InGamePlayer-CommandBar-Group-Empty-Tooltip", "number", groupNumber);
+				};
+
+				groupButton.IsHighlighted = () =>
+				{
+					if (world.ControlGroups == null)
+						return false;
+
+					var groupActors = world.ControlGroups.GetActorsInControlGroup(groupIndex).ToList();
+					if (groupActors.Count == 0 || world.Selection.Actors.Count != groupActors.Count)
+						return false;
+
+					return groupActors.All(a => world.Selection.Actors.Contains(a));
+				};
+
+				groupButton.IsDisabled = () =>
+				{
+					if (world.IsGameOver || world.ControlGroups == null)
+						return true;
+
+					var count = world.ControlGroups.GetActorsInControlGroup(groupIndex).Count();
+					return count == 0 && world.Selection.Actors.Count == 0;
+				};
+
+				groupButton.OnMouseDown = mi =>
+				{
+					if (mi.Button == MouseButton.Left)
+						mouseDownTime = Game.RunTime;
+				};
+
+				groupButton.OnClick = () =>
+				{
+					if (world.ControlGroups == null)
+						return;
+
+					var elapsed = Game.RunTime - mouseDownTime;
+					var groupActors = world.ControlGroups.GetActorsInControlGroup(groupIndex).ToList();
+
+					if (elapsed >= 450)
+					{
+						// Long press: assign selection or clear group
+						if (world.Selection.Actors.Count > 0)
+						{
+							world.ControlGroups.CreateControlGroup(groupIndex);
+							Game.Sound.PlayNotification(world.Map.Rules, world.LocalPlayer, "Sounds", "ClickSound", null);
+						}
+						else if (groupActors.Count > 0)
+						{
+							foreach (var a in groupActors)
+								world.ControlGroups.RemoveFromControlGroup(a);
+							Game.Sound.PlayNotification(world.Map.Rules, world.LocalPlayer, "Sounds", "ClickSound", null);
+						}
+					}
+					else
+					{
+						// Quick tap
+						if (groupActors.Count == 0)
+						{
+							// Empty group: assign current selection
+							if (world.Selection.Actors.Count > 0)
+							{
+								world.ControlGroups.CreateControlGroup(groupIndex);
+								Game.Sound.PlayNotification(world.Map.Rules, world.LocalPlayer, "Sounds", "ClickSound", null);
+							}
+						}
+						else
+						{
+							// If already selected, center camera on them
+							var isAlreadySelected = world.Selection.Actors.Count == groupActors.Count &&
+								groupActors.All(a => world.Selection.Actors.Contains(a));
+
+							if (isAlreadySelected)
+							{
+								var wic = Ui.Root.GetOrNull<WorldInteractionControllerWidget>("INTERACTION_CONTROLLER");
+								wic?.WorldRenderer?.Viewport?.Center(groupActors);
+							}
+							else
+								world.ControlGroups.SelectControlGroup(groupIndex);
+
+							Game.Sound.PlayNotification(world.Map.Rules, world.LocalPlayer, "Sounds", "ClickSound", null);
+						}
+					}
+				};
+
+				groupButton.OnDoubleClick = () =>
+				{
+					if (world.ControlGroups == null)
+						return;
+
+					var groupActors = world.ControlGroups.GetActorsInControlGroup(groupIndex).ToList();
+					if (groupActors.Count > 0)
+					{
+						world.ControlGroups.SelectControlGroup(groupIndex);
+						var wic = Ui.Root.GetOrNull<WorldInteractionControllerWidget>("INTERACTION_CONTROLLER");
+						wic?.WorldRenderer?.Viewport?.Center(groupActors);
+					}
 				};
 			}
 
