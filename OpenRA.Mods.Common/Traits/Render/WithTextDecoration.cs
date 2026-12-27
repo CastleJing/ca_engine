@@ -60,10 +60,11 @@ namespace OpenRA.Mods.Common.Traits.Render
 			if (IsTraitDisabled || self.IsDead || !self.IsInWorld || !ShouldRender(self))
 				return Enumerable.Empty<IRenderable>();
 
-			var size = font.Measure(Info.Text);
+			var text = Game.Translate(Info.Text);
+			var size = font.Measure(text);
 			return new IRenderable[]
 			{
-				new UITextRenderable(font, self.CenterPosition, screenPos - size / 2, 0, color, Info.Text)
+				new UITextRenderable(font, self.CenterPosition, screenPos - size / 2, 0, color, text)
 			};
 		}
 
