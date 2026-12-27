@@ -2189,5 +2189,6 @@
 	"Chrome-Setting-Controller-Button-Start": "Start / Options / Menu",
 	"Chrome-Setting-Controller-Button-Back": "Select / Share / View",
 	"Hotkey-CycleOrderModes": "切换维修 / 变卖 / 断电模式",
-	"Hotkey-NextProductionType": "下一个生产类型"
+	"Hotkey-NextProductionType": "下一个生产类型",
+	"Chrome-Setting-Input-TouchHold": "框选长按延迟："
 }

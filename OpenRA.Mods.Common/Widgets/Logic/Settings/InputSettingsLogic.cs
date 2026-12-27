@@ -118,6 +118,24 @@ namespace OpenRA.Mods.Common.Widgets.Logic
 			zoomModifierDropdown.OnMouseDown = _ => ShowZoomModifierDropdown(zoomModifierDropdown, gs);
 			zoomModifierDropdown.GetText = () => ModifiersExts.DisplayString(gs.ZoomModifier);
 
+			var touchHoldRow = panel.GetOrNull("TOUCH_HOLD_ROW");
+			if (touchHoldRow != null)
+			{
+				touchHoldRow.IsVisible = () => OperatingSystem.IsAndroid();
+				if (OperatingSystem.IsAndroid())
+				{
+					SettingsUtils.BindIntSliderPref(panel, "HOLD_DELAY_SLIDER", gs, "TouchHoldDuration");
+					var holdSlider = panel.GetOrNull<SliderWidget>("HOLD_DELAY_SLIDER");
+					var holdLabel = panel.GetOrNull<LabelWidget>("TOUCH_HOLD_DELAY_VALUE");
+					if (holdSlider != null && holdLabel != null)
+					{
+						void UpdateHoldLabel() => holdLabel.Text = $"{gs.TouchHoldDuration} ms ({gs.TouchHoldDuration / 1000f:F1}s)";
+						UpdateHoldLabel();
+						holdSlider.OnChange += _ => UpdateHoldLabel();
+					}
+				}
+			}
+
 			SettingsUtils.AdjustSettingsScrollPanelLayout(scrollPanel);
 
 			return () => false;
@@ -135,6 +153,7 @@ namespace OpenRA.Mods.Common.Widgets.Logic
 				gs.UseAlternateScrollButton = dgs.UseAlternateScrollButton;
 				gs.LockMouseWindow = dgs.LockMouseWindow;
 				gs.TouchControls = dgs.TouchControls;
+				gs.TouchHoldDuration = dgs.TouchHoldDuration;
 				gs.ViewportEdgeScroll = dgs.ViewportEdgeScroll;
 				gs.ViewportEdgeScrollStep = dgs.ViewportEdgeScrollStep;
 				gs.ZoomSpeed = dgs.ZoomSpeed;
@@ -143,6 +162,14 @@ namespace OpenRA.Mods.Common.Widgets.Logic
 
 				panel.Get<SliderWidget>("SCROLLSPEED_SLIDER").Value = gs.ViewportEdgeScrollStep;
 				panel.Get<SliderWidget>("UI_SCROLLSPEED_SLIDER").Value = gs.UIScrollSpeed;
+
+				var holdSlider = panel.GetOrNull<SliderWidget>("HOLD_DELAY_SLIDER");
+				if (holdSlider != null)
+					holdSlider.Value = gs.TouchHoldDuration;
+
+				var holdLabel = panel.GetOrNull<LabelWidget>("TOUCH_HOLD_DELAY_VALUE");
+				if (holdLabel != null)
+					holdLabel.Text = $"{gs.TouchHoldDuration} ms ({gs.TouchHoldDuration / 1000f:F1}s)";
 
 				MakeMouseFocusSettingsLive();
 			};

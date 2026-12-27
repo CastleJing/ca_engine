@@ -195,7 +195,7 @@ namespace OpenRA
 
 		public bool CursorDouble = false;
 		public WorldViewport ViewportDistance = WorldViewport.Medium;
-		public float UIScale = 1;
+		public float UIScale = OperatingSystem.IsAndroid() ? 1.5f : 1f;
 
 		[Desc("Add a frame rate limiter.")]
 		public bool CapFramerate = false;
@@ -266,8 +266,11 @@ namespace OpenRA
 
 		public bool LockMouseWindow = false;
 
-		/// <summary>Touch screen gestures: tap to select / move, hold to attack-move, drag to scroll, two fingers to box select.</summary>
-		public bool TouchControls = false;
+		/// <summary>Touch screen gestures: tap to select / move, drag to scroll the map, hold to box select and pinch to zoom.</summary>
+		public bool TouchControls = OperatingSystem.IsAndroid();
+
+		[Desc("Milliseconds a finger must stay still before touch box selection starts.")]
+		public int TouchHoldDuration = 1000;
 		public MouseScrollType MouseScroll = MouseScrollType.Joystick;
 		public MouseButtonPreference MouseButtonPreference = new();
 		public float ViewportEdgeScrollStep = 30f;

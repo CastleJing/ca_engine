@@ -202,16 +202,9 @@ namespace OpenRA.Platforms.Default
 						if (SDL.SDL_GetDisplayDPI(videoDisplay, out var ddpi, out _, out _) == 0)
 							windowScale = ddpi / 96;
 				}
-				else if (Platform.IsAndroid)
-				{
-					// Phone screens are small with very high pixel densities, so scale the UI up so that
-					// the effective (UI) resolution is roughly 540 pixels tall. Dialogs designed for larger
-					// screens are shrunk to fit (see Widget.Initialize).
-					// Launch the game with OPENRA_DISPLAY_SCALE to force a specific scaling factor
-					var scaleVariable = Environment.GetEnvironmentVariable("OPENRA_DISPLAY_SCALE");
-					if (scaleVariable == null || !float.TryParse(scaleVariable, NumberStyles.Float, NumberFormatInfo.InvariantInfo, out windowScale) || windowScale <= 0)
-						windowScale = Math.Max(1f, Math.Min(display.w, display.h) / 540f);
-				}
+				// Android uses raw physical pixels. Unlike desktop HiDPI, Android UI scaling is
+				// controlled by Graphics.UIScale (default 150%), matching nOpenRA's layout so that
+				// the HUD is not enlarged by an extra windowScale factor.
 				else if (Platform.CurrentPlatform == PlatformType.Linux)
 				{
 					// Launch the game with OPENRA_DISPLAY_SCALE to force a specific scaling factor

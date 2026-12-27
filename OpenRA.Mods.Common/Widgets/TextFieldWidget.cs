@@ -70,6 +70,10 @@ namespace OpenRA.Mods.Common.Widgets
 		int composingLength;
 		bool textInputActive;
 
+		// Android only: a text field that is focused programmatically (for example when opening the
+		// skirmish lobby or map chooser) must not pop the soft keyboard until the player taps it.
+		bool textInputRequested;
+
 		public Func<bool> IsValid = () => true;
 		public string Font = ChromeMetrics.Get<string>("TextfieldFont");
 		public Color TextColor = ChromeMetrics.Get<Color>("TextfieldColor");
@@ -102,7 +106,7 @@ namespace OpenRA.Mods.Common.Widgets
 		public override bool TakeKeyboardFocus()
 		{
 			var took = base.TakeKeyboardFocus();
-			if (took)
+			if (took && !Platform.IsAndroid)
 			{
 				// Activate the input method immediately instead of waiting for the next tick,
 				// so that the first characters typed after focusing are not treated as plain text.
@@ -115,6 +119,7 @@ namespace OpenRA.Mods.Common.Widgets
 		public override bool YieldKeyboardFocus()
 		{
 			OnLoseFocus();
+			textInputRequested = false;
 			DeactivateTextInput();
 			return base.YieldKeyboardFocus();
 		}
@@ -123,6 +128,7 @@ namespace OpenRA.Mods.Common.Widgets
 		// cannot stay enabled after the owning dialog is closed.
 		public override void Removed()
 		{
+			textInputRequested = false;
 			DeactivateTextInput();
 			base.Removed();
 		}
@@ -134,7 +140,7 @@ namespace OpenRA.Mods.Common.Widgets
 
 			// Text input is opt-in: only the focused text field may activate the platform input
 			// method, so that an active IME never intercepts gameplay hotkeys.
-			if (HasKeyboardFocus && IsVisible() && !IsDisabled())
+			if (HasKeyboardFocus && IsVisible() && !IsDisabled() && (!Platform.IsAndroid || textInputRequested))
 			{
 				if (!textInputActive)
 				{
@@ -145,11 +151,15 @@ namespace OpenRA.Mods.Common.Widgets
 				// Keep the IME candidate window anchored to the caret.
 				UpdateTextInputRect();
 			}
-			else if (textInputActive)
+			else
 			{
-				textInputActive = false;
-				Game.Renderer.SetTextInputEnabled(false);
-				ClearComposition();
+				textInputRequested = false;
+				if (textInputActive)
+				{
+					textInputActive = false;
+					Game.Renderer.SetTextInputEnabled(false);
+					ClearComposition();
+				}
 			}
 		}
 
@@ -230,6 +240,13 @@ namespace OpenRA.Mods.Common.Widgets
 			// Attempt to take keyboard focus
 			if (!RenderBounds.Contains(mi.Location) || !TakeKeyboardFocus())
 				return false;
+
+			if (Platform.IsAndroid)
+			{
+				// The soft keyboard is only allowed to open in response to a direct tap on the field.
+				textInputRequested = true;
+				UpdateTextInputState();
+			}
 
 			mouseSelectionActive = true;
 

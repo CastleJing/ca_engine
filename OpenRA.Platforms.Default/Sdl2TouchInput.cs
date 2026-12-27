@@ -22,12 +22,12 @@ namespace OpenRA.Platforms.Default
 	/// Touch screen gestures, enabled by the TouchControls setting.
 	/// </summary>
 	/// <remarks>
-	/// On the map: one finger tap selects units or gives orders (move, attack, deploy...), tap and hold attack-moves
-	/// the selected units to that spot, one finger drag scrolls the map, and two fingers drag a selection box
-	/// (from the first finger to the second).
+	/// On the map: one finger tap selects units or gives orders (move, attack, deploy...), one finger drag scrolls the
+	/// map, holding still for the configured delay starts a selection box, and two fingers pan the map and pinch to
+	/// zoom in / out.
 	/// On menus and the HUD: a tap is a click and a drag is a mouse drag (sliders, scrollbars).
-	/// Holding a finger on the build sidebar is a right click (hold / cancel production), and dragging up or down
-	/// on the build palette (or another list of icons) scrolls it.
+	/// Holding a finger on the build sidebar is a right click (hold / cancel production), dragging up or down on the
+	/// build palette (or another list of icons) scrolls it, and dragging on the minimap moves the camera.
 	/// While disabled, SDL's default touch handling (a tap is a left click) is left untouched.
 	/// </remarks>
 	sealed class Sdl2TouchInput
@@ -35,20 +35,20 @@ namespace OpenRA.Platforms.Default
 		// How far (in effective screen pixels) a finger can move before a tap becomes a drag
 		const float TapSlop = 10f;
 
-		// How long a finger must rest in place for a tap and hold
-		const double HoldTime = 0.5;
+		// How far two fingers must move apart/together before a pinch step is sent
+		const float PinchThreshold = 15f;
 
 		// Where the (invisible) pointer goes when the last finger lifts, so nothing stays hovered and no tooltips linger
 		static readonly int2 LiftedPosition = new(-10000, -10000);
 
-		enum Gesture { None, Pending, Pan, Drag, Box, MoveView, ScrollList, Finished }
+		enum Gesture { None, Pending, Pan, Drag, Box, TwoFinger, MoveView, ScrollList, Finished }
 
 		readonly Dictionary<long, Vector2> fingers = [];
 		readonly Stopwatch clock = Stopwatch.StartNew();
 
 		Gesture gesture;
 		long primaryFinger;
-		long boxFinger;
+		long secondFinger = -1;
 		Vector2 start;
 		double startTime;
 		bool startOnWorld;
@@ -59,10 +59,16 @@ namespace OpenRA.Platforms.Default
 		MouseButton heldButtons;
 		int2 lastSentPosition;
 
+		// Two-finger pan / pinch state
+		Vector2 previousPanCenter;
+		float previousPinchDistance;
+
 		// The last on-screen pointer position, which the gamepad cursor follows
 		int2 lastTouchedPosition;
 
 		static bool Enabled => Game.Settings?.Game?.TouchControls ?? false;
+
+		static double HoldTime => Math.Clamp((Game.Settings?.Game?.TouchHoldDuration ?? 1000) / 1000.0, 0.1, 2.0);
 
 		/// <summary>
 		/// Handles touch events (and drops SDL's emulated mouse events for touches) while touch controls are enabled.
@@ -104,7 +110,7 @@ namespace OpenRA.Platforms.Default
 					return true;
 				}
 
-				// SDL also emulates the mouse for touches; those events would duplicate the gestures
+				// SDL also emulates mouse events for touches; those events would duplicate the gestures
 				case SDL.SDL_EventType.SDL_MOUSEBUTTONDOWN:
 				case SDL.SDL_EventType.SDL_MOUSEBUTTONUP:
 					return Enabled && e.button.which == SDL.SDL_TOUCH_MOUSEID;
@@ -145,15 +151,10 @@ namespace OpenRA.Platforms.Default
 				var position = ToInt2(start);
 				if (startOnWorld)
 				{
-					// Tap and hold: attack-move to this spot (a plain click while placing a building, targeting a power, etc.)
-					gesture = Gesture.Finished;
-					if (!GamepadNavigation.IsOrderModeActive())
-					{
-						SendKey(Keycode.A, true, inputHandler, mods);
-						SendKey(Keycode.A, false, inputHandler, mods);
-					}
-
-					Click(MouseButton.Left, (byte)SDL.SDL_BUTTON_LEFT, position, inputHandler, mods);
+					// Long press on the map starts a selection box (nOpenRA-style), without an initial click.
+					gesture = Gesture.Box;
+					SendMove(position, inputHandler, mods);
+					SendButton(MouseButton.Left, (byte)SDL.SDL_BUTTON_LEFT, true, position, inputHandler, mods);
 				}
 				else if (GamepadNavigation.ZoneAt(position) == "sidebar")
 				{
@@ -177,6 +178,7 @@ namespace OpenRA.Platforms.Default
 			if (fingers.Count == 1)
 			{
 				primaryFinger = id;
+				secondFinger = -1;
 
 				// Minimap: move the camera to the touched spot (and follow the finger), without clicking.
 				// The cursor stays where it was, so a connected gamepad doesn't snap it onto the sidebar.
@@ -197,15 +199,15 @@ namespace OpenRA.Platforms.Default
 				return;
 			}
 
-			// A second finger on the map starts a selection box from the first finger to the second
+			// Two fingers on the map pan and pinch-zoom the camera
 			if (fingers.Count == 2 && startOnWorld && (gesture == Gesture.Pending || gesture == Gesture.Pan)
 				&& fingers.TryGetValue(primaryFinger, out var anchor))
 			{
-				gesture = Gesture.Box;
-				boxFinger = id;
-				SendMove(ToInt2(anchor), inputHandler, mods);
-				SendButton(MouseButton.Left, (byte)SDL.SDL_BUTTON_LEFT, true, ToInt2(anchor), inputHandler, mods);
-				SendMove(ToInt2(position), inputHandler, mods);
+				secondFinger = id;
+				gesture = Gesture.TwoFinger;
+				previousPanCenter = (anchor + position) / 2;
+				previousPinchDistance = Vector2.Distance(anchor, position);
+				SendMove(ToInt2(previousPanCenter), inputHandler, mods);
 			}
 		}
 
@@ -215,6 +217,33 @@ namespace OpenRA.Platforms.Default
 				return;
 
 			fingers[id] = position;
+
+			if (gesture == Gesture.TwoFinger)
+			{
+				if (id != primaryFinger && id != secondFinger)
+					return;
+
+				if (!fingers.TryGetValue(primaryFinger, out var first) || !fingers.TryGetValue(secondFinger, out var second))
+					return;
+
+				var center = (first + second) / 2;
+				var panDelta = center - previousPanCenter;
+				if (panDelta != Vector2.Zero)
+					GamepadNavigation.ScrollWorldView(previousPanCenter - center);
+
+				previousPanCenter = center;
+
+				// Pinch out to zoom in, pinch in to zoom out.
+				var pinchDistance = Vector2.Distance(first, second);
+				var pinchDelta = pinchDistance - previousPinchDistance;
+				if (Math.Abs(pinchDelta) > PinchThreshold)
+				{
+					SendWheel(pinchDelta > 0 ? 1 : -1, ToInt2(center), inputHandler);
+					previousPinchDistance = pinchDistance;
+				}
+
+				return;
+			}
 
 			switch (gesture)
 			{
@@ -260,7 +289,7 @@ namespace OpenRA.Platforms.Default
 					break;
 
 				case Gesture.Drag when id == primaryFinger:
-				case Gesture.Box when id == boxFinger:
+				case Gesture.Box when id == primaryFinger:
 					SendMove(ToInt2(position), inputHandler, mods);
 					break;
 			}
@@ -292,16 +321,22 @@ namespace OpenRA.Platforms.Default
 					SendButton(MouseButton.Left, (byte)SDL.SDL_BUTTON_LEFT, false, ToInt2(position), inputHandler, mods);
 					break;
 
-				case Gesture.Box when id == primaryFinger || id == boxFinger:
-					// Lifting either finger completes the selection box
+				case Gesture.Box when id == primaryFinger:
+					// Lifting the finger completes the selection box
 					gesture = Gesture.Finished;
 					SendButton(MouseButton.Left, (byte)SDL.SDL_BUTTON_LEFT, false, lastSentPosition, inputHandler, mods);
+					break;
+
+				case Gesture.TwoFinger when id == primaryFinger || id == secondFinger:
+					gesture = Gesture.Finished;
+					secondFinger = -1;
 					break;
 			}
 
 			if (fingers.Count == 0)
 			{
 				gesture = Gesture.None;
+				secondFinger = -1;
 
 				// Lift the pointer off the screen, clearing hover highlights and tooltips
 				SendMove(LiftedPosition, inputHandler, mods);
@@ -318,6 +353,7 @@ namespace OpenRA.Platforms.Default
 
 			fingers.Clear();
 			gesture = Gesture.None;
+			secondFinger = -1;
 			scrollList = null;
 		}
 
@@ -360,6 +396,11 @@ namespace OpenRA.Platforms.Default
 			inputHandler.OnMouseInput(new MouseInput(MouseInputEvent.Move, heldButtons, position, delta, mods, 0));
 		}
 
+		void SendWheel(int delta, int2 position, IInputHandler inputHandler)
+		{
+			inputHandler.OnMouseInput(new MouseInput(MouseInputEvent.Scroll, MouseButton.None, position, new int2(0, delta), Modifiers.None, 0));
+		}
+
 		void SendButton(MouseButton button, byte sdlButton, bool down, int2 position, IInputHandler inputHandler, Modifiers mods)
 		{
 			if (down == heldButtons.HasFlag(button))
@@ -377,19 +418,6 @@ namespace OpenRA.Platforms.Default
 				inputHandler.OnMouseInput(new MouseInput(MouseInputEvent.Up, button, position, int2.Zero, mods,
 					MultiTapDetection.InfoFromMouse(sdlButton)));
 			}
-		}
-
-		static void SendKey(Keycode key, bool down, IInputHandler inputHandler, Modifiers mods)
-		{
-			inputHandler.OnKeyInput(new KeyInput
-			{
-				Event = down ? KeyInputEvent.Down : KeyInputEvent.Up,
-				Key = key,
-				Modifiers = mods,
-				UnicodeChar = (char)key,
-				MultiTapCount = down ? MultiTapDetection.DetectFromKeyboard(key, mods) : MultiTapDetection.InfoFromKeyboard(key, mods),
-				IsRepeat = false
-			});
 		}
 	}
 }

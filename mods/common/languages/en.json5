@@ -2189,5 +2189,6 @@
 	"Chrome-Setting-Controller-Button-Start": "Start / Options / Menu",
 	"Chrome-Setting-Controller-Button-Back": "Select / Share / View",
 	"Hotkey-CycleOrderModes": "Cycle repair / sell / power down",
-	"Hotkey-NextProductionType": "Next production type"
+	"Hotkey-NextProductionType": "Next production type",
+	"Chrome-Setting-Input-TouchHold": "Selection Box Hold Delay:"
 }
