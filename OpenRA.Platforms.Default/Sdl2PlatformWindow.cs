@@ -156,6 +156,9 @@ namespace OpenRA.Platforms.Default
 					supportedProfiles = [GLProfile.Embedded];
 					SDL.SDL_SetHint("SDL_ANDROID_TRAP_BACK_BUTTON", "1");
 					SDL.SDL_SetHint("SDL_IOS_ORIENTATIONS", "LandscapeLeft LandscapeRight");
+					// Text fields (chat, player name, search boxes) activate SDL text input when focused;
+					// make sure SDL's Android on-screen keyboard is allowed to open for them.
+					SDL.SDL_SetHint("SDL_ENABLE_SCREEN_KEYBOARD", "1");
 				}
 				else
 					supportedProfiles = testProfiles
