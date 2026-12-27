@@ -265,6 +265,9 @@ namespace OpenRA
 		public int ViewportEdgeScrollMargin = 5;
 
 		public bool LockMouseWindow = false;
+
+		/// <summary>Touch screen gestures: tap to select / move, hold to attack-move, drag to scroll, two fingers to box select.</summary>
+		public bool TouchControls = false;
 		public MouseScrollType MouseScroll = MouseScrollType.Joystick;
 		public MouseButtonPreference MouseButtonPreference = new();
 		public float ViewportEdgeScrollStep = 30f;
@@ -307,6 +310,66 @@ namespace OpenRA
 		public TextNotificationPoolFilters TextNotificationPoolFilters = TextNotificationPoolFilters.Feedback | TextNotificationPoolFilters.Transients;
 	}
 
+	/// <summary>The remappable buttons of a game controller (the sticks and d-pad are not remappable).</summary>
+	public enum GamepadButton { A, B, X, Y, LeftShoulder, RightShoulder, LeftTrigger, RightTrigger, LeftStick, RightStick, Start, Back }
+
+	/// <summary>Which controller button performs each gamepad action. Every action has its own button.</summary>
+	public class GamepadSettings
+	{
+		/// <summary>The remappable actions, in the order they are shown in the settings menu.</summary>
+		public static readonly string[] Actions =
+		[
+			nameof(Select), nameof(Cancel), nameof(Sidebar), nameof(CycleModes), nameof(CommandBar), nameof(AttackMove),
+			nameof(NextBuildTab), nameof(FastCursor), nameof(Deploy), nameof(SelectAll), nameof(GameMenu), nameof(JumpToBase)
+		];
+
+		public GamepadButton Select = GamepadButton.A;
+		public GamepadButton Cancel = GamepadButton.B;
+		public GamepadButton CycleModes = GamepadButton.X;
+		public GamepadButton Sidebar = GamepadButton.Y;
+		public GamepadButton NextBuildTab = GamepadButton.LeftShoulder;
+		public GamepadButton FastCursor = GamepadButton.RightShoulder;
+		public GamepadButton CommandBar = GamepadButton.LeftTrigger;
+		public GamepadButton AttackMove = GamepadButton.RightTrigger;
+		public GamepadButton Deploy = GamepadButton.LeftStick;
+		public GamepadButton SelectAll = GamepadButton.RightStick;
+		public GamepadButton GameMenu = GamepadButton.Start;
+		public GamepadButton JumpToBase = GamepadButton.Back;
+
+		public GamepadButton GetButton(string action)
+		{
+			return (GamepadButton)typeof(GamepadSettings).GetField(action).GetValue(this);
+		}
+
+		/// <summary>Assigns a button to an action. If another action used that button, it takes over the action's old button.</summary>
+		public void SetButton(string action, GamepadButton button)
+		{
+			var previous = GetButton(action);
+			foreach (var other in Actions)
+				if (other != action && GetButton(other) == button)
+					typeof(GamepadSettings).GetField(other).SetValue(this, previous);
+
+			typeof(GamepadSettings).GetField(action).SetValue(this, button);
+		}
+
+		/// <summary>Returns the action assigned to a button, or null.</summary>
+		public string ActionFor(GamepadButton button)
+		{
+			foreach (var action in Actions)
+				if (GetButton(action) == button)
+					return action;
+
+			return null;
+		}
+
+		public void ResetToDefaults()
+		{
+			var defaults = new GamepadSettings();
+			foreach (var action in Actions)
+				typeof(GamepadSettings).GetField(action).SetValue(this, defaults.GetButton(action));
+		}
+	}
+
 	public class Settings
 	{
 		readonly string settingsFile;
@@ -317,6 +380,7 @@ namespace OpenRA
 		public readonly GraphicSettings Graphics = new();
 		public readonly ServerSettings Server = new();
 		public readonly DebugSettings Debug = new();
+		public readonly GamepadSettings Gamepad = new();
 		internal Dictionary<string, Hotkey> Keys = new();
 
 		public readonly Dictionary<string, object> Sections;
@@ -341,6 +405,7 @@ namespace OpenRA
 				{ "Graphics", Graphics },
 				{ "Server", Server },
 				{ "Debug", Debug },
+				{ "Gamepad", Gamepad },
 			};
 
 			// Override fieldloader to ignore invalid entries

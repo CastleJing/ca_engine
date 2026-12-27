@@ -65,6 +65,9 @@ namespace OpenRA.Mods.Common.Widgets
 
 		Rectangle eventBounds;
 		public override Rectangle EventBounds => eventBounds;
+
+		// The icons are laid out from the widget's origin, outside its (zero sized) render bounds
+		public override Rectangle GamepadZoneBounds => eventBounds;
 		SpriteFont overlayFont;
 		float2 iconOffset, holdOffset, readyOffset, timeOffset;
 
@@ -296,6 +299,13 @@ namespace OpenRA.Mods.Common.Widgets
 				return;
 
 			tooltipContainer.Value.RemoveTooltip();
+		}
+
+		public override bool GamepadBlocksInput => true;
+
+		public override void GetGamepadTargets(List<Rectangle> targets)
+		{
+			targets.AddRange(icons.Keys);
 		}
 
 		public override bool HandleMouseInput(MouseInput mi)

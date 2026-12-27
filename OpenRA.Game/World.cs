@@ -168,6 +168,9 @@ namespace OpenRA
 		public readonly ISelection Selection;
 		public readonly IControlGroups ControlGroups;
 
+		/// <summary>True when no special input mode (building placement, sell, attack-move...) is active.</summary>
+		public bool IsDefaultInputMode => orderGenerator == null || orderGenerator.GetType() == defaultOrderGeneratorType;
+
 		public void CancelInputMode() { OrderGenerator = (IOrderGenerator)modData.ObjectCreator.CreateBasic(defaultOrderGeneratorType); }
 
 		public bool ToggleInputMode<T>() where T : IOrderGenerator, new()

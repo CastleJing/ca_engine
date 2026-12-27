@@ -129,19 +129,22 @@ namespace OpenRA.Graphics
 			return pal.TextureIndex;
 		}
 
+		/// <summary>Multiplies the opacity of everything drawn (used to fade inactive UI panels).</summary>
+		public float AlphaMultiplier = 1f;
+
 		internal void DrawSprite(Sprite s, int paletteTextureIndex, in float3 location, in float3 scale, float rotation = 0f)
 		{
 			var samplers = SetRenderStateForSprite(s);
-			Util.FastCreateQuad(vertices, location + scale * s.Offset, s, samplers, paletteTextureIndex, vertexCount, scale * s.Size, float3.Ones,
-								1f, rotation);
+			Util.FastCreateQuad(vertices, location + scale * s.Offset, s, samplers, paletteTextureIndex, vertexCount, scale * s.Size, AlphaMultiplier * float3.Ones,
+								AlphaMultiplier, rotation);
 			vertexCount += 4;
 		}
 
 		internal void DrawSprite(Sprite s, int paletteTextureIndex, in float3 location, float scale, float rotation = 0f)
 		{
 			var samplers = SetRenderStateForSprite(s);
-			Util.FastCreateQuad(vertices, location + scale * s.Offset, s, samplers, paletteTextureIndex, vertexCount, scale * s.Size, float3.Ones,
-								1f, rotation);
+			Util.FastCreateQuad(vertices, location + scale * s.Offset, s, samplers, paletteTextureIndex, vertexCount, scale * s.Size, AlphaMultiplier * float3.Ones,
+								AlphaMultiplier, rotation);
 			vertexCount += 4;
 		}
 
@@ -154,8 +157,8 @@ namespace OpenRA.Graphics
 			float rotation = 0f)
 		{
 			var samplers = SetRenderStateForSprite(s);
-			Util.FastCreateQuad(vertices, location + scale * s.Offset, s, samplers, paletteTextureIndex, vertexCount, scale * s.Size, tint, alpha,
-								rotation);
+			Util.FastCreateQuad(vertices, location + scale * s.Offset, s, samplers, paletteTextureIndex, vertexCount, scale * s.Size, AlphaMultiplier * tint,
+								AlphaMultiplier * alpha, rotation);
 			vertexCount += 4;
 		}
 
@@ -168,7 +171,7 @@ namespace OpenRA.Graphics
 		internal void DrawSprite(Sprite s, int paletteTextureIndex, in float3 a, in float3 b, in float3 c, in float3 d, in float3 tint, float alpha)
 		{
 			var samplers = SetRenderStateForSprite(s);
-			Util.FastCreateQuad(vertices, a, b, c, d, s, samplers, paletteTextureIndex, tint, alpha, vertexCount);
+			Util.FastCreateQuad(vertices, a, b, c, d, s, samplers, paletteTextureIndex, AlphaMultiplier * tint, AlphaMultiplier * alpha, vertexCount);
 			vertexCount += 4;
 		}
 

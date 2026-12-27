@@ -303,6 +303,20 @@ namespace OpenRA.Mods.Common.Widgets
 			return Game.ModData.CursorProvider.HasCursorSequence(cursor + "-minimap") ? cursor + "-minimap" : cursor;
 		}
 
+		public override bool GamepadBlocksInput => true;
+
+		public override bool TouchMoveView(int2 position)
+		{
+			if (!mapRect.Contains(position))
+				return false;
+
+			// Without a radar the minimap is blank: swallow the touch rather than giving an order
+			if (hasRadar)
+				worldRenderer.Viewport.Center(world.Map.CenterOfCell(MinimapPixelToCell(position)));
+
+			return true;
+		}
+
 		public override bool HandleMouseInput(MouseInput mi)
 		{
 			if (!mapRect.Contains(mi.Location))

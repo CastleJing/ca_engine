@@ -59,6 +59,8 @@ namespace OpenRA.Mods.Common.Widgets.Logic
 			SettingsUtils.BindCheckboxPref(panel, "ALTERNATE_SCROLL_CHECKBOX", gs, "UseAlternateScrollButton");
 			SettingsUtils.BindCheckboxPref(panel, "EDGESCROLL_CHECKBOX", gs, "ViewportEdgeScroll");
 			SettingsUtils.BindCheckboxPref(panel, "LOCKMOUSE_CHECKBOX", gs, "LockMouseWindow");
+			if (panel.GetOrNull<CheckboxWidget>("TOUCH_CONTROLS_CHECKBOX") != null)
+				SettingsUtils.BindCheckboxPref(panel, "TOUCH_CONTROLS_CHECKBOX", gs, "TouchControls");
 			SettingsUtils.BindSliderPref(panel, "ZOOMSPEED_SLIDER", gs, "ZoomSpeed");
 			SettingsUtils.BindSliderPref(panel, "SCROLLSPEED_SLIDER", gs, "ViewportEdgeScrollStep");
 			SettingsUtils.BindSliderPref(panel, "UI_SCROLLSPEED_SLIDER", gs, "UIScrollSpeed");
@@ -132,6 +134,7 @@ namespace OpenRA.Mods.Common.Widgets.Logic
 				gs.MouseScroll = dgs.MouseScroll;
 				gs.UseAlternateScrollButton = dgs.UseAlternateScrollButton;
 				gs.LockMouseWindow = dgs.LockMouseWindow;
+				gs.TouchControls = dgs.TouchControls;
 				gs.ViewportEdgeScroll = dgs.ViewportEdgeScroll;
 				gs.ViewportEdgeScrollStep = dgs.ViewportEdgeScrollStep;
 				gs.ZoomSpeed = dgs.ZoomSpeed;

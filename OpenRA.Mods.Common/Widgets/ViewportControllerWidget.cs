@@ -192,7 +192,8 @@ namespace OpenRA.Mods.Common.Widgets
 			else if (!isStandardScrolling)
 			{
 				edgeDirections = ScrollDirection.None;
-				if (Game.Settings.Game.ViewportEdgeScroll && Game.Renderer.WindowHasInputFocus)
+				// Touch controls leave the cursor where the last tap was, which mustn't scroll the map
+				if (Game.Settings.Game.ViewportEdgeScroll && Game.Renderer.WindowHasInputFocus && !GamepadNavigation.TouchActive)
 					edgeDirections = CheckForDirections();
 
 				if (Ui.KeyboardFocusWidget != null)
@@ -210,7 +211,7 @@ namespace OpenRA.Mods.Common.Widgets
 					var deltaScale = Math.Min(Game.RunTime - lastScrollTime, 25f);
 
 					var length = Math.Max(1, scroll.Length);
-					scroll *= deltaScale / (25 * length) * Game.Settings.Game.ViewportEdgeScrollStep;
+					scroll *= deltaScale / (25 * length) * Game.Settings.Game.ViewportEdgeScrollStep * GamepadNavigation.ScrollSpeedMultiplier;
 
 					worldRenderer.Viewport.Scroll(scroll, false);
 					lastScrollTime = Game.RunTime;
@@ -308,6 +309,9 @@ namespace OpenRA.Mods.Common.Widgets
 		bool IsJoystickScrolling =>
 			joystickScrollStart.HasValue && joystickScrollEnd.HasValue &&
 			(joystickScrollStart.Value - joystickScrollEnd.Value).Length > Game.Settings.Game.MouseScrollDeadzone;
+
+		public override bool GamepadBlocksInput => true;
+		public override bool GamepadFreeCursor => true;
 
 		public override bool HandleMouseInput(MouseInput mi)
 		{

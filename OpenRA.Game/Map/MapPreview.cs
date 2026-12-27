@@ -91,8 +91,32 @@ namespace OpenRA
 			public MiniYaml SequenceDefinitions;
 			public MiniYaml ModelSequenceDefinitions;
 			public MiniYaml FluentMessageDefinitions;
-			public ActorInfo WorldActorInfo { get; private set; }
-			public ActorInfo PlayerActorInfo { get; private set; }
+			// PERF: Resolving a map's custom world and player actors merges the mod's rules, which is slow for mods
+			// with large rulesets and hundreds of maps (e.g. Combined Arms on a phone). Only do it when the map is used.
+			Lazy<(ActorInfo World, ActorInfo Player)> actorInfos;
+			public ActorInfo WorldActorInfo => actorInfos?.Value.World;
+			public ActorInfo PlayerActorInfo => actorInfos?.Value.Player;
+
+			// The mod's abstract (^) and world/player rule definitions, filtered once and shared by all maps
+			static readonly object LoadableModRulesLock = new();
+			static ModData loadableModRulesModData;
+			static List<MiniYamlNode>[] loadableModRules;
+
+			static List<MiniYamlNode>[] GetLoadableModRules(ModData modData, IEnumerable<List<MiniYamlNode>> modDataRules)
+			{
+				lock (LoadableModRulesLock)
+				{
+					if (loadableModRulesModData != modData)
+					{
+						loadableModRules = (modDataRules ?? modData.GetRulesYaml())
+							.Select(x => x.Where(IsLoadableRuleDefinition).ToList())
+							.ToArray();
+						loadableModRulesModData = modData;
+					}
+
+					return loadableModRules;
+				}
+			}
 
 			static MiniYaml LoadRuleSection(Dictionary<string, MiniYaml> yaml, string section)
 			{
@@ -128,30 +152,11 @@ namespace OpenRA
 					// This assumes/enforces that these actor types can only inherit abstract definitions (starting with ^)
 					if (RuleDefinitions != null)
 					{
-						modDataRules ??= modData.GetRulesYaml();
-						var files = Enumerable.Empty<string>();
-						if (RuleDefinitions.Value != null)
-						{
-							var mapFiles = FieldLoader.GetValue<string[]>("value", RuleDefinitions.Value);
-							files = files.Append(mapFiles);
-						}
-
-						var stringPool = new HashSet<string>(); // Reuse common strings in YAML
-						var sources =
-							modDataRules.Select(x => x.Where(IsLoadableRuleDefinition).ToList())
-							.Concat(files.Select(s => MiniYaml.FromStream(fileSystem.Open(s), s, stringPool: stringPool).Where(IsLoadableRuleDefinition).ToList()));
-						if (RuleDefinitions.Nodes.Length > 0)
-							sources = sources.Append(RuleDefinitions.Nodes.Where(IsLoadableRuleDefinition).ToList());
-
-						var yamlNodes = MiniYaml.Merge(sources);
-						WorldActorInfo = new ActorInfo(
-							modData.ObjectCreator,
-							"world",
-							yamlNodes.First(n => string.Equals(n.Key, "world", StringComparison.InvariantCultureIgnoreCase)).Value);
-						PlayerActorInfo = new ActorInfo(
-							modData.ObjectCreator,
-							"player",
-							yamlNodes.First(n => string.Equals(n.Key, "player", StringComparison.InvariantCultureIgnoreCase)).Value);
+						// Filter the mod rules now, while the caller's parsed copy is available
+						var modRules = GetLoadableModRules(modData, modDataRules);
+						var ruleDefinitions = RuleDefinitions;
+						var title = Title;
+						actorInfos = new Lazy<(ActorInfo, ActorInfo)>(() => LoadCustomActorInfos(modData, fileSystem, ruleDefinitions, modRules, title));
 						return;
 					}
 				}
@@ -161,8 +166,50 @@ namespace OpenRA
 					Log.Write("debug", e);
 				}
 
-				WorldActorInfo = modData.DefaultRules.Actors[SystemActors.World];
-				PlayerActorInfo = modData.DefaultRules.Actors[SystemActors.Player];
+				actorInfos = new Lazy<(ActorInfo, ActorInfo)>(() => DefaultActorInfos(modData));
+			}
+
+			static (ActorInfo World, ActorInfo Player) DefaultActorInfos(ModData modData)
+			{
+				return (modData.DefaultRules.Actors[SystemActors.World], modData.DefaultRules.Actors[SystemActors.Player]);
+			}
+
+			static (ActorInfo World, ActorInfo Player) LoadCustomActorInfos(ModData modData, IReadOnlyFileSystem fileSystem,
+				MiniYaml ruleDefinitions, List<MiniYamlNode>[] modRules, string title)
+			{
+				try
+				{
+					var files = Enumerable.Empty<string>();
+					if (ruleDefinitions.Value != null)
+					{
+						var mapFiles = FieldLoader.GetValue<string[]>("value", ruleDefinitions.Value);
+						files = files.Append(mapFiles);
+					}
+
+					var stringPool = new HashSet<string>(); // Reuse common strings in YAML
+					var sources = modRules.AsEnumerable()
+						.Concat(files.Select(s => MiniYaml.FromStream(fileSystem.Open(s), s, stringPool: stringPool).Where(IsLoadableRuleDefinition).ToList()));
+					if (ruleDefinitions.Nodes.Length > 0)
+						sources = sources.Append(ruleDefinitions.Nodes.Where(IsLoadableRuleDefinition).ToList());
+
+					var yamlNodes = MiniYaml.Merge(sources);
+					var world = new ActorInfo(
+						modData.ObjectCreator,
+						"world",
+						yamlNodes.First(n => string.Equals(n.Key, "world", StringComparison.InvariantCultureIgnoreCase)).Value);
+					var player = new ActorInfo(
+						modData.ObjectCreator,
+						"player",
+						yamlNodes.First(n => string.Equals(n.Key, "player", StringComparison.InvariantCultureIgnoreCase)).Value);
+					return (world, player);
+				}
+				catch (Exception e)
+				{
+					Log.Write("debug", $"Failed to load rules for `{title}` with error:");
+					Log.Write("debug", e);
+				}
+
+				return DefaultActorInfos(modData);
 			}
 
 			public InnerData Clone()

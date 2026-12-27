@@ -20,7 +20,8 @@ namespace OpenRA.Mods.Common.Widgets.Logic
 	public class IntroductionPromptLogic : ChromeLogic
 	{
 		// Increment the version number when adding new stats
-		const int IntroductionVersion = 1;
+		// Version 2 added the touch controls option (shown again so existing Android players see it)
+		const int IntroductionVersion = 2;
 
 		
 		const string Classic = "Game-SettingLogic-MouseControl-Classic";
@@ -115,6 +116,8 @@ namespace OpenRA.Mods.Common.Widgets.Logic
 			}
 
 			SettingsUtils.BindCheckboxPref(widget, "EDGESCROLL_CHECKBOX", gs, "ViewportEdgeScroll");
+			if (widget.GetOrNull<CheckboxWidget>("TOUCH_CONTROLS_CHECKBOX") != null)
+				SettingsUtils.BindCheckboxPref(widget, "TOUCH_CONTROLS_CHECKBOX", gs, "TouchControls");
 
 			var colorManager = modData.DefaultRules.Actors[SystemActors.World].TraitInfo<IColorPickerManagerInfo>();
 

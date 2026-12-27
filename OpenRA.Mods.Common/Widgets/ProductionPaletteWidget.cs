@@ -122,6 +122,13 @@ namespace OpenRA.Mods.Common.Widgets
 		Animation clock;
 		Rectangle eventBounds = Rectangle.Empty;
 
+		[Desc("Image collection with `up` and `down` arrows, shown on the palette's edges while it can scroll.")]
+		public readonly string ScrollIndicatorImages = "scrollpanel-decorations";
+
+		public readonly int2 ScrollIndicatorSize = new(34, 18);
+
+		public readonly Color ScrollIndicatorBackground = Color.FromArgb(200, 0, 0, 0);
+
 		readonly WorldRenderer worldRenderer;
 
 		SpriteFont overlayFont, symbolFont;
@@ -279,6 +286,51 @@ namespace OpenRA.Mods.Common.Widgets
 				tooltipContainer.Value.RemoveTooltip();
 		}
 
+		public override bool GamepadBlocksInput => true;
+
+		public override void GetGamepadTargets(List<Rectangle> targets)
+		{
+			targets.AddRange(icons.Keys);
+		}
+
+		public override int ScrollListRowSize => IconSize.Y + IconMargin.Y;
+
+		public override bool ScrollListRows(int rows)
+		{
+			var scrolled = false;
+			for (; rows > 0 && CanScrollDown; rows--)
+			{
+				ScrollDown();
+				scrolled = true;
+			}
+
+			for (; rows < 0 && CanScrollUp; rows++)
+			{
+				ScrollUp();
+				scrolled = true;
+			}
+
+			if (scrolled)
+			{
+				// Update the icon positions now, so gamepad navigation sees the new rows straight away
+				RefreshIcons();
+				Ui.ResetTooltips();
+				Game.Sound.PlayNotification(World.Map.Rules, World.LocalPlayer, "Sounds", ClickSound, null);
+			}
+
+			return scrolled;
+		}
+
+		public override bool ShouldGamepadScrollList(int2 position, int2 direction)
+		{
+			if (direction.Y == 0 || (direction.Y > 0 ? !CanScrollDown : !CanScrollUp))
+				return false;
+
+			// Only scroll from the first / last visible row: otherwise step to the next row as usual
+			var current = icons.Keys.FirstOrDefault(r => r.Contains(position));
+			return current != Rectangle.Empty && !icons.Keys.Any(r => direction.Y > 0 ? r.Top > current.Top : r.Top < current.Top);
+		}
+
 		public override bool HandleMouseInput(MouseInput mi)
 		{
 			var icon = icons.Where(i => i.Key.Contains(mi.Location))
@@ -323,6 +375,9 @@ namespace OpenRA.Mods.Common.Widgets
 			if (item.Done && actor.HasTraitInfo<BuildingInfo>())
 			{
 				World.OrderGenerator = new PlaceBuildingOrderGenerator(CurrentQueue, item.Item, worldRenderer);
+
+				// Gamepad players have to move the cursor from the sidebar to the map, so start it in the middle of the screen
+				GamepadNavigation.RequestCursorWarp(new int2(Game.Renderer.Resolution.Width / 2, Game.Renderer.Resolution.Height / 2));
 				return true;
 			}
 
@@ -626,6 +681,39 @@ namespace OpenRA.Mods.Common.Widgets
 					}
 				}
 			}
+
+			DrawScrollIndicators();
+		}
+
+		/// <summary>
+		/// Shows that the palette scrolls: an arrow on its bottom (top) edge while more items are hidden below (above),
+		/// e.g. when a phone screen only fits a few rows.
+		/// </summary>
+		void DrawScrollIndicators()
+		{
+			if (icons.Count == 0 || (!CanScrollUp && !CanScrollDown))
+				return;
+
+			// Bob the arrows gently so they catch the eye
+			var bob = (float)Math.Round(1.5 * Math.Sin(Game.RunTime / 250.0));
+			var centerX = eventBounds.X + eventBounds.Width / 2;
+			if (CanScrollUp)
+				DrawScrollIndicator("up", new int2(centerX, eventBounds.Top), -bob);
+
+			if (CanScrollDown)
+				DrawScrollIndicator("down", new int2(centerX, eventBounds.Bottom), bob);
+		}
+
+		void DrawScrollIndicator(string image, int2 edgeCenter, float bob)
+		{
+			var arrow = ChromeProvider.TryGetImage(ScrollIndicatorImages, image);
+			if (arrow == null)
+				return;
+
+			var size = ScrollIndicatorSize;
+			var background = new Rectangle(edgeCenter.X - size.X / 2, edgeCenter.Y - size.Y / 2, size.X, size.Y);
+			WidgetUtils.FillRectWithColor(background, ScrollIndicatorBackground);
+			WidgetUtils.DrawSprite(arrow, new float2(edgeCenter.X - arrow.Size.X / 2, edgeCenter.Y - arrow.Size.Y / 2 + bob));
 		}
 
 		public override string GetCursor(int2 pos)

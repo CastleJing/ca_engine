@@ -212,6 +212,19 @@ Container@INPUT_PANEL:
 									Height: 20
 									Font: Regular
 									Text: Chrome-Setting-Input-LockMouse
+				Container@ROW:
+					Width: PARENT_WIDTH - 24
+					Height: 20
+					Children:
+						Container@TOUCH_CONTROLS_CHECKBOX_CONTAINER:
+							X: PARENT_WIDTH / 2 + 10
+							Width: PARENT_WIDTH / 2 - 20
+							Children:
+								Checkbox@TOUCH_CONTROLS_CHECKBOX:
+									Width: PARENT_WIDTH
+									Height: 20
+									Font: Regular
+									Text: Chrome-Setting-Input-TouchControls
 				Container@SPACER:
 					Height: 30
 				Container@ROW:
