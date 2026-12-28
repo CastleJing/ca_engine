@@ -2158,5 +2158,6 @@
 	"Chrome-Dialog-ServerCreationFailed-PortUsed": "Check if the port is already being used.",
 	"Chrome-Dialog-ServerCreationFailed-Error": "Error is: \"{message}\" ({code}).",
 	"Chrome-HelpCommand-NoDescription": "no description available.",
-	"Chrome-LoadScreen-Loading": "Loading..."
+	"Chrome-LoadScreen-Loading": "Loading...",
+	"Setting-Language-ru": "Russian (machine translation)",
 }

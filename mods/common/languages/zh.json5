@@ -2158,5 +2158,6 @@
 	"Chrome-Dialog-ServerCreationFailed-PortUsed": "请检查该端口是否已被占用。",
 	"Chrome-Dialog-ServerCreationFailed-Error": "错误信息：\"{message}\"（{code}）。",
 	"Chrome-HelpCommand-NoDescription": "无可用描述。",
-	"Chrome-LoadScreen-Loading": "加载中..."
+	"Chrome-LoadScreen-Loading": "加载中...",
+	"Setting-Language-ru": "俄语（机翻）",
 }

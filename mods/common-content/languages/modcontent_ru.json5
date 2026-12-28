@@ -1,0 +1,12 @@
+{
+	"Chrome-ModContent-AdvancedInstall": "Расширенная установка",
+	"Chrome-ModContent-DetectSource": "Обнаружить диск или установку",
+	"Chrome-ModContent-ContentPanelTitle": "Управление контентом",
+	"Chrome-ModContent-DownloadPackage": "Загрузить",
+	"Chrome-ModContent-InstallContentPanelTitle": "Установка контента",
+	"Chrome-ModContent-PackageInstalled": "Установлено",
+	"Chrome-ModContent-PackageRequired": "Обязательно",
+	"Chrome-ModContent-PackageRequiresSource": "Требуется диск",
+	"Chrome-ModContent-QuickInstall": "Быстрая установка",
+	"Chrome-ModContent-SourceTooltipDescription": "Контент доступен из:"
+}
