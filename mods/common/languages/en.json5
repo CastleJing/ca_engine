@@ -2191,5 +2191,6 @@
 	"Chrome-Setting-Controller-Button-Back": "Select / Share / View",
 	"Hotkey-CycleOrderModes": "Cycle repair / sell / power down",
 	"Hotkey-NextProductionType": "Next production type",
-	"Chrome-Setting-Input-TouchHold": "Selection Box Hold Delay:"
+	"Chrome-Setting-Input-TouchHold": "Selection Box Hold Delay:",
+	"Setting-Language-ru": "Russian (machine translation)",
 }
