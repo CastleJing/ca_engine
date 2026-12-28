@@ -1430,6 +1430,7 @@
 	"Game-SpawnSelectorTooltipLogic-Available": "Available spawn",
 	"Game-SpawnSelectorTooltipLogic-Disabled": "Disabled spawn",
 	"Game-SpawnSelectorTooltipLogic-Team": "Team {0}",
+	"Game-SupportPowerChargeDrain-Inactive": "READY",
 	"Game-SupportPowerChargeDrain-Active": "ACTIVE",
 	"Game-Trait-Aircraft-Facing": "Facing",
 	"Game-Trait-AllyBuildCheckboxDesc": "Allow allies to place structures inside your build area",
