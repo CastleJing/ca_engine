@@ -194,7 +194,7 @@ namespace OpenRA.Server
 			var request = new HandshakeRequest
 			{
 				Mod = ModData.Manifest.Id,
-				Version = ModData.Manifest.Metadata.Version,
+				Version = Game.MultiplayerVersion,
 			};
 
 			recorder.ReceiveFrame(0, 0, new Order("HandshakeRequest", null, false)
@@ -207,7 +207,7 @@ namespace OpenRA.Server
 			var response = new HandshakeResponse()
 			{
 				Mod = ModData.Manifest.Id,
-				Version = ModData.Manifest.Metadata.Version,
+				Version = Game.MultiplayerVersion,
 				OrdersProtocol = ProtocolVersion.Orders,
 				Client = new Session.Client(),
 			};
@@ -439,7 +439,7 @@ namespace OpenRA.Server
 				var request = new HandshakeRequest
 				{
 					Mod = ModData.Manifest.Id,
-					Version = ModData.Manifest.Metadata.Version,
+					Version = Game.MultiplayerVersion,
 					AuthToken = token
 				};
 
@@ -507,7 +507,7 @@ namespace OpenRA.Server
 					return;
 				}
 
-				if (ModData.Manifest.Metadata.Version != handshake.Version)
+				if (Game.MultiplayerVersion != handshake.Version)
 				{
 					Log.Write("server", $"Rejected connection from {newConn.EndPoint}; Not running the same version.");
 
@@ -936,6 +936,9 @@ namespace OpenRA.Server
 
 		public void SendOrderTo(Connection conn, string order, string data)
 		{
+			if (order == "ServerError" || order == "AuthenticationError")
+				data = LegacyServerMessages.MapOutgoingKey(data);
+
 			DispatchOrdersToClient(conn, 0, 0, Order.FromTargetString(order, data, true).Serialize());
 		}
 
@@ -949,7 +952,8 @@ namespace OpenRA.Server
 
 		public void SendFluentMessage(string key, params object[] args)
 		{
-			var text = FluentMessage.Serialize(key, args);
+			var legacyArgs = LegacyServerMessages.MapOutgoingArgs(key, args);
+			var text = FluentMessage.Serialize(LegacyServerMessages.MapOutgoingKey(key), legacyArgs);
 			DispatchServerOrdersToClients(Order.FromTargetString("FluentMessage", text, true));
 
 			if (Type == ServerType.Dedicated)
@@ -958,7 +962,8 @@ namespace OpenRA.Server
 
 		public void SendFluentMessageTo(Connection conn, string key, object[] args = null)
 		{
-			var text = FluentMessage.Serialize(key, args);
+			var legacyArgs = LegacyServerMessages.MapOutgoingArgs(key, args);
+			var text = FluentMessage.Serialize(LegacyServerMessages.MapOutgoingKey(key), legacyArgs);
 			DispatchOrdersToClient(conn, 0, 0, Order.FromTargetString("FluentMessage", text, true).Serialize());
 		}
 

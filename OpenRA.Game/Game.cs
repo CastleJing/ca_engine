@@ -65,6 +65,22 @@ namespace OpenRA
 		public static Sound Sound;
 
 		public static string EngineVersion { get; private set; }
+
+		public static string MultiplayerVersion
+		{
+			get
+			{
+				if (Settings?.Player?.SpoofMultiplayerVersion == true)
+				{
+					var upstreamVersion = ModData?.Manifest?.Metadata?.UpstreamVersion;
+					if (!string.IsNullOrEmpty(upstreamVersion))
+						return upstreamVersion;
+				}
+
+				return ModData?.Manifest?.Metadata?.Version;
+			}
+		}
+
 		public static LocalPlayerProfile LocalPlayerProfile;
 
 		static bool takeScreenshot = false;
@@ -510,6 +526,7 @@ namespace OpenRA
 			ModData.InitializeLoaders(ModData.DefaultFileSystem);
 			ModData.HandleLoadingProgress();
 			ApplySystemLanguageOnFirstLaunch(ModData.Manifest);
+			ApplyLanguageVisibility(ModData.Manifest);
 			Renderer.InitializeFonts(ModData);
 			ModData.HandleLoadingProgress();
 			if (ModData.Manifest.LanguageFontPaths != null && ModData.Manifest.LanguageFontPaths.Count > 0)
@@ -1145,7 +1162,7 @@ namespace OpenRA
 			if (Settings == null || Settings.SettingsFileExisted || manifest == null)
 				return;
 
-			var supported = manifest.SupportLanguages;
+			var supported = manifest.GetVisibleLanguages(Settings.Player.ShowImmatureLanguages);
 			if (supported == null || supported.Length == 0)
 				return;
 
@@ -1154,6 +1171,18 @@ namespace OpenRA
 				return;
 
 			SwitchLanguage(match);
+			Settings.Save();
+		}
+
+		internal static void ApplyLanguageVisibility(Manifest manifest)
+		{
+			if (Settings?.Player == null || manifest == null || Settings.Player.ShowImmatureLanguages)
+				return;
+
+			if (!manifest.IsImmatureLanguage(Settings.Player.Language))
+				return;
+
+			SwitchLanguage("en");
 			Settings.Save();
 		}
 

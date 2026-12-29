@@ -50,6 +50,7 @@ namespace OpenRA
 		
 		readonly string Title;
 		public readonly string Version;
+		public readonly string UpstreamVersion;
 		public readonly string Website;
 		public readonly string WebIcon32;
 		
@@ -93,6 +94,9 @@ namespace OpenRA
 		/// <summary>Comma-separated BCP-47 tags offered in the settings language dropdown (e.g. <c>en, zh-CN</c>).</summary>
 		public readonly string[] SupportLanguages = Array.Empty<string>();
 
+		/// <summary>Languages hidden from the settings dropdown unless immature translations are explicitly shown.</summary>
+		public readonly string[] ImmatureLanguages = Array.Empty<string>();
+
 		/// <summary>Paths to <c>.json5</c> / <c>.to</c> translation tables (see <see cref="Translation"/>).</summary>
 		public readonly string[] Translations = Array.Empty<string>();
 
@@ -118,7 +122,7 @@ namespace OpenRA
 			"Voices", "Notifications", "Music", "FluentMessages", "TileSets", "ChromeMetrics", "Missions", "Hotkeys",
 			"ServerTraits", "LoadScreen", "DefaultOrderGenerator", "SupportsMapsFrom", "SoundFormats", "SpriteFormats", "VideoFormats",
 			"RequiresMods", "PackageFormats", "AllowUnusedFluentMessagesInExternalPackages", "FontSheetSize", "CursorSheetSize", "SupportLanguages",
-			"Translations", "GlyphPrecache", "LocalizationPackage", "LanguageFonts"
+			"ImmatureLanguages", "Translations", "GlyphPrecache", "LocalizationPackage", "LanguageFonts"
 		};
 
 		readonly TypeDictionary modules = new();
@@ -230,6 +234,9 @@ namespace OpenRA
 			if (yaml.TryGetValue("Translations", out var transYaml) && !string.IsNullOrEmpty(transYaml.Value))
 				SupportLanguages = FieldLoader.GetValue<string[]>("Translations", transYaml.Value);
 
+			if (yaml.TryGetValue("ImmatureLanguages", out entry))
+				ImmatureLanguages = FieldLoader.GetValue<string[]>("ImmatureLanguages", entry.Value);
+
 			if (yaml.TryGetValue("GlyphPrecache", out var glyphPrecacheYaml))
 			{
 				var gp = new Dictionary<string, string>();
@@ -283,6 +290,20 @@ namespace OpenRA
 			}
 
 			return false;
+		}
+
+		public bool IsImmatureLanguage(string language)
+		{
+			return !string.IsNullOrEmpty(language)
+				&& ImmatureLanguages.Any(l => l.Equals(language, StringComparison.OrdinalIgnoreCase));
+		}
+
+		public string[] GetVisibleLanguages(bool showImmature)
+		{
+			if (showImmature || ImmatureLanguages.Length == 0)
+				return SupportLanguages;
+
+			return SupportLanguages.Where(l => !IsImmatureLanguage(l)).ToArray();
 		}
 
 		/// <summary>

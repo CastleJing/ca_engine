@@ -175,6 +175,10 @@ namespace OpenRA.Network
 			var externalKey = ExternalMod.MakeKey(Mod, Version);
 			if (Game.ExternalMods.TryGetValue(externalKey, out var external) && external.Version == Version)
 				IsCompatible = true;
+			else if (Game.Settings?.Player?.SpoofMultiplayerVersion == true
+				&& Mod == Game.ModData?.Manifest?.Id
+				&& Version == Game.MultiplayerVersion)
+				IsCompatible = true;
 
 			// Games advertised using the old API used local mod metadata
 			if (string.IsNullOrEmpty(ModTitle))
@@ -221,7 +225,7 @@ namespace OpenRA.Network
 			MaxPlayers = server.LobbyInfo.Slots.Count(s => !s.Value.Closed) - server.LobbyInfo.Clients.Count(c1 => c1.Bot != null);
 			Map = server.Map.Uid;
 			Mod = manifest.Id;
-			Version = manifest.Metadata.Version;
+			Version = Game.MultiplayerVersion;
 			ModTitle = manifest.Metadata.TitleTranslated;
 			ModWebsite = manifest.Metadata.Website;
 			ModIcon32 = manifest.Metadata.WebIcon32;
