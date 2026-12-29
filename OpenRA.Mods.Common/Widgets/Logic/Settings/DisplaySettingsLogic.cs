@@ -148,6 +148,21 @@ namespace OpenRA.Mods.Common.Widgets.Logic
 				});
 				languageDropdown.GetText = () => languageText.Update(playerSettings.Language);
 				languageDropdown.OnMouseDown = _ => ShowLanguageDropdown(languageDropdown, playerSettings);
+
+				var immatureCheckbox = panel.GetOrNull<CheckboxWidget>("IMMATURE_TRANSLATIONS_CHECKBOX");
+				if (immatureCheckbox != null)
+				{
+					immatureCheckbox.IsVisible = () => modData.Manifest.ImmatureLanguages.Length > 0;
+					immatureCheckbox.IsChecked = () => playerSettings.ShowImmatureLanguages;
+					immatureCheckbox.OnClick = () =>
+					{
+						playerSettings.ShowImmatureLanguages = immatureCheckbox.IsChecked() ^ true;
+						if (!playerSettings.ShowImmatureLanguages && modData.Manifest.IsImmatureLanguage(playerSettings.Language))
+							Game.SwitchLanguage("en");
+
+						Game.Settings.Save();
+					};
+				}
 			}
 
 			// added for CA
@@ -447,7 +462,7 @@ namespace OpenRA.Mods.Common.Widgets.Logic
 
 		static void ShowLanguageDropdown(DropDownButtonWidget dropdown, PlayerSettings ps)
 		{
-			var langs = Game.ModData.Manifest.SupportLanguages;
+			var langs = Game.ModData.Manifest.GetVisibleLanguages(ps.ShowImmatureLanguages);
 			if (langs.Length == 0)
 				return;
 

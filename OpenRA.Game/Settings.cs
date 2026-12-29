@@ -255,6 +255,9 @@ namespace OpenRA
 
 		[Desc("BCP-47 language tag for UI strings (Fluent overlays).")]
 		public string Language = "en";
+
+		[Desc("Show languages whose translations are still immature in the settings language list.")]
+		public bool ShowImmatureLanguages = false;
 	}
 
 	public class GameSettings

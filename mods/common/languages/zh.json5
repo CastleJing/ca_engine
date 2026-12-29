@@ -723,6 +723,7 @@
 	"Chrome-Setting-Player-GameEventNotifications-Tooltip": "显示游戏事件的短暂文字提示",
 	"Chrome-Setting-Player-Language": "语言：",
 	"Chrome-Setting-Player-Language-Text": "语言设置的更改将在重启游戏后生效",
+	"Chrome-Setting-Player-ShowImmatureLanguages": "不成熟的翻译",
 	"Chrome-Setting-Player-PauseShellmap": "静止背景地图",
 	"Chrome-Setting-Player-PlayerName": "玩家名：",
 	"Chrome-Setting-Player-PlayerName-PlaceHolder": "请在此输入您的名字",

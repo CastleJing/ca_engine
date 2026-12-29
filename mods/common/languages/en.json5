@@ -723,6 +723,7 @@
 	"Chrome-Setting-Player-GameEventNotifications-Tooltip": "Show transient text notifications for game events",
 	"Chrome-Setting-Player-Language": "Language:",
 	"Chrome-Setting-Player-Language-Text": "Language changes require restart",
+	"Chrome-Setting-Player-ShowImmatureLanguages": "Immature translations",
 	"Chrome-Setting-Player-PauseShellmap": "Pause Menu Background",
 	"Chrome-Setting-Player-PlayerName": "Player Name:",
 	"Chrome-Setting-Player-PlayerName-PlaceHolder": "Name",

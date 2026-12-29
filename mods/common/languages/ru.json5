@@ -723,6 +723,7 @@
 	"Chrome-Setting-Player-GameEventNotifications-Tooltip": "Показывать временные текстовые уведомления об игровых событиях",
 	"Chrome-Setting-Player-Language": "Язык:",
 	"Chrome-Setting-Player-Language-Text": "Для изменения языка требуется перезагрузка",
+	"Chrome-Setting-Player-ShowImmatureLanguages": "Незавершённые переводы",
 	"Chrome-Setting-Player-PauseShellmap": "Фон меню паузы",
 	"Chrome-Setting-Player-PlayerName": "Имя игрока:",
 	"Chrome-Setting-Player-PlayerName-PlaceHolder": "Имя",
