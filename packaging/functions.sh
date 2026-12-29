@@ -210,7 +210,7 @@ set_mod_version() (
 	shift
 	while [ -n "${1}" ]; do
 		MOD_YAML_PATH="${1}"
-		awk -v v="${VERSION}" '{sub("Version:.*$", "Version: " v); print $0}' "${MOD_YAML_PATH}" > "${MOD_YAML_PATH}.tmp"
+		awk -v v="${VERSION}" '{if ($0 ~ /^[ \t]*Version:/) sub("Version:.*$", "Version: " v); print $0}' "${MOD_YAML_PATH}" > "${MOD_YAML_PATH}.tmp"
 		awk -v v="${VERSION}" '{sub("/[^/]*: User$", "/"v ": User"); print $0}' "${MOD_YAML_PATH}.tmp" > "${MOD_YAML_PATH}"
 		rm "${MOD_YAML_PATH}.tmp"
 		shift

@@ -258,6 +258,9 @@ namespace OpenRA
 
 		[Desc("Show languages whose translations are still immature in the settings language list.")]
 		public bool ShowImmatureLanguages = false;
+
+		[Desc("Advertise the multiplayer version as the configured upstream version.")]
+		public bool SpoofMultiplayerVersion = false;
 	}
 
 	public class GameSettings

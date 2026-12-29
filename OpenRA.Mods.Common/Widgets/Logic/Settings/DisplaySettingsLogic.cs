@@ -166,6 +166,16 @@ namespace OpenRA.Mods.Common.Widgets.Logic
 			}
 
 			// added for CA
+			var spoofVersionCheckbox = panel.GetOrNull<CheckboxWidget>("SPOOF_MULTIPLAYER_VERSION_CHECKBOX");
+			if (spoofVersionCheckbox != null)
+			{
+				SettingsUtils.BindCheckboxPref(panel, "SPOOF_MULTIPLAYER_VERSION_CHECKBOX", Game.Settings.Player, "SpoofMultiplayerVersion");
+				var upstreamVersion = modData.Manifest.Metadata.UpstreamVersion;
+				spoofVersionCheckbox.IsVisible = () => !string.IsNullOrEmpty(upstreamVersion);
+				spoofVersionCheckbox.GetText = () => Game.Translate(
+					"Hack-Setting-Player-SpoofMultiplayerVersion", "version", "v" + upstreamVersion);
+			}
+
 			SettingsUtils.BindCheckboxPref(panel, "SELECTIONTOOLTIP_CHECKBOX", gs, "SelectionTooltip");
 
 			SettingsUtils.BindCheckboxPref(panel, "CURSORDOUBLE_CHECKBOX", ds, "CursorDouble");

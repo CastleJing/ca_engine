@@ -445,7 +445,7 @@ namespace OpenRA.Mods.Common.Widgets.Logic
 				{ "protocol", GameServer.ProtocolVersion },
 				{ "engine", Game.EngineVersion },
 				{ "mod", Game.ModData.Manifest.Id },
-				{ "version", Game.ModData.Manifest.Metadata.Version }
+				{ "version", Game.MultiplayerVersion }
 			}.ToString();
 
 			Task.Run(async () =>
@@ -535,7 +535,7 @@ namespace OpenRA.Mods.Common.Widgets.Logic
 
 			// Games for the current mod+version are sorted first
 			if (testEntry.Mod == modData.Manifest.Id)
-				return testEntry.Version == modData.Manifest.Metadata.Version ? 4 : 3;
+				return testEntry.Version == Game.MultiplayerVersion ? 4 : 3;
 
 			// Followed by games for different mods that are joinable
 			return 2;

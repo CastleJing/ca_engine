@@ -64,6 +64,22 @@ namespace OpenRA
 		public static Sound Sound;
 
 		public static string EngineVersion { get; private set; }
+
+		public static string MultiplayerVersion
+		{
+			get
+			{
+				if (Settings?.Player?.SpoofMultiplayerVersion == true)
+				{
+					var upstreamVersion = ModData?.Manifest?.Metadata?.UpstreamVersion;
+					if (!string.IsNullOrEmpty(upstreamVersion))
+						return upstreamVersion;
+				}
+
+				return ModData?.Manifest?.Metadata?.Version;
+			}
+		}
+
 		public static LocalPlayerProfile LocalPlayerProfile;
 
 		static bool takeScreenshot = false;

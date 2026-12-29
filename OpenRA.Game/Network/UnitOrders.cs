@@ -79,12 +79,14 @@ namespace OpenRA.Network
 					foreach (var node in yaml)
 					{
 						var message = new FluentMessage(node.Value);
-						if (message.Key == Joined)
-							TextNotificationsManager.AddPlayerJoinedLine(message.Key, message.Arguments);
-						else if (message.Key == Left)
-							TextNotificationsManager.AddPlayerLeftLine(message.Key, message.Arguments);
+						var key = LegacyServerMessages.MapIncomingKey(message.Key);
+						var args = LegacyServerMessages.MapIncomingArgs(message.Key, message.Arguments);
+						if (key == Joined)
+							TextNotificationsManager.AddPlayerJoinedLine(key, args);
+						else if (key == Left)
+							TextNotificationsManager.AddPlayerLeftLine(key, args);
 						else
-							TextNotificationsManager.AddSystemLine(message.Key, message.Arguments);
+							TextNotificationsManager.AddSystemLine(key, args);
 					}
 
 					break;
@@ -267,7 +269,7 @@ namespace OpenRA.Network
 					var request = HandshakeRequest.Deserialize(order.TargetString, order.OrderString);
 
 					var externalKey = ExternalMod.MakeKey(request.Mod, request.Version);
-					if ((request.Mod != mod.Id || request.Version != mod.Metadata.Version) &&
+					if ((request.Mod != mod.Id || request.Version != Game.MultiplayerVersion) &&
 						Game.ExternalMods.TryGetValue(externalKey, out var external))
 					{
 						// The ConnectionFailedLogic will prompt the user to switch mods
@@ -296,7 +298,7 @@ namespace OpenRA.Network
 					{
 						Client = info,
 						Mod = mod.Id,
-						Version = mod.Metadata.Version,
+						Version = Game.MultiplayerVersion,
 						Password = CurrentServerSettings.Password,
 						Fingerprint = localProfile.Fingerprint,
 						OrdersProtocol = ProtocolVersion.Orders
@@ -317,7 +319,7 @@ namespace OpenRA.Network
 
 				case "ServerError":
 				{
-					orderManager.ServerError = order.TargetString;
+					orderManager.ServerError = LegacyServerMessages.MapIncomingKey(order.TargetString);
 					orderManager.AuthenticationFailed = false;
 					break;
 				}
@@ -325,7 +327,7 @@ namespace OpenRA.Network
 				case "AuthenticationError":
 				{
 					// The ConnectionFailedLogic will prompt the user for the password
-					orderManager.ServerError = order.TargetString;
+					orderManager.ServerError = LegacyServerMessages.MapIncomingKey(order.TargetString);
 					orderManager.AuthenticationFailed = true;
 					break;
 				}

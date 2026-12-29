@@ -50,6 +50,7 @@ namespace OpenRA
 		
 		readonly string Title;
 		public readonly string Version;
+		public readonly string UpstreamVersion;
 		public readonly string Website;
 		public readonly string WebIcon32;
 		
